@@ -3256,6 +3256,53 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
 
 .top3-empty{font-size:12.5px;color:var(--text3);line-height:1.5;padding:8px 2px 12px;font-style:italic}
 @media(prefers-reduced-motion:reduce){.fc-invoer-btn,.fc-kies{transition:none}}
+
+/* ══════════ Vandaag: dagtabs + uitklapbare blokken ══════════ */
+.vdt-rij{display:flex;gap:4px;margin:0 0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding-bottom:2px}
+.vdt-rij::-webkit-scrollbar{display:none}
+.vdt{flex:1 0 auto;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 9px;border-radius:10px;cursor:pointer;font-family:var(--font-ui);
+  background:transparent;border:1px solid var(--border);
+  transition:border-color .15s,background .15s}
+.vdt:hover{border-color:var(--acc-line)}
+.vdt.on{background:var(--acc-soft);border-color:var(--acc-line)}
+.vdt-l{font-size:11.5px;font-weight:600;color:var(--text3);text-transform:capitalize}
+.vdt.on .vdt-l{color:var(--acc)}
+.vdt-p{font-size:10px;color:var(--text3);font-variant-numeric:tabular-nums}
+.vdt-p.leeg{opacity:.35}
+.vdt.vol .vdt-p{color:var(--acc)}
+
+.vdb{border-bottom:1px solid var(--border)}
+.vdb:last-child{border-bottom:0}
+.vdb-hd{display:flex;align-items:center;gap:10px;width:100%;padding:11px 2px;min-height:46px;
+  background:none;border:0;cursor:pointer;font-family:var(--font-ui);text-align:left;
+  transition:background .14s}
+.vdb-hd:hover{background:var(--acc-softer)}
+.vdb-tijd{font-size:11.5px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;
+  flex-shrink:0;min-width:36px}
+.vdb.vol .vdb-tijd{color:var(--text3)}
+.vdb-titel{flex:1;min-width:0;font-size:14px;color:var(--text);font-weight:500;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vdb.vol .vdb-titel{color:var(--text3)}
+.vdb-chip{font-size:10.5px;font-weight:600;flex-shrink:0;max-width:90px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vdb-cnt{font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.vdb-cnt.vol{color:var(--acc)}
+.vdb-chev{display:inline-flex;color:var(--text3);flex-shrink:0;transition:transform .22s}
+.vdb.open .vdb-chev{transform:rotate(90deg)}
+.vdb-body{padding:0 0 10px 46px;animation:vouwUit .22s cubic-bezier(.22,.61,.36,1)}
+.vdb-body .tkz{border-bottom:1px solid var(--border)}
+.vdb-body .tkz:last-of-type{border-bottom:0}
+.vdb-leeg{font-size:12px;color:var(--text3);font-style:italic;padding:6px 2px}
+.vdb-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-height:32px;margin-top:6px;border-radius:9px;cursor:pointer;
+  font-family:var(--font-ui);font-size:11.5px;font-weight:600;
+  background:transparent;border:1px dashed var(--border);color:var(--text3);
+  transition:border-color .15s,color .15s}
+.vdb-add:hover{border-color:var(--acc-line);color:var(--acc)}
+@media(max-width:420px){.vdb-body{padding-left:36px}}
+@media(prefers-reduced-motion:reduce){.vdb-body{animation:none}.vdb-chev{transition:none}}
 </style>
 <script type="module">
   // Firebase laden met foutafhandeling. Faalt het laden (offline, CDN-blokkade)?
@@ -4734,64 +4781,89 @@ function dashTaskEnter(eid){
   else { dashCreateTask(eid); }
 }
 
+// Standaardtijden voor de routine-dagdelen in de tijdlijn
+var VD_ROUT_TIJD = { ochtend:'07:00', middag:'12:00', avond:'20:00' };
+
 function buildDashEvents(dateStr, emptyMsg){
-  var evs=evsFor(dateStr);
-  var html='';
-  if(evs.length){
-    evs.forEach(function(ev){
-      var evTasks=(ev.taskIds||[]).map(function(tid){return S.tasks.find(function(t){return t.id===tid;});}).filter(Boolean);
-      var openForEv=openT().filter(function(t){return (ev.taskIds||[]).indexOf(t.id)<0;});
-      html+='<div class="ev-row">'
-        +'<div class="ev-dot" style="background:'+ev.color+'"></div>'
-        +'<div class="ev-info">'
-        +'<div class="ev-title">'+ev.title
-        + (ev.rec ? '<span class="ev-herhaal" title="Herhaalt wekelijks">'+icon('repeat',11)+'</span>' : '')
-        + '</div>'
-        +'<div class="ev-time">'+ev.st+' \u2013 '+ev.et+'</div>';
-      var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
-      if(lnk){
-        var lnkTaken = evLinkTaken(ev).slice(0,5);
-        html+='<div class="ev-link"><span class="ev-link-chip" style="color:'+lnk.kleur+';border-color:'+lnk.kleur+'44">'
-          + (lnk.soort==='project' ? icon('list',10) : icon('target',10)) + lnk.naam + '</span></div>';
-        if(lnkTaken.length){
-          html+='<div class="ev-link-taken">'
-            + lnkTaken.map(function(tk){
-                return '<div class="ev-task-ck">'
-                  + '<input type="checkbox" id="EVL'+ev.id+'-'+tk.id+'" onchange="togEvTask(\''+tk.id+'\',this.checked)">'
-                  + '<label for="EVL'+ev.id+'-'+tk.id+'" style="flex:1">'+tk.title+'</label></div>';
-              }).join('')
-            + '</div>';
-        } else {
-          html+='<div class="ev-link-leeg">Geen openstaande taken in '+lnk.naam+'</div>';
-        }
-      }
-      if(evTasks.length){
-        html+='<div class="ev-tasks-dash">';
-        evTasks.forEach(function(task){
-          html+='<div class="ev-task-ck'+(task.done?' done':'')+'">'
-            +'<input type="checkbox" id="EVT'+task.id+'"'+(task.done?' checked':'')+' onchange="togEvTask(\''+task.id+'\',this.checked)">'
-            +'<label for="EVT'+task.id+'" style="flex:1">'+task.title+'</label>'
-            +'<button class="ev-task-unlink" onclick="unlinkTaskUI(\''+ev.id+'\',\''+task.id+'\')" title="Loskoppelen">✕</button>'
-            +'</div>';
-        });
-        html+='</div>';
-      }
-      if(!ev.isRoutine && !ev.isDeadline){
-        html+='<div style="position:relative">'
-          +'<button class="ev-add-btn" onclick="toggleEvDrop(\'edrop-'+ev.id+'\')">'
-          +'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>taak koppelen</button>'
-          +'<div class="qat-drop" id="edrop-'+ev.id+'" style="display:none">'
-          +'<input type="text" class="qat-search" id="qsearch-'+ev.id+'" placeholder="Zoek of maak nieuwe taak..." autocomplete="off" oninput="dashTaskSearch(\''+ev.id+'\')" onkeydown="if(event.keyCode===13)dashTaskEnter(\''+ev.id+'\')" onclick="event.stopPropagation()">'
-          +'<div class="qat-results" id="qres-'+ev.id+'">'+dashTaskOpts(ev.id,'')+'</div>'
-          +'</div>'
-          +'</div>';
-      }
-      html+='</div></div>';
+  var regels = [];
+
+  // ── Routine-dagdelen als blok ──
+  ['ochtend','middag','avond'].forEach(function(sec){
+    var items = routZonderBlokken((S.routineItems||{})[sec]);
+    if(!items.length) return;
+    var pk = routPeriodKey(sec);
+    var checks = (S.routineChecks||{})[pk] || {};
+    var af = items.filter(function(x){ return checks[x.id]; }).length;
+    var metTijd = items.filter(function(x){ return x.time; }).map(function(x){ return x.time; }).sort();
+    regels.push({
+      soort:'rout', key:sec, st: metTijd[0] || VD_ROUT_TIJD[sec],
+      titel: sec.charAt(0).toUpperCase()+sec.slice(1),
+      af:af, tot:items.length, items:items, checks:checks, pk:pk
     });
-  } else {
-    html=em('calendar', emptyMsg || 'Geen events');
-  }
-  return html;
+  });
+
+  // ── Tijdsblokken ──
+  evsFor(dateStr).forEach(function(ev){
+    var evTasks = (ev.taskIds||[]).map(function(tid){ return findTask(tid); }).filter(Boolean);
+    var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
+    var lnkTaken = lnk ? evLinkTaken(ev).filter(function(t){
+      return evTasks.indexOf(t) < 0;
+    }).slice(0,5) : [];
+    var alle = evTasks.concat(lnkTaken);
+    regels.push({
+      soort:'ev', key:ev.id, st: ev.st || '', ev:ev, lnk:lnk, taken:alle,
+      af: alle.filter(function(t){ return t.done; }).length, tot: alle.length
+    });
+  });
+
+  if(!regels.length) return em('calendar', emptyMsg || 'Nog geen tijdsblokken voor deze dag');
+
+  regels.sort(function(a,b){ return String(a.st).localeCompare(String(b.st)); });
+  if(!window._vdBlok) window._vdBlok = {};
+
+  return regels.map(function(r){
+    var open = !!window._vdBlok[r.key];
+    var vol = r.tot && r.af === r.tot;
+    var sam = r.tot ? (r.af + '/' + r.tot) : '';
+
+    var kop = '<button class="vdb-hd' + (vol?' vol':'') + '" onclick="togVdBlok(\'' + r.key + '\')">'
+      + '<span class="vdb-tijd">' + (r.st || '') + '</span>'
+      + '<span class="vdb-titel">' + (r.soort==='rout' ? r.titel : r.ev.title)
+      +   (r.soort==='ev' && r.ev.rec ? '<span class="ev-herhaal">'+icon('repeat',10)+'</span>' : '')
+      + '</span>'
+      + (r.soort==='ev' && r.lnk
+          ? '<span class="vdb-chip" style="color:'+r.lnk.kleur+'">'+r.lnk.naam+'</span>' : '')
+      + (sam ? '<span class="vdb-cnt' + (vol?' vol':'') + '">' + sam + '</span>' : '')
+      + '<span class="vdb-chev">' + icon('arrow',14) + '</span>'
+      + '</button>';
+
+    if(!open) return '<div class="vdb' + (vol?' vol':'') + '">' + kop + '</div>';
+
+    var body = '';
+    if(r.soort === 'rout'){
+      body = r.items.map(function(x){
+        return vdRoutRij(x, r.checks, r.pk, r.key);
+      }).join('');
+    } else {
+      body = r.taken.length
+        ? r.taken.map(function(t){
+            return '<div class="tkz tkz-sub' + (t.done?' done':'') + '">'
+              + '<button class="tkz-check' + (t.done?' on':'') + '" data-tid="' + t.id + '" onclick="rustTitleDone(this)" aria-label="Afvinken"></button>'
+              + '<span class="tkz-titlewrap" onclick="openTaakVenster(\'' + t.id + '\')"><span class="tkz-title">' + t.title + '</span></span>'
+              + '</div>';
+          }).join('')
+        : '<div class="vdb-leeg">Nog geen taken in dit blok</div>';
+      body += '<button class="vdb-add" onclick="openEvTaskPicker(\'' + r.ev.id + '\')">'
+        + icon('plus',12) + ' Taak toevoegen</button>';
+    }
+    return '<div class="vdb open' + (vol?' vol':'') + '">' + kop
+      + '<div class="vdb-body">' + body + '</div></div>';
+  }).join('');
+}
+function togVdBlok(key){
+  if(!window._vdBlok) window._vdBlok = {};
+  window._vdBlok[key] = !window._vdBlok[key];
+  rVandaag();
 }
 
 function setDashEvTab(which){
@@ -4864,7 +4936,7 @@ function setTop3Day(which){ window._top3Day=which; hertekenNu(); }
 function buildTop3(){
   var which = 'dag';   // de dagkiezer bovenaan bepaalt de dag; geen aparte tabs meer
   var html='<div class="top3-card">'
-    +'<div class="top3-hd">'+icon('target',14,'var(--acc)')+'<span>Mijn focus</span>'
+    +'<div class="top3-hd">'+icon('target',14,'var(--acc)')+'<span>Mijn to-do list</span>'
     ;
   if(which==='week'){
     var wf=ensureWeekFocus();
@@ -5269,7 +5341,6 @@ function rVandaag() {
     +'<button class="day-nav-lbl'+(isToday?'':' off')+'" onclick="vandaagDayToday()">'+dayLabel+'</button>'
     +'<button class="day-nav-btn" onclick="vandaagDayNav(1)">'+icon('arrow',16)+'</button>'
     +'</div>'
-    +(isToday ? '<button class="vd-morgen" onclick="vandaagDayNav(1)">Morgen klaarzetten'+icon('arrow',13)+'</button>' : '')
     +(isFuture ? '<div class="vd-planmodus">'+icon('cal2',13,'var(--acc)')+'Planmodus \u2014 zet klaar wat er deze dag moet gebeuren</div>' : '')
     +'<div style="font-size:12px;color:var(--text3);margin:-4px 0 12px;text-align:center">'+dateStr+'</div>';
 
@@ -5291,9 +5362,7 @@ function rVandaag() {
 
   // ── Ochtendstart: nog niets gekozen? ──
   var uur = new Date().getHours();
-  var ochtendPrompt = (isToday && cf.focTot === 0)
-    ? '<div class="vd-start">'+icon('target',15,'var(--acc)')+'<span>Wat is vandaag het belangrijkst?</span></div>'
-    : '';
+  var ochtendPrompt = '';
 
   // ── Agenda: samenvatting voor als de kaart dicht staat ──
   var dagEvs = evsFor(t).slice().sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
@@ -10281,9 +10350,6 @@ function migrateRoutDagdeel(){
 }
 // Secties op de Vandaag-tab: elk verwijst naar een eigen routine-lijst
 var VD_SECTIES = [
-  {k:'ochtend',   l:'Ochtend'},
-  {k:'middag',    l:'Middag'},
-  {k:'avond',     l:'Avond'},
   {k:'dagelijks', l:'Doorlopend'}
 ];
 // Is een sectie ingeklapt? (standaard: ja zodra alles af is, tenzij handmatig opengezet)
