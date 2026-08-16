@@ -3303,6 +3303,80 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
 .vdb-add:hover{border-color:var(--acc-line);color:var(--acc)}
 @media(max-width:420px){.vdb-body{padding-left:36px}}
 @media(prefers-reduced-motion:reduce){.vdb-body{animation:none}.vdb-chev{transition:none}}
+
+/* ══════════════════════════════════════════════════════════════
+   PLANNER — zelfde taal als Planner 2 en Vandaag
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Maand: vaste kolommen, stipjes ── */
+.mn-kop{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:5px}
+.mn-kop-d{text-align:center;font-size:10px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--text3)}
+.mn-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mn-d{
+  min-width:0;                 /* zonder dit duwt inhoud de kolom breder */
+  aspect-ratio:1/1;min-height:0;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:transparent;border:1px solid var(--border);border-radius:9px;cursor:pointer;
+  font-family:var(--font-ui);transition:border-color .14s,background .14s}
+.mn-d:hover{border-color:var(--acc-line);background:var(--acc-softer)}
+.mn-d.leeg{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
+.mn-d.today{border-color:var(--acc);background:var(--acc-soft)}
+.mn-nr{font-size:12.5px;color:var(--text2);line-height:1;font-variant-numeric:tabular-nums}
+.mn-d.today .mn-nr{color:var(--acc);font-weight:700}
+.mn-dots{display:flex;gap:2.5px;align-items:center;height:5px}
+.mn-dot{width:4px;height:4px;border-radius:50%;background:var(--acc);display:inline-block}
+.mn-dot.dl{background:#C5524A}
+.mn-dot.sp{background:var(--text3)}
+.mn-legenda{display:flex;gap:14px;justify-content:center;margin-top:14px;
+  font-size:10.5px;color:var(--text3)}
+.mn-legenda span{display:inline-flex;align-items:center;gap:5px}
+
+/* ── Week: dagen onder elkaar ── */
+.plw-dag{display:block;width:100%;text-align:left;padding:0 0 10px;margin-bottom:10px;
+  background:none;border:0;border-bottom:1px solid var(--border);cursor:pointer;
+  font-family:var(--font-ui);transition:opacity .14s}
+.plw-dag:last-child{border-bottom:0;margin-bottom:0}
+.plw-dag:hover{opacity:.8}
+.plw-hd{display:flex;align-items:baseline;gap:9px;padding:8px 2px 6px}
+.plw-naam{font-size:13px;font-weight:700;color:var(--text2);text-transform:capitalize}
+.plw-dag.nu .plw-naam{color:var(--acc)}
+.plw-nr{font-size:11px;color:var(--text3)}
+.plw-tot{margin-left:auto;font-size:11px;font-weight:600;color:var(--text3);
+  font-variant-numeric:tabular-nums}
+.plw-chev{display:inline-flex;color:var(--text3)}
+.plw-body{padding-left:2px}
+.plw-blok{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.plw-tijd{font-size:11.5px;font-weight:600;color:var(--acc);
+  font-variant-numeric:tabular-nums;flex-shrink:0;min-width:36px}
+.plw-titel{flex:1;min-width:0;font-size:13px;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plw-chip{font-size:10.5px;font-weight:600;flex-shrink:0;max-width:80px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plw-cnt{font-size:10.5px;color:var(--text3);flex-shrink:0}
+.plw-leeg{font-size:12px;color:var(--text3);font-style:italic;padding:4px 2px}
+
+/* ── Dag: nog in te plannen + blok toevoegen ── */
+.pl-sectie{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.pl-sectie-kop{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:6px}
+.pl-tijd-btn{width:30px;height:30px;flex-shrink:0;border-radius:9px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg3);border:1px solid var(--border);color:var(--text3);
+  transition:border-color .15s,color .15s}
+.pl-tijd-btn:hover{border-color:var(--acc-line);color:var(--acc)}
+.pl-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:42px;margin-top:14px;border-radius:11px;cursor:pointer;
+  font-family:var(--font-ui);font-size:13px;font-weight:600;
+  background:transparent;border:1px dashed var(--acc-line);color:var(--acc);
+  transition:background .15s}
+.pl-add:hover{background:var(--acc-softer)}
+
+@media(max-width:420px){
+  .mn-grid,.mn-kop{gap:2px}
+  .mn-nr{font-size:11.5px}
+  .mn-legenda{gap:10px;font-size:10px}
+}
 </style>
 <script type="module">
   // Firebase laden met foutafhandeling. Faalt het laden (offline, CDN-blokkade)?
@@ -6534,109 +6608,38 @@ function dgevDragEnd(e){
   }
 }
 
-function rDayView(cal) {
-  var evs=evsFor(selDay); var gh=TH*HH; var hours=Array.from({length:TH+1},function(_,i){return SH+i;});
-  var isToday = selDay===td();
+function rDayView(cal){
+  var d = selDay || td();
+  var losse = (S.tasks||[]).filter(function(t){
+    if(t.done || t.parentId) return false;
+    if(t.focusDate !== d) return false;
+    return !(S.events||[]).some(function(ev){ return (ev.taskIds||[]).indexOf(t.id) >= 0; });
+  });
+  var losH = losse.length
+    ? '<div class="pl-sectie"><div class="pl-sectie-kop">Nog in te plannen</div>'
+      + losse.map(function(t){
+          var p = proj(t);
+          return '<div class="tkz">'
+            + '<button class="tkz-check" data-tid="' + t.id + '" onclick="rustTitleDone(this)" aria-label="Afvinken"></button>'
+            + '<span class="tkz-titlewrap" onclick="openTaakVenster(\'' + t.id + '\')">'
+            +   '<span class="tkz-title">' + t.title + '</span>'
+            +   (p ? '<span class="tkz-meta" style="color:' + p.color + '">' + p.name + '</span>' : '')
+            + '</span>'
+            + '<button class="pl-tijd-btn" onclick="taakNaarBlok(\'' + t.id + '\')" title="Inplannen">' + icon('clock',13) + '</button>'
+            + '</div>';
+        }).join('')
+      + '</div>'
+    : '';
 
-  // Duration summary
-  var totMin=0;
-  evs.forEach(function(ev){ if(!ev.isDeadline) totMin += Math.max(0, tMin(ev.et)-tMin(ev.st)); });
-  var plannedH=Math.floor(totMin/60), plannedM=totMin%60;
-  var awakeMin=TH*60;
-  var freeMin=Math.max(0,awakeMin-totMin);
-  var freeH=Math.floor(freeMin/60), freeM=freeMin%60;
-  // Capaciteit: ingeplande event-tijd + geschatte tijd van open taken met deadline vandaag
-  var capMin=dayCapacityMin();
-  var taskEstMin=0;
-  (S.tasks||[]).forEach(function(tk){ if(!tk.done && tk.deadline===selDay) taskEstMin+=estMinutes(tk.estimate); });
-  var loadMin=totMin+taskEstMin;
-  var capH=Math.floor(capMin/60), loadH=Math.floor(loadMin/60), loadM=loadMin%60;
-  var over=loadMin>capMin;
-  var capPct=capMin?Math.min(100,Math.round(loadMin/capMin*100)):0;
-  var dayTheme=weekThemeFor(selDay);
-  var themeBanner=dayTheme?'<div class="day-theme-banner">'+icon('flag',12,'var(--acc)')+'<span>Thema vandaag: <strong>'+dayTheme+'</strong></span></div>':'';
-  var summary=themeBanner+'<div class="cap-bar'+(over?' over':'')+'">'
-    +'<span class="cap-seg">'+icon('clock',13,over?'var(--urgent)':'var(--acc)')+'Belasting: <strong style="color:'+(over?'var(--urgent)':'var(--acc)')+'">'+loadH+'u'+(loadM?' '+loadM+'m':'')+'</strong> / '+capH+'u</span>'
-    +'<div style="flex:1;min-width:80px;height:6px;background:var(--bg3);border-radius:6px;overflow:hidden"><div style="width:'+capPct+'%;height:100%;background:'+(over?'var(--urgent)':'var(--acc)')+';transition:width .3s"></div></div>'
-    +(over?'<span style="color:var(--urgent);font-weight:600;font-size:11px">Overpland</span>':'<span style="color:var(--text3);font-size:11px">'+evs.length+' items</span>')
-    +'</div>';
-
-  // Time column
-  var timeCol = hours.map(function(h){
-    return '<div style="height:'+HH+'px;display:flex;align-items:flex-start;justify-content:flex-end;padding:2px 7px 0"><span style="font-size:10px;color:var(--text3)">'+h+':00</span></div>';
-  }).join('');
-
-  // Dagdeel-arcering: buiten werkuren (voor 08:00 en na 18:00) licht gedimd
-  var WORK_START=8, WORK_END=18;
-  var daypartBands='';
-  // ochtend-vroeg band (SH..WORK_START)
-  if(WORK_START>SH){
-    var h1=(WORK_START-SH)*HH;
-    daypartBands+='<div class="day-band" style="top:0;height:'+h1+'px"></div>';
-  }
-  // avond band (WORK_END..EH)
-  if(EH>WORK_END){
-    var t2=(WORK_END-SH)*HH; var h2b=(EH-WORK_END)*HH;
-    daypartBands+='<div class="day-band" style="top:'+t2+'px;height:'+h2b+'px"></div>';
-  }
-
-  // Hour grid lines + tap zones (empty hours clickable)
-  var gridZones = hours.slice(0,-1).map(function(h){
-    var hh=String(h).padStart(2,'0');
-    var top=(h-SH)*HH;
-    return '<div class="day-slot" data-date="'+selDay+'" data-start="'+hh+':00" data-end="'+String(h+1).padStart(2,'0')+':00" onclick="quickAddEvDayEl(this)" '
-      +'style="position:absolute;left:0;right:0;top:'+top+'px;height:'+HH+'px;border-top:1px solid var(--border);cursor:pointer">'
-      +'<span class="slot-add-hint">'+icon('plus',12,'var(--acc)')+'</span>'
-      +'</div>';
-  }).join('');
-
-  // Events — minimalist terracotta tints, sleepbaar (verplaatsen + duur aanpassen)
-  var evHTML = evs.map(function(ev){
-    var top=tPx(ev.st); var h2=Math.min(dPx(ev.st,ev.et),gh-top);
-    var tasks=(ev.taskIds||[]).map(function(tid){return S.tasks.find(function(t){return t.id===tid;});}).filter(Boolean);
-    var bg = ev.isDeadline ? 'rgba(178,62,20,.16)' : ev.isRoutine ? 'var(--acc-soft)' : 'var(--acc-softer)';
-    var bar = ev.color || 'var(--acc)';
-    // Routine/deadline events zijn niet sleepbaar (virtueel); normale events wel
-    var draggable = !ev.isRoutine && !ev.isDeadline;
-    var clickFn = ev.isRoutine ? 'editRoutineEvent(\''+ev.routTab+'\',\''+ev.routId+'\',\''+selDay+'\')'
-                : ev.isDeadline ? 'navToSection(\'taken\')'
-                : 'openEvMod(\''+ev.id+'\')';
-    var dragAttrs = draggable ? ' data-eid="'+ev.id+'" onpointerdown="dgevDragStart(event,this)"' : '';
-    var resizeHandle = (draggable && h2>26) ? '<div class="dgev-resize" onpointerdown="dgevResizeStart(event,this)"></div>' : '';
-    return '<div class="dgev'+(draggable?' draggable':'')+'"'+dragAttrs+' data-clickfn="'+clickFn.replace(/"/g,'&quot;')+'" style="top:'+top+'px;height:'+h2+'px;background:'+bg+';border-left:3px solid '+bar+'">'
-      +'<div style="font-size:12px;font-weight:600;color:var(--text)">'+ev.title+'</div>'
-      +(h2>28?'<div class="dgev-time" style="font-size:11px;color:var(--text3)">'+ev.st+'–'+ev.et+'</div>':'')
-      +(tasks.length?'<div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px">'+tasks.map(function(t){return '<span class="dv-task-pill" onclick="event.stopPropagation();unlinkTaskUI(\''+ev.id+'\',\''+t.id+'\')" title="Klik om los te koppelen">'+t.title.slice(0,18)+' <span class="dv-task-x">✕</span></span>';}).join('')+'</div>':'')
-      +resizeHandle
-      +'</div>';
-  }).join('');
-
-  // Now-line (only if viewing today)
-  var nowLine='';
-  if(isToday){
-    var now=new Date();
-    var nowMin=now.getHours()*60+now.getMinutes();
-    if(nowMin>=SH*60 && nowMin<=(SH+TH)*60){
-      var nowTop=(nowMin-SH*60)/60*HH;
-      nowLine='<div style="position:absolute;left:0;right:0;top:'+nowTop+'px;z-index:5;pointer-events:none">'
-        +'<div style="height:2px;background:var(--acc);position:relative">'
-        +'<div style="position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--acc)"></div>'
-        +'</div></div>';
-    }
-  }
-
-  cal.innerHTML = summary
-    +'<div class="pl-add-bar"><button class="pl-add-btn" onclick="openEvEditor(null,selDay,\'09:00\',\'10:00\')">'+icon('plus',14,'#fff')+'<span>Event toevoegen</span></button></div>'
-    +'<div style="display:flex;height:'+gh+'px">'
-    +'<div style="width:48px;flex-shrink:0">'+timeCol+'</div>'
-    +'<div id="dayGrid" style="flex:1;position:relative;border-left:1px solid var(--border)">'
-    +daypartBands+gridZones+evHTML+nowLine
-    +'</div></div>';
+  cal.innerHTML = buildDashEvents(d, 'Nog geen tijdsblokken voor deze dag')
+    + losH
+    + '<button class="pl-add" onclick="plNieuwBlok(\'' + d + '\')">' + icon('plus',14) + ' Blok toevoegen</button>';
+}
+function plNieuwBlok(d){
+  window._vdPlanTaak = null;
+  openEvEditor(null, d || selDay || td());
 }
 
-function quickAddEvDayEl(elx){
-  quickAddEvDay(elx.getAttribute('data-date'), elx.getAttribute('data-start'), elx.getAttribute('data-end'));
-}
 function quickAddEvDay(date, start, end){
   openEvEditor(null, date, start, end);
 }
@@ -6922,46 +6925,44 @@ function planToMorgen(tid,morgenStr){
   rMorgenView(el('plcal'),morgenStr);
 }
 
-function rWeekView(cal,dates) {
-  var today=td(); var hours=Array.from({length:TH+1},function(_,i){return SH+i;}); var gh=TH*HH;
-  var hdr='<div class="wghr"><div></div>'+dates.map(function(d){
-    var dt=new Date(d); var isT=d===today; var dow=dt.getDay();
-    return '<div class="wghc" data-day="'+d+'" onclick="weekDayClick(this)" style="cursor:pointer;'+(isT?'color:var(--acc);font-weight:700':'')+'">'
-      +'<div style="font-size:11px;text-transform:uppercase;color:'+(isT?'var(--acc)':'var(--text3)')+'">'+DNS[dow]+'</div>'
-      +'<div style="font-size:14px;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;'+(isT?'background:var(--acc);color:#fff':'')+'">'+dt.getDate()+'</div>'
-      +'</div>';
-  }).join('')+'</div>';
+function rWeekView(cal, dates){
+  var today = td();
+  cal.innerHTML = dates.map(function(d){
+    var dt = new Date(d+'T00:00');
+    var isT = (d === today);
+    var evs = evsFor(d).filter(function(e){ return !e.isDeadline; })
+      .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
 
-  var hoursList=Array.from({length:TH},function(_,i){return SH+i;});
-  var bodyCols=dates.map(function(d){
-    var evs=evsFor(d); var dt=new Date(d); var isWE=dt.getDay()===0||dt.getDay()===6; var isT=d===today;
-    // klikbare lege uur-slots
-    var slots=hoursList.map(function(h){
-      var hh=String(h).padStart(2,'0');
-      return '<div class="wg-slot" data-date="'+d+'" data-start="'+hh+':00" data-end="'+String(h+1).padStart(2,'0')+':00" onclick="quickAddEvDayEl(this)" style="position:absolute;left:0;right:0;top:'+((h-SH)*HH)+'px;height:'+HH+'px;cursor:pointer;z-index:1"></div>';
-    }).join('');
-    var evHTML=evs.map(function(ev){
-      var top=tPx(ev.st); var h2=Math.min(dPx(ev.st,ev.et),gh-top); var tc=(ev.taskIds||[]).length;
-      var bg=ev.isDeadline?'rgba(178,62,20,.16)':ev.isRoutine?'var(--acc-soft)':'var(--acc-softer)';
-      return '<div class="wgev" data-day="'+d+'" data-eid="'+ev.id+'" onclick="weekEvClick(this)" style="top:'+top+'px;height:'+h2+'px;background:'+bg+';border-left:2px solid '+(ev.color||'var(--acc)')+';z-index:2">'
-        +'<div class="wgevt" style="color:var(--text)">'+ev.title+'</div>'
-        +(tc?'<div style="font-size:10px;color:var(--acc);display:inline-flex;align-items:center;gap:2px">'+icon('list',8,'var(--acc)')+tc+'</div>':'')
-        +'</div>';
-    }).join('');
-    return '<div class="wgdc" style="height:'+gh+'px;background:'+(isWE?'var(--acc-softer)':isT?'var(--acc-soft)':'transparent')+'">'+hlines(gh)+slots+evHTML+'</div>';
+    var rijen = evs.length
+      ? evs.map(function(ev){
+          var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
+          var n = (ev.taskIds||[]).length;
+          return '<div class="plw-blok">'
+            + '<span class="plw-tijd">' + (ev.st||'') + '</span>'
+            + '<span class="plw-titel">' + ev.title + '</span>'
+            + (lnk ? '<span class="plw-chip" style="color:' + lnk.kleur + '">' + lnk.naam + '</span>' : '')
+            + (n ? '<span class="plw-cnt">' + n + '</span>' : '')
+            + '</div>';
+        }).join('')
+      : '<div class="plw-leeg">Vrij</div>';
+
+    return '<button class="plw-dag' + (isT?' nu':'') + '" onclick="weekNaarDag(\'' + d + '\')">'
+      + '<div class="plw-hd">'
+      +   '<span class="plw-naam">' + dt.toLocaleDateString('nl-NL',{weekday:'long'}) + '</span>'
+      +   '<span class="plw-nr">' + dt.getDate() + ' ' + dt.toLocaleDateString('nl-NL',{month:'short'}) + '</span>'
+      +   (evs.length ? '<span class="plw-tot">' + evs.length + '</span>' : '')
+      +   '<span class="plw-chev">' + icon('arrow',13) + '</span>'
+      + '</div>'
+      + '<div class="plw-body">' + rijen + '</div>'
+      + '</button>';
   }).join('');
-
-  cal.innerHTML='<div style="overflow:auto;max-height:calc(100vh - 180px)"><div class="wg">'
-    +hdr
-    +'<div class="wgbd"><div>'+hours.map(function(h){return '<div class="wgtl">'+h+':00</div>';}).join('')+'</div>'
-    +bodyCols
-    +'</div></div></div>';
+}
+function weekNaarDag(d){
+  selDay = d;
+  plTab = 'dag';
+  rPlan();
 }
 
-function weekDayClick(elx){
-  selDay=elx.getAttribute('data-day');
-  setPlTab(plTabBtn('dag'), 'dag');
-}
 function weekEvClick(elx){
   selDay=elx.getAttribute('data-day');
   var eid=elx.getAttribute('data-eid');
@@ -6969,45 +6970,48 @@ function weekEvClick(elx){
   else openEvMod(eid);
 }
 
-function rMonthView(cal) {
-  const y=selM.getFullYear(), m=selM.getMonth();
-  const last=new Date(y,m+1,0).getDate();
-  let sd=new Date(y,m,1).getDay(); if(sd===0)sd=7; sd--;
-  const today=td();
+function rMonthView(cal){
+  var y = selM.getFullYear(), m = selM.getMonth();
+  var last = new Date(y, m+1, 0).getDate();
+  var sd = new Date(y, m, 1).getDay(); if(sd===0) sd = 7; sd--;
+  var today = td();
 
-  // Day headers Mon->Sun
-  let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:3px">'
-    +DNS.slice(1).concat(DNS[0]).map(function(d){ return '<div style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);padding:3px">'+d+'</div>'; }).join('')
-    +'</div>';
-  html+='<div class="mn-grid" style="gap:2px">';
-  for(let i=0;i<sd;i++) html+='<div class="mn-d oth"></div>';
+  var kop = '<div class="mn-kop">'
+    + ['ma','di','wo','do','vr','za','zo'].map(function(d){
+        return '<div class="mn-kop-d">' + d + '</div>';
+      }).join('')
+    + '</div>';
 
-  for(let d=1;d<=last;d++){
-    const ds=dstr(new Date(y,m,d));
-    const isT=ds===today;
-    // Only show events/specials (not routine day events)
-    const dayEvs=(S.events||[]).filter(function(ev){
-      if(ev.repeat&&ev.days&&ev.days.length) return false; // skip repeating routine events
-      return ev.date===ds;
-    });
-    const daySpec=(S.specials||[]).filter(function(s){ return s.date===ds; });
-    const hasItems=dayEvs.length>0||daySpec.length>0;
+  var cellen = '';
+  for(var i=0;i<sd;i++) cellen += '<div class="mn-d leeg"></div>';
 
-    html+='<div class="mn-d'+(isT?' today':'')+(hasItems?' has-ev':'')+'" data-ds="'+ds+'" onclick="mnClickEl(this)" style="cursor:pointer;min-height:52px;padding:3px">'
-      +'<div style="font-size:11px;font-weight:'+(isT?700:400)+';color:'+(isT?'#D97757':'var(--text2)')+';margin-bottom:2px">'+d+'</div>';
-    daySpec.forEach(function(s){
-      html+='<div style="font-size:11px;border-radius:6px;background:#B23E14;color:#fff;padding:1px 4px;margin-bottom:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+s.name+'</div>';
-    });
-    dayEvs.slice(0,2).forEach(function(ev){
-      html+='<div style="font-size:11px;border-radius:6px;background:#D97757;color:#fff;padding:1px 4px;margin-bottom:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+ev.title+'</div>';
-    });
-    if(dayEvs.length>2) html+='<div style="font-size:10px;color:var(--text3)">+'+( dayEvs.length-2)+'</div>';
-    html+='</div>';
+  for(var dd=1; dd<=last; dd++){
+    var ds = dstr(new Date(y, m, dd));
+    var isT = (ds === today);
+    var evs = evsFor(ds).filter(function(e){ return !e.isDeadline; });
+    var deadlines = (S.tasks||[]).filter(function(t){ return !t.done && t.deadline===ds; });
+    var spec = (S.specials||[]).filter(function(s){ return s.date===ds; });
+
+    var stippen = '';
+    var n = Math.min(evs.length, 3);
+    for(var q=0;q<n;q++) stippen += '<i class="mn-dot"></i>';
+    if(deadlines.length) stippen += '<i class="mn-dot dl"></i>';
+    if(spec.length) stippen += '<i class="mn-dot sp"></i>';
+
+    cellen += '<button class="mn-d' + (isT?' today':'') + '" data-ds="' + ds + '" onclick="mnClickEl(this)">'
+      + '<span class="mn-nr">' + dd + '</span>'
+      + (stippen ? '<span class="mn-dots">' + stippen + '</span>' : '')
+      + '</button>';
   }
-  html+='</div>';
-  // Add event button
-  html+='<button class="btn pri" onclick="addMaandEvent()" style="width:100%;margin-top:10px">+ Afspraak / vakantie toevoegen</button>';
-  cal.innerHTML=html;
+  var rest = (7 - ((sd + last) % 7)) % 7;
+  for(var r=0;r<rest;r++) cellen += '<div class="mn-d leeg"></div>';
+
+  cal.innerHTML = kop + '<div class="mn-grid">' + cellen + '</div>'
+    + '<div class="mn-legenda">'
+    +   '<span><i class="mn-dot"></i> blok</span>'
+    +   '<span><i class="mn-dot dl"></i> deadline</span>'
+    +   '<span><i class="mn-dot sp"></i> bijzonder</span>'
+    + '</div>';
 }
 
 function mnClickEl(el9){mnClick(el9.getAttribute('data-ds'));}
