@@ -167,14 +167,14 @@ input[type=checkbox]:focus, input[type=radio]:focus { outline: none; }
 .wgevt{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dgev{position:absolute;left:4px;right:4px;border-radius:0 6px 6px 0;padding:5px 9px;overflow:hidden;cursor:pointer;border-left:3px solid;z-index:2;transition:filter .1s}
 .dgev:hover{filter:brightness(1.15)}
-.mn-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.mn-d{min-height:64px;padding:4px;border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:background .1s}
+
+
 .mn-d:hover{background:var(--bg3)}
 .mn-d.today{border-color:var(--green)}
 .mn-d.oth{opacity:.3}
 .mn-dn{font-size:11px;font-weight:600;margin-bottom:4px;color:var(--text)}
 .mn-d.today .mn-dn{color:var(--green)}
-.mn-ev{font-size:10px;padding:1px 4px;border-radius:6px;margin-bottom:1px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .otask{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:7px 9px;margin-bottom:6px;cursor:pointer;transition:border-color .1s}
 .otask:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 6px 20px -10px var(--acc)}
 .otask-t{font-size:12px;font-weight:500;color:var(--text);line-height:1.35}
@@ -3308,29 +3308,41 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
    PLANNER — zelfde taal als Planner 2 en Vandaag
    ══════════════════════════════════════════════════════════════ */
 
-/* ── Maand: vaste kolommen, stipjes ── */
+/* ── Maand: tekst in de cellen, kolommen blijven gelijk ── */
 .mn-kop{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:5px}
 .mn-kop-d{text-align:center;font-size:10px;font-weight:700;letter-spacing:.6px;
   text-transform:uppercase;color:var(--text3)}
 .mn-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .mn-d{
-  min-width:0;                 /* zonder dit duwt inhoud de kolom breder */
-  aspect-ratio:1/1;min-height:0;padding:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:0;overflow:hidden;          /* houdt de kolom op z'n plek */
+  min-height:76px;padding:5px 4px;
+  display:flex;flex-direction:column;align-items:stretch;gap:3px;
   background:transparent;border:1px solid var(--border);border-radius:9px;cursor:pointer;
-  font-family:var(--font-ui);transition:border-color .14s,background .14s}
+  font-family:var(--font-ui);text-align:left;
+  transition:border-color .14s,background .14s}
 .mn-d:hover{border-color:var(--acc-line);background:var(--acc-softer)}
 .mn-d.leeg{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
 .mn-d.today{border-color:var(--acc);background:var(--acc-soft)}
-.mn-nr{font-size:12.5px;color:var(--text2);line-height:1;font-variant-numeric:tabular-nums}
+.mn-nr{font-size:11.5px;color:var(--text3);line-height:1;font-variant-numeric:tabular-nums;flex-shrink:0}
 .mn-d.today .mn-nr{color:var(--acc);font-weight:700}
-.mn-dots{display:flex;gap:2.5px;align-items:center;height:5px}
-.mn-dot{width:4px;height:4px;border-radius:50%;background:var(--acc);display:inline-block}
-.mn-dot.dl{background:#C5524A}
-.mn-dot.sp{background:var(--text3)}
-.mn-legenda{display:flex;gap:14px;justify-content:center;margin-top:14px;
-  font-size:10.5px;color:var(--text3)}
-.mn-legenda span{display:inline-flex;align-items:center;gap:5px}
+.mn-evs{display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden}
+.mn-ev{
+  display:block;min-width:0;
+  font-size:9px;line-height:1.3;padding:2px 3px;
+  border-left:2px solid var(--acc);border-radius:0 3px 3px 0;
+  background:var(--acc-softer);color:var(--text2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-ev b{color:var(--acc);font-weight:600}
+.mn-ev.dl{border-left-color:#C5524A;background:rgba(197,82,74,.1);color:#C5524A}
+.mn-ev.sp{border-left-color:var(--text3);background:var(--bg3);font-weight:600}
+.mn-meer{font-size:8.5px;color:var(--text3);padding-left:3px;flex-shrink:0}
+
+@media(max-width:520px){
+  .mn-grid,.mn-kop{gap:2px}
+  .mn-d{min-height:62px;padding:4px 2px}
+  .mn-ev{font-size:8px;padding:1px 2px;border-left-width:2px}
+  .mn-nr{font-size:10.5px}
+}
 
 /* ── Week: dagen onder elkaar ── */
 .plw-dag{display:block;width:100%;text-align:left;padding:0 0 10px;margin-bottom:10px;
@@ -3375,7 +3387,7 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
 @media(max-width:420px){
   .mn-grid,.mn-kop{gap:2px}
   .mn-nr{font-size:11.5px}
-  .mn-legenda{gap:10px;font-size:10px}
+  
 }
 </style>
 <script type="module">
@@ -6988,30 +7000,37 @@ function rMonthView(cal){
   for(var dd=1; dd<=last; dd++){
     var ds = dstr(new Date(y, m, dd));
     var isT = (ds === today);
-    var evs = evsFor(ds).filter(function(e){ return !e.isDeadline; });
+    var evs = evsFor(ds).filter(function(e){ return !e.isDeadline; })
+      .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
     var deadlines = (S.tasks||[]).filter(function(t){ return !t.done && t.deadline===ds; });
     var spec = (S.specials||[]).filter(function(s){ return s.date===ds; });
 
-    var stippen = '';
-    var n = Math.min(evs.length, 3);
-    for(var q=0;q<n;q++) stippen += '<i class="mn-dot"></i>';
-    if(deadlines.length) stippen += '<i class="mn-dot dl"></i>';
-    if(spec.length) stippen += '<i class="mn-dot sp"></i>';
+    var items = [];
+    spec.forEach(function(s){
+      items.push('<span class="mn-ev sp">' + (s.title || s.t || 'Bijzonder') + '</span>');
+    });
+    evs.forEach(function(ev){
+      var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
+      items.push('<span class="mn-ev"' + (lnk ? ' style="border-left-color:' + lnk.kleur + '"' : '') + '>'
+        + (ev.st ? '<b>' + ev.st.slice(0,5) + '</b> ' : '') + ev.title + '</span>');
+    });
+    deadlines.forEach(function(t){
+      items.push('<span class="mn-ev dl">' + t.title + '</span>');
+    });
+
+    var zichtbaar = items.slice(0, 3);
+    var rest = items.length - zichtbaar.length;
 
     cellen += '<button class="mn-d' + (isT?' today':'') + '" data-ds="' + ds + '" onclick="mnClickEl(this)">'
       + '<span class="mn-nr">' + dd + '</span>'
-      + (stippen ? '<span class="mn-dots">' + stippen + '</span>' : '')
+      + (zichtbaar.length ? '<span class="mn-evs">' + zichtbaar.join('') + '</span>' : '')
+      + (rest > 0 ? '<span class="mn-meer">+' + rest + '</span>' : '')
       + '</button>';
   }
-  var rest = (7 - ((sd + last) % 7)) % 7;
-  for(var r=0;r<rest;r++) cellen += '<div class="mn-d leeg"></div>';
+  var vul = (7 - ((sd + last) % 7)) % 7;
+  for(var r=0;r<vul;r++) cellen += '<div class="mn-d leeg"></div>';
 
-  cal.innerHTML = kop + '<div class="mn-grid">' + cellen + '</div>'
-    + '<div class="mn-legenda">'
-    +   '<span><i class="mn-dot"></i> blok</span>'
-    +   '<span><i class="mn-dot dl"></i> deadline</span>'
-    +   '<span><i class="mn-dot sp"></i> bijzonder</span>'
-    + '</div>';
+  cal.innerHTML = kop + '<div class="mn-grid">' + cellen + '</div>';
 }
 
 function mnClickEl(el9){mnClick(el9.getAttribute('data-ds'));}
@@ -8422,7 +8441,48 @@ function togEerder(){
 // Eén venster voor alle rij-acties
 // Wikkel: bewerken op basis van tab + id in plaats van een element
 function editRoutItem(tab, rid){
-  editRoutItemEl({ getAttribute: function(k){ return k === 'data-rid' ? rid : tab; } });
+  var items = (S.routineItems||{})[tab] || [];
+  var x = items.find(function(i){ return i.id===rid; });
+  if(!x) return;
+  var weekdag = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'].indexOf(tab) >= 0;
+  var body = '<div class="rv-kop">Routine aanpassen</div>'
+    + '<div class="task-edit-row"><div class="task-edit-label">Naam</div>'
+    +   '<input type="text" id="rt-ed-l" value="' + String(x.l||'').replace(/"/g,'&quot;') + '" style="width:100%;font-size:16px"></div>'
+    + (weekdag
+        ? '<div class="task-edit-row"><div class="task-edit-label">Tijd (leeg = geen vaste tijd)</div>'
+          + '<input type="time" id="rt-ed-t" value="' + (x.time||'') + '" style="width:100%;font-size:16px"></div>'
+          + '<div class="task-edit-row"><div class="task-edit-label">Duur (minuten)</div>'
+          + '<input type="number" id="rt-ed-d" value="' + (x.dur||60) + '" min="15" step="15" style="width:100%;font-size:16px"></div>'
+        : '')
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="bewaarRoutItem(\'' + tab + '\',\'' + rid + '\')" style="flex:1">Opslaan</button>'
+    + '</div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box">' + body + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+  setTimeout(function(){ var i = document.getElementById('rt-ed-l'); if(i){ i.focus(); i.select(); } }, 70);
+}
+function bewaarRoutItem(tab, rid){
+  var items = (S.routineItems||{})[tab] || [];
+  var x = items.find(function(i){ return i.id===rid; });
+  if(!x) return;
+  var lEl = document.getElementById('rt-ed-l');
+  if(lEl && lEl.value.trim()) x.l = stripEmoji(lEl.value.trim());
+  var tEl = document.getElementById('rt-ed-t');
+  if(tEl){
+    if(tEl.value) x.time = tEl.value; else delete x.time;
+  }
+  var dEl = document.getElementById('rt-ed-d');
+  if(dEl && x.time) x.dur = parseInt(dEl.value,10) || 60;
+  save(); closeModal(); hertekenNu();
+  toast('Aangepast', function(){ undo(); });
+}
+// De oude naam blijft werken vanuit bestaande knoppen
+function editRoutItemEl(btn){
+  editRoutItem(btn.getAttribute('data-tab'), btn.getAttribute('data-rid'));
 }
 // Bevestiging vragen zonder confirm() \u2014 dat werkt niet in een PWA op iOS
 var _bevestigActie = null;
