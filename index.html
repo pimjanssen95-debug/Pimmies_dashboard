@@ -7000,22 +7000,20 @@ function rMonthView(cal){
   for(var dd=1; dd<=last; dd++){
     var ds = dstr(new Date(y, m, dd));
     var isT = (ds === today);
-    var evs = evsFor(ds).filter(function(e){ return !e.isDeadline; })
-      .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
-    var deadlines = (S.tasks||[]).filter(function(t){ return !t.done && t.deadline===ds; });
+    // Alleen bijzondere dagen en losse afspraken \u2014 geen taken, geen vaste weekstructuur
+    var evs = evsFor(ds).filter(function(e){
+      return !e.isDeadline && !e.isRoutine && !e.rec;
+    }).sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
     var spec = (S.specials||[]).filter(function(s){ return s.date===ds; });
 
     var items = [];
     spec.forEach(function(s){
-      items.push('<span class="mn-ev sp">' + (s.title || s.t || 'Bijzonder') + '</span>');
+      items.push('<span class="mn-ev sp">' + (s.title || s.name || s.t || 'Bijzonder') + '</span>');
     });
     evs.forEach(function(ev){
       var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
       items.push('<span class="mn-ev"' + (lnk ? ' style="border-left-color:' + lnk.kleur + '"' : '') + '>'
         + (ev.st ? '<b>' + ev.st.slice(0,5) + '</b> ' : '') + ev.title + '</span>');
-    });
-    deadlines.forEach(function(t){
-      items.push('<span class="mn-ev dl">' + t.title + '</span>');
     });
 
     var zichtbaar = items.slice(0, 3);
