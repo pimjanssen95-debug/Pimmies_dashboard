@@ -7189,8 +7189,68 @@ function mnClickEl(el9){mnClick(el9.getAttribute('data-ds'));}
 function mnClickEl2(btn,date){selDay=date;setPlTab(plTabBtn('dag'),'dag');}
 
 function mnClick(date) {
-  selDay=date;
+  var dt = new Date(date+'T00:00');
+  var lbl = dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+  lbl = lbl.charAt(0).toUpperCase() + lbl.slice(1);
+
+  var evs = evsFor(date).filter(function(e){ return !e.isDeadline; })
+    .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
+  var spec = (S.specials||[]).filter(function(s){ return s.date===date; });
+  var dl = (S.tasks||[]).filter(function(t){ return !t.done && t.deadline===date; });
+
+  var meta = [];
+  if(evs.length) meta.push(evs.length + ' blok' + (evs.length===1?'':'ken'));
+  if(spec.length) meta.push(spec.length + ' bijzonder');
+  if(dl.length) meta.push(dl.length + ' deadline' + (dl.length===1?'':'s'));
+
+  var acties = [
+    {l:'Afspraak toevoegen', ic:icon('plus',16), soort:'pri',
+     klik:"closeModal();mnNieuwBlok('"+date+"')"},
+    {l:'Bijzondere dag toevoegen', ic:icon('flag',16),
+     klik:"closeModal();mnNieuwSpeciaal('"+date+"')"},
+    {l:'Deze dag openen', ic:icon('arrow',16),
+     klik:"closeModal();mnNaarDag('"+date+"')"}
+  ];
+
+  // wat er al staat, direct aan te tikken
+  spec.forEach(function(s){
+    acties.push({l:(s.title || s.name || 'Bijzonder'), ic:icon('flag',16),
+                 klik:"closeModal();mnWegSpeciaal('"+date+"','"+(s.id||'')+"')"});
+  });
+  evs.forEach(function(ev){
+    acties.push({l:(ev.st ? ev.st + ' \u00b7 ' : '') + ev.title, ic:icon('clock',16),
+                 klik:"closeModal();wkBlokVenster('"+ev.id+"','"+date+"')"});
+  });
+
+  rijVenster(lbl, meta.join(' \u00b7 ') || 'Nog niets gepland', acties);
+}
+function mnNaarDag(date){
+  selDay = date;
   setPlTab(plTabBtn('dag'), 'dag');
+}
+function mnNieuwBlok(date){
+  window._vdPlanTaak = null;
+  openEvEditor(null, date);
+}
+function mnNieuwSpeciaal(date){
+  var dt = new Date(date+'T00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+  vraagTekst('Bijzondere dag', dt, 'Bijvoorbeeld: verjaardag Sanne', '', function(v){
+    if(!S.specials) S.specials = [];
+    S.specials.push({ id:'sp'+Date.now(), date:date, title:stripEmoji(v) });
+    save();
+    if(typeof rPlBody === 'function') rPlBody(); else hertekenNu();
+    toast('Toegevoegd op ' + dt, function(){ undo(); });
+  }, 'Toevoegen');
+}
+function mnWegSpeciaal(date, id){
+  var s = (S.specials||[]).find(function(x){ return id ? x.id===id : x.date===date; });
+  var naam = s ? (s.title || s.name || 'Bijzondere dag') : 'Bijzondere dag';
+  vraagBevestiging('Verwijderen?', '\u201c' + naam + '\u201d wordt van deze dag gehaald.', 'Verwijderen', function(){
+    S.specials = (S.specials||[]).filter(function(x){ return id ? x.id!==id : !(x.date===date); });
+    save();
+    if(typeof rPlBody === 'function') rPlBody(); else hertekenNu();
+    toast(naam + ' verwijderd', function(){ undo(); });
+  }, true);
 }
 
 function addMaandEvent() {
@@ -8125,6 +8185,12 @@ function rProj() {
             var openT=pt.filter(function(x){return !x.done;});
             var doneT=pt.filter(function(x){return x.done;});
             var shown=showDone?pt:pt.filter(function(x){return !x.done||x.doneAt===td();});
+            shown = shown.slice().sort(function(a,b){
+              if(!!a.done !== !!b.done) return a.done ? 1 : -1;
+              var oa = (a.ord !== undefined) ? a.ord : 9999;
+              var ob = (b.ord !== undefined) ? b.ord : 9999;
+              return oa - ob;
+            });
             var eerder=doneT.filter(function(x){return x.doneAt!==td();});
             var toggleBtn=eerder.length
               ? '<button class="eerder-rij'+(showDone?' open':'')+'" data-pid="'+p.id+'" onclick="togProjShowDone(this)">'
@@ -8491,7 +8557,7 @@ function rustTitleDone(el){
   t.done = !t.done;
   if(t.done){ t.doneAt = td(); } else { delete t.doneAt; }
   save();
-  renderTakenTab(window._takenTab);
+  hertekenNu();
 }
 function togTaakRustEl(el){
   var tid = el.getAttribute('data-tid');
@@ -9109,11 +9175,12 @@ function sleepKlaar(s){
       var t = findTask(id);
       if(t) t.ord = i;
     });
+    var opTaken = !!document.querySelector('[data-s=taken].on');
     var wasHand = (window._takenSort === 'hand');
-    window._takenSort = 'hand';
+    if(opTaken) window._takenSort = 'hand';
     save();
-    renderTakenTab(window._takenTab);
-    toast(wasHand ? 'Volgorde aangepast' : 'Eigen volgorde aangezet', function(){ undo(); });
+    hertekenNu();
+    toast((opTaken && !wasHand) ? 'Eigen volgorde aangezet' : 'Volgorde aangepast', function(){ undo(); });
   }
 }
 // ══════════════════════════════════════════════════════════════
