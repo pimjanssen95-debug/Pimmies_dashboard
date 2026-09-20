@@ -3425,6 +3425,93 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
 .tkz-meer:active{transform:scale(.92)}
 .tkz.tkz-sub .tkz-meer{width:26px;height:26px}
 @media(prefers-reduced-motion:reduce){.tkz-check,.tkz-meer{transition:none;animation:none}}
+
+/* ══════════ Inbox ══════════ */
+.ib-tel{font-size:12.5px;font-weight:700;color:var(--acc);background:var(--acc-soft);
+  border:1px solid var(--acc-line);border-radius:99px;padding:3px 10px;
+  font-variant-numeric:tabular-nums}
+.ib-vak{display:flex;gap:8px;margin-bottom:6px}
+.ib-vak input{
+  flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--border);color:var(--text);
+  font-family:var(--font-ui);font-size:15px;outline:none;
+  transition:border-color .15s}
+.ib-vak input::placeholder{color:var(--text3)}
+.ib-vak input:focus{border-color:var(--acc-line)}
+.ib-btn{
+  width:46px;height:46px;flex-shrink:0;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--acc);border:1px solid var(--acc);color:#fff;
+  transition:opacity .15s,transform .12s}
+.ib-btn:hover{opacity:.92}
+.ib-btn:active{transform:scale(.94)}
+.ib-btn svg{stroke:#fff}
+.ib-hint{font-size:11.5px;color:var(--text3);margin-bottom:16px;padding-left:2px}
+
+.ib-leeg{text-align:center;padding:28px 16px}
+.ib-leeg-e{font-size:28px;margin-bottom:10px;opacity:.6}
+.ib-leeg-t{font-size:13px;color:var(--text3);line-height:1.6}
+
+.bnav-item{position:relative}
+.bnav-badge{
+  position:absolute;top:4px;right:calc(50% - 18px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+  background:var(--acc);color:#fff;font-size:9.5px;font-weight:700;font-style:normal;
+  display:none;align-items:center;justify-content:center;line-height:1;
+  font-variant-numeric:tabular-nums}
+.bnav-badge:not(:empty){display:flex}
+
+/* ══════════ Week: capaciteit, dagtaken en voorraad ══════════ */
+.wk-uren i{font-style:normal;color:var(--text3);font-weight:400;margin-left:5px;font-size:10px}
+.wk-uren.bijnavol{color:var(--acc)}
+.wk-uren.tevol{color:#C5524A}
+
+.wk-taken{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.wk-taak{display:flex;align-items:center;gap:8px;padding:5px 4px}
+.wk-taak-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.wk-taak-t{flex:1;min-width:0;font-size:12.5px;color:var(--text2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-taak-e{font-size:10.5px;color:var(--text3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.wk-taak-x{background:none;border:0;color:var(--text3);cursor:pointer;padding:3px 2px;
+  font-size:11px;flex-shrink:0;transition:color .15s}
+.wk-taak-x:hover{color:#C5524A}
+
+.vr{margin-top:18px;border:1px solid var(--border);border-radius:13px;overflow:hidden;
+  background:var(--bg2)}
+.vr-hd{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;min-height:48px;
+  background:none;border:0;cursor:pointer;font-family:var(--font-ui);text-align:left;
+  transition:background .14s}
+.vr-hd:hover{background:var(--acc-softer)}
+.vr-chev{display:inline-flex;color:var(--text3);transition:transform .22s;flex-shrink:0}
+.vr-hd.open .vr-chev{transform:rotate(90deg)}
+.vr-t{flex:1;font-size:13.5px;font-weight:600;color:var(--text)}
+.vr-n{font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);
+  border:1px solid var(--acc-line);border-radius:99px;padding:2px 9px;
+  font-variant-numeric:tabular-nums}
+.vr-body{padding:2px 14px 14px;animation:vouwUit .22s cubic-bezier(.22,.61,.36,1)}
+.vr-rij{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.vr-rij:last-child{border-bottom:0}
+.vr-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.vr-dot.doel{background:transparent;border:1.5px solid var(--acc)}
+.vr-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.vr-titel{font-size:13.5px;color:var(--text);line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr-meta{font-size:11px;color:var(--text3);line-height:1.4;
+  display:flex;align-items:center;gap:4px}
+.vr-est{font-size:11px;color:var(--text3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.vr-plan{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:32px;height:32px;border-radius:9px;cursor:pointer;
+  background:var(--bg3);border:1px solid var(--border);color:var(--text3);
+  transition:border-color .15s,color .15s}
+.vr-plan:hover{border-color:var(--acc-line);color:var(--acc)}
+.vr-kop{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);margin:14px 0 4px}
+.vr-leeg{font-size:12.5px;color:var(--text3);font-style:italic;padding:10px 0}
+.vr-klaar{display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:18px;padding:14px;border-radius:12px;
+  background:var(--acc-softer);border:1px dashed var(--acc-line);
+  font-size:12.5px;color:var(--acc);font-weight:600}
+@media(prefers-reduced-motion:reduce){.vr-body{animation:none}.vr-chev{transition:none}}
 </style>
 <script type="module">
   // Firebase laden met foutafhandeling. Faalt het laden (offline, CDN-blokkade)?
@@ -3541,6 +3628,7 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
   <div class="ni on" data-s="dash"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
   <div class="ni" data-s="vandaag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>Vandaag</div>
   <div class="gl">Elke dag</div>
+  <div class="ni" data-s="inbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Inbox</div>
   <div class="ni" data-s="taken"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Taken</div>
   <div class="ni" data-s="proj"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Projecten</div>
   <div class="ni" data-s="rout"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>Routine</div>
@@ -3578,14 +3666,15 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
   <button class="bnav-item" data-bs="vandaag" onclick="navToSection('vandaag')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Vandaag</span></button>
   <button class="bnav-plus" onclick="toggleQuickAdd()" aria-label="Snel toevoegen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="bnav-item" data-bs="taken" onclick="navToSection('taken')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Taken</span></button>
-  <button class="bnav-item" data-bs="review" onclick="navToSection('review')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-5"/></svg><span>Review</span></button>
+  <button class="bnav-item" data-bs="inbox" onclick="navToSection('inbox')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span><i class="bnav-badge" id="ibBadge"></i></button>
 </nav>
 
 <!-- Quick-add sheet -->
 <div class="qa-ov" id="qaOv" onclick="closeQuickAdd()"></div>
 <div class="qa-sheet" id="qaSheet" role="dialog" aria-label="Snel toevoegen">
   <div class="qa-hd">Snel toevoegen</div>
-  <button class="qa-primary" onclick="qaGo('taak')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Taak</button>
+  <button class="qa-primary" onclick="qaGo('inbox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>In je inbox</button>
+  <button class="qa-primary" style="background:var(--bg3);border:1px solid var(--border);color:var(--text2)" onclick="qaGo('taak')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Taak</button>
   <div class="qa-grid">
     <button class="qa-item" onclick="qaGo('habit')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Habit</span></button>
     <button class="qa-item" onclick="qaGo('rout')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Routine</span></button>
@@ -4209,6 +4298,7 @@ function doeHerstel(d){
   toast('Teruggezet naar ' + snapLabel(d), function(){ undo(); });
 }
 function hertekenNu(){
+  try{ ibBadgeBij(); }catch(e){}
   try{
     var actief = document.querySelector('.ni.on');
     var sec = actief ? actief.getAttribute('data-s') : null;
@@ -4307,7 +4397,7 @@ function normalizeData(){
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
 const RENDERS = {
   dash:rDash, vandaag:rVandaag, plan:rPlan, review:rReview, visie:rVisie, eig:rEig, rules:rRules, goals:rGoals,
-  proj:rProj, taken:rTaken, hab:rHab, rout:rRout, refl:rRefl, fit:rFit, supp:rSupp, fin:rFin, werk:rWerk, oef:rOef,
+  inbox:rInbox, proj:rProj, taken:rTaken, hab:rHab, rout:rRout, refl:rRefl, fit:rFit, supp:rSupp, fin:rFin, werk:rWerk, oef:rOef,
   shop:rShop, lees:rLees, ops:rOps, gerecht:rGerecht, ctc:rCtc, qt:rQt, notes:rNotes, settings:rSettings, help:rHelp
 };
 document.querySelectorAll('.ni').forEach(n => n.addEventListener('click', () => {
@@ -5556,7 +5646,8 @@ function closeQuickAdd(){
 }
 function qaGo(w){
   closeQuickAdd();
-  if(w==='taak'){ openAddTaskModal(); }
+  if(w==='inbox'){ window._ibFocus = true; navToSection('inbox'); }
+  else if(w==='taak'){ openAddTaskModal(); }
   else if(w==='habit'){ navToSection('hab'); addHabItem(); }
   else if(w==='rout'){ navToSection('rout'); }
   else if(w==='note'){ navToSection('notes'); addNoteModal(); }
@@ -6993,11 +7084,7 @@ function rWeekView(cal, dates){
     var evs = evsFor(d).filter(function(e){ return !e.isDeadline; })
       .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
     var open = !!window._wkOpen[d];
-    var uren = evs.reduce(function(a,e){
-      if(!e.st || !e.et) return a;
-      var s = tijdMin(e.st), t = tijdMin(e.et);
-      return a + Math.max(0, t - s);
-    }, 0);
+    var cap = dagCapaciteit(d);
 
     var rijen = evs.length
       ? evs.map(function(ev){ return wkBlok(ev, d, open); }).join('')
@@ -7008,9 +7095,10 @@ function rWeekView(cal, dates){
       +   '<span class="wk-chev">' + icon('arrow',13) + '</span>'
       +   '<span class="wk-naam">' + dt.toLocaleDateString('nl-NL',{weekday:'long'}) + '</span>'
       +   '<span class="wk-nr">' + dt.getDate() + ' ' + dt.toLocaleDateString('nl-NL',{month:'short'}) + '</span>'
-      +   (uren ? '<span class="wk-uren">' + wkUurTxt(uren) + '</span>' : '')
+      +   wkCapBadge(cap)
       + '</button>'
       + '<div class="wk-body">' + rijen
+      +   (cap.taken.length ? wkDagTaken(cap.taken) : '')
       +   (open
             ? '<button class="wk-add" onclick="plNieuwBlok(\'' + d + '\')">' + icon('plus',12) + ' Blok op deze dag</button>'
             : '')
@@ -7018,7 +7106,166 @@ function rWeekView(cal, dates){
       + '</div>';
   }).join('');
 
-  cal.innerHTML = kop + body;
+  cal.innerHTML = kop + body + wkVoorraad(dates);
+}
+
+// ── Hoeveel tijd heb ik die dag, en hoeveel is er al belegd? ──
+function dagCapaciteit(d){
+  var evs = evsFor(d).filter(function(e){ return !e.isDeadline; });
+  var ruimte = evs.reduce(function(a,e){
+    if(!e.st || !e.et) return a;
+    return a + Math.max(0, tijdMin(e.et) - tijdMin(e.st));
+  }, 0);
+  var taken = (S.tasks||[]).filter(function(t){
+    return !t.done && !t.parentId && t.focusDate === d;
+  });
+  var belegd = taken.reduce(function(a,t){ return a + (parseInt(t.estimate,10) || 0); }, 0);
+  var zonder = taken.filter(function(t){ return !t.estimate; }).length;
+  return { ruimte:ruimte, belegd:belegd, taken:taken, zonder:zonder };
+}
+function wkCapBadge(cap){
+  if(!cap.ruimte && !cap.taken.length) return '';
+  if(!cap.belegd){
+    return '<span class="wk-uren">' + (cap.ruimte ? wkUurTxt(cap.ruimte) : '')
+      + (cap.taken.length ? '<i>' + cap.taken.length + ' taken</i>' : '') + '</span>';
+  }
+  var vol = cap.ruimte ? (cap.belegd / cap.ruimte) : 2;
+  var kl = vol > 1 ? ' tevol' : (vol > 0.85 ? ' bijnavol' : '');
+  return '<span class="wk-uren' + kl + '">'
+    + wkUurTxt(cap.belegd) + ' / ' + (cap.ruimte ? wkUurTxt(cap.ruimte) : '\u2013')
+    + (cap.zonder ? '<i>+' + cap.zonder + '</i>' : '')
+    + '</span>';
+}
+function wkDagTaken(taken){
+  return '<div class="wk-taken">' + taken.map(function(t){
+    var p = proj(t);
+    return '<div class="wk-taak">'
+      + '<span class="wk-taak-dot"' + (p ? ' style="background:' + p.color + '"' : '') + '></span>'
+      + '<span class="wk-taak-t">' + t.title + '</span>'
+      + (t.estimate ? '<span class="wk-taak-e">' + estLabel(t.estimate) + '</span>' : '')
+      + '<button class="wk-taak-x" onclick="wkHaalWeg(\'' + t.id + '\')" title="Terug naar de voorraad" aria-label="Terug">\u2715</button>'
+      + '</div>';
+  }).join('') + '</div>';
+}
+
+// ── De voorraad: alles wat nog geen dag heeft ──
+function wkVoorraad(dates){
+  if(!window._vrOpen) window._vrOpen = {};
+  var open = !!window._vrOpen.aan;
+
+  var taken = (S.tasks||[]).filter(function(t){
+    return !t.done && !t.parentId && !t.focusDate;
+  });
+  // eerstvolgende stap van elk lopend doel
+  var doelen = (S.goals||[]).filter(function(g){
+    return !g.done && g.nextAction && !(S.tasks||[]).some(function(t){
+      return !t.done && t.goalId === g.id && t.focusDate;
+    });
+  });
+
+  var n = taken.length + doelen.length;
+  if(!n && !open) return '<div class="vr-klaar">' + icon('check',14,'var(--acc)') + ' Alles heeft een dag</div>';
+
+  var kop = '<button class="vr-hd' + (open?' open':'') + '" onclick="togVoorraad()">'
+    + '<span class="vr-chev">' + icon('arrow',13) + '</span>'
+    + '<span class="vr-t">Nog niet ingepland</span>'
+    + '<span class="vr-n">' + n + '</span>'
+    + '</button>';
+
+  if(!open) return '<div class="vr">' + kop + '</div>';
+
+  var rijen = taken.map(function(t){
+    var p = proj(t);
+    var meta = [];
+    if(p) meta.push('<span style="color:' + p.color + '">' + p.name + '</span>');
+    if(t.prio === 'hoog') meta.push('dringend');
+    if(t.deadline) meta.push('deadline ' + new Date(t.deadline+'T00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'}));
+    return '<div class="vr-rij">'
+      + '<span class="vr-dot"' + (p ? ' style="background:' + p.color + '"' : '') + '></span>'
+      + '<span class="vr-mid">'
+      +   '<span class="vr-titel">' + t.title + '</span>'
+      +   (meta.length ? '<span class="vr-meta">' + meta.join(' \u00b7 ') + '</span>' : '')
+      + '</span>'
+      + (t.estimate ? '<span class="vr-est">' + estLabel(t.estimate) + '</span>' : '')
+      + '<button class="vr-plan" onclick="wkPlanTaak(\'' + t.id + '\')">' + icon('calendar',13) + '</button>'
+      + '</div>';
+  }).join('');
+
+  var doelRijen = doelen.map(function(g){
+    return '<div class="vr-rij doel">'
+      + '<span class="vr-dot doel"></span>'
+      + '<span class="vr-mid">'
+      +   '<span class="vr-titel">' + g.nextAction + '</span>'
+      +   '<span class="vr-meta">' + icon('target',10) + ' ' + g.title + '</span>'
+      + '</span>'
+      + '<button class="vr-plan" onclick="wkDoelNaarTaak(\'' + g.id + '\')">' + icon('plus',13) + '</button>'
+      + '</div>';
+  }).join('');
+
+  return '<div class="vr open">' + kop
+    + '<div class="vr-body">'
+    +   (rijen || '')
+    +   (doelRijen ? '<div class="vr-kop">Eerstvolgende stap</div>' + doelRijen : '')
+    +   (!rijen && !doelRijen ? '<div class="vr-leeg">Niets meer op de plank</div>' : '')
+    + '</div></div>';
+}
+function togVoorraad(){
+  if(!window._vrOpen) window._vrOpen = {};
+  window._vrOpen.aan = !window._vrOpen.aan;
+  rPlBody();
+}
+
+// ── Een taak een dag geven ──
+function wkPlanTaak(tid){
+  var t = findTask(tid);
+  if(!t) return;
+  var dagen = wkDatums();
+  var acties = dagen.map(function(d){
+    var dt = new Date(d+'T00:00');
+    var cap = dagCapaciteit(d);
+    var lbl = dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'short'});
+    var vrij = cap.ruimte - cap.belegd;
+    var sub = cap.ruimte
+      ? (vrij > 0 ? wkUurTxt(vrij) + ' vrij' : 'vol')
+      : 'geen blokken';
+    return { l: lbl.charAt(0).toUpperCase() + lbl.slice(1) + ' \u00b7 ' + sub,
+             ic: icon('calendar',16),
+             klik: "wkZetDag('" + tid + "','" + d + "')" };
+  });
+  acties.push({l:'Later \u2014 laat in de voorraad', ic:'\u2715', klik:"closeModal()"});
+  rijVenster(t.title, t.estimate ? estLabel(t.estimate) : 'Op welke dag?', acties);
+}
+function wkZetDag(tid, d){
+  var t = findTask(tid);
+  if(t) t.focusDate = d;
+  save(); closeModal(); rPlBody();
+  var lbl = new Date(d+'T00:00').toLocaleDateString('nl-NL',{weekday:'long'});
+  toast('Ingepland op ' + lbl, function(){ undo(); });
+}
+function wkHaalWeg(tid){
+  var t = findTask(tid);
+  if(t) delete t.focusDate;
+  save(); rPlBody();
+  toast('Terug in de voorraad', function(){ undo(); });
+}
+function wkDoelNaarTaak(gid){
+  var g = (S.goals||[]).find(function(x){ return x.id===gid; });
+  if(!g) return;
+  var t = { id:'tk'+Date.now()+Math.random().toString(36).slice(2,4),
+            title:g.nextAction, proj:'', prio:'normaal', done:false,
+            goalId:gid, created:td() };
+  S.tasks.push(t);
+  save();
+  wkPlanTaak(t.id);
+}
+function wkDatums(){
+  if(typeof wkDates === 'function'){
+    try{ return wkDates(wkOff); }catch(e){}
+  }
+  var s = weekStartVan(selDay || td());
+  var uit = [];
+  for(var i=0;i<7;i++){ var d = new Date(s); d.setDate(d.getDate()+i); uit.push(dstr(d)); }
+  return uit;
 }
 function tijdMin(t){
   if(!t) return 0;
@@ -9407,6 +9654,122 @@ function openEvTaskPicker(evId){
   });
   acties.push({l:'Nieuwe taak maken', ic:icon('plus',16), klik:"closeModal();nieuweBlokTaak('"+evId+"')"});
   rijVenster('Taak koppelen', 'aan \u201c' + ev.title + '\u201d', acties);
+}
+// ══════════════════════════════════════════════════════════════
+//  INBOX — vastleggen zonder te beslissen
+// ══════════════════════════════════════════════════════════════
+function inboxLijst(){ return (S.inbox || []).slice().reverse(); }
+function inboxAantal(){ return (S.inbox || []).length; }
+
+function ibBadgeBij(){
+  var b = el('ibBadge');
+  if(!b) return;
+  var n = inboxAantal();
+  b.textContent = n > 9 ? '9+' : (n || '');
+  b.style.display = n ? '' : 'none';
+}
+function rInbox(){
+  var items = inboxLijst();
+  var html = '<div class="ph"><div class="pt">Inbox</div>'
+    + (items.length ? '<span class="ib-tel">' + items.length + '</span>' : '')
+    + '</div>'
+
+    + '<div class="ib-vak">'
+    +   '<input type="text" id="ibInp" placeholder="Wat zit er in je hoofd?" '
+    +     'onkeydown="if(event.key===\'Enter\'){event.preventDefault();ibVoegToe();}">'
+    +   '<button class="ib-btn" onclick="ibVoegToe()" aria-label="Toevoegen">' + icon('plus',16) + '</button>'
+    + '</div>'
+    + '<div class="ib-hint">Gooi het erin en ga verder. Sorteren doe je later.</div>';
+
+  if(items.length){
+    html += '<div class="card">'
+      + items.map(function(x){
+          return '<div class="tkz">'
+            + '<span class="tkz-check" aria-hidden="true"></span>'
+            + '<span class="tkz-titlewrap" onclick="ibVenster(\'' + x.id + '\')" title="Wat wordt dit?">'
+            +   '<span class="tkz-title">' + x.t + '</span>'
+            +   '<span class="tkz-meta">' + ibOuderdom(x.c) + '</span>'
+            + '</span>'
+            + '<button class="tkz-meer" onclick="ibVenster(\'' + x.id + '\')" aria-label="Verwerken">'
+            +   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>'
+            + '</button>'
+            + '</div>';
+        }).join('')
+      + '</div>';
+  } else {
+    html += '<div class="card"><div class="ib-leeg">'
+      + '<div class="ib-leeg-e">\u2728</div>'
+      + '<div class="ib-leeg-t">Je inbox is leeg.<br>Alles wat je bedenkt kan hier in \u2014 later bepaal je wat het wordt.</div>'
+      + '</div></div>';
+  }
+  M.innerHTML = html;
+  setTimeout(function(){ var i = el('ibInp'); if(i && window._ibFocus){ i.focus(); window._ibFocus = false; } }, 60);
+}
+function ibOuderdom(c){
+  if(!c) return '';
+  if(c === td()) return 'vandaag';
+  var g = new Date(); g.setDate(g.getDate()-1);
+  if(c === dstr(g)) return 'gisteren';
+  var dagen = Math.round((new Date(td()+'T00:00') - new Date(c+'T00:00')) / 86400000);
+  return dagen + ' dagen geleden';
+}
+function ibVoegToe(){
+  var i = el('ibInp');
+  if(!i || !i.value.trim()) return;
+  if(!S.inbox) S.inbox = [];
+  S.inbox.push({ id:'ib'+Date.now()+Math.random().toString(36).slice(2,4),
+                 t: stripEmoji(i.value.trim()), c: td() });
+  save();
+  window._ibFocus = true;
+  rInbox();
+  var v = el('ibInp'); if(v) v.value = '';
+  toast('Vastgelegd', function(){ undo(); });
+}
+// Wat wordt het?
+function ibVenster(id){
+  var x = (S.inbox||[]).find(function(y){ return y.id===id; });
+  if(!x) return;
+  rijVenster(x.t, 'Vastgelegd ' + ibOuderdom(x.c), [
+    {l:'Taak maken', ic:icon('check',16), soort:'pri', klik:"ibNaarTaak('"+id+"')"},
+    {l:'Aantekening maken', ic:icon('edit',16), klik:"ibNaarNotitie('"+id+"')"},
+    {l:'Tekst aanpassen', ic:icon('edit',16), klik:"closeModal();ibHernoem('"+id+"')"},
+    {l:'Weggooien', ic:'\u2715', soort:'danger', klik:"ibWeg('"+id+"')"}
+  ]);
+}
+function ibNaarTaak(id){
+  var x = (S.inbox||[]).find(function(y){ return y.id===id; });
+  if(!x) return;
+  if(!S.tasks) S.tasks = [];
+  S.tasks.push({ id:'tk'+Date.now()+Math.random().toString(36).slice(2,4),
+                 title:x.t, proj:'', prio:'normaal', done:false, created:td() });
+  S.inbox = (S.inbox||[]).filter(function(y){ return y.id!==id; });
+  save(); closeModal(); rInbox();
+  toast('Staat nu bij je taken', function(){ undo(); });
+}
+function ibNaarNotitie(id){
+  var x = (S.inbox||[]).find(function(y){ return y.id===id; });
+  if(!x) return;
+  if(!S.notes) S.notes = [];
+  S.notes.unshift({ id:'n'+Date.now(), t:x.t, body:'', date:td() });
+  S.inbox = (S.inbox||[]).filter(function(y){ return y.id!==id; });
+  save(); closeModal(); rInbox();
+  toast('Staat nu bij je aantekeningen', function(){ undo(); });
+}
+function ibHernoem(id){
+  var x = (S.inbox||[]).find(function(y){ return y.id===id; });
+  if(!x) return;
+  vraagTekst('Aanpassen', '', 'Wat bedoelde je?', x.t, function(v){
+    x.t = stripEmoji(v);
+    save(); rInbox();
+    toast('Aangepast', function(){ undo(); });
+  }, 'Opslaan');
+}
+function ibWeg(id){
+  var x = (S.inbox||[]).find(function(y){ return y.id===id; });
+  var naam = x ? x.t : 'Item';
+  S.inbox = (S.inbox||[]).filter(function(y){ return y.id!==id; });
+  save(); closeModal(); rInbox();
+  toast(naam + ' weggegooid', function(){ undo(); });
 }
 function togRij(btn){
   var key = btn.getAttribute('data-key');
