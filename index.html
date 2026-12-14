@@ -1356,6 +1356,278 @@ body[data-theme="light"] .fin-ov-card {
   font-size:11px; padding: 4px 8px; text-decoration: underline;
 }
 .ger-del-dish:hover { color: var(--acc); }
+/* ─── Jaaroverzicht ─────────────────────────────────────────────────── */
+.jr-kiez{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jr-k{
+  background:var(--bg2);border:1px solid var(--border);color:var(--text3);
+  border-radius:9px;padding:6px 13px;font-size:12px;font-family:var(--font-ui);cursor:pointer;
+  flex-shrink:0;transition:border-color .15s,color .15s;
+}
+.jr-k.on{border-color:var(--acc);color:var(--acc)}
+.jr-k:hover{color:var(--text)}
+.jr-grote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.jr-g{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:15px 11px;text-align:center}
+.jr-g.acc{border-color:var(--acc)}
+.jr-g-n{font-family:var(--font-display);font-size:19px;color:var(--text);line-height:1.15;word-break:break-all}
+.jr-g.acc .jr-g-n{color:var(--acc)}
+.jr-g-l{font-size:10px;color:var(--text3);margin-top:5px;letter-spacing:.04em;text-transform:uppercase}
+.jr-open{background:var(--bg3);border-radius:9px;padding:9px 13px;font-size:12px;color:var(--text2);margin-bottom:14px}
+.jr-kop{
+  font-size:11px;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;
+  margin:20px 0 9px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.jr-kop-s{font-size:10.5px;letter-spacing:0;text-transform:none}
+.jr-link{color:var(--acc);cursor:pointer}
+.jr-link:hover{text-decoration:underline}
+.jr-res{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--acc);
+  border-radius:11px;padding:13px 15px;
+}
+.jr-res-t{font-size:13px;color:var(--text)}
+.jr-res-s{font-size:10.5px;color:var(--text3);margin-top:3px}
+.jr-res-b{font-family:var(--font-display);font-size:19px;color:var(--acc);flex-shrink:0}
+.jr-uren{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 15px}
+.jr-u-top{font-size:12.5px;color:var(--text2)}
+.jr-u-top b{font-family:var(--font-display);font-size:18px;color:var(--text);margin-right:3px}
+.jr-u-bar{height:6px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:10px 0 9px}
+.jr-u-v{height:100%;background:var(--acc);border-radius:4px;transition:width .5s ease}
+.jr-u-sub{font-size:11.5px;color:var(--text2);line-height:1.5}
+.jr-u-sub b{color:var(--acc)}
+.jr-u-let{font-size:10.5px;color:var(--text3);line-height:1.5;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.jr-graf{display:flex;align-items:flex-end;gap:4px;height:108px;padding:0 2px}
+.jr-mx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;height:100%}
+.jr-mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.jr-mo,.jr-mk{width:42%;border-radius:3px 3px 0 0;min-height:1px;transition:height .4s ease}
+.jr-mo{background:var(--acc)}
+.jr-mk{background:var(--border)}
+.jr-ml{font-size:9px;color:var(--text3);margin-top:5px}
+.jr-leg{display:flex;gap:16px;justify-content:center;margin-top:9px;font-size:10.5px;color:var(--text3)}
+.jr-leg span{display:flex;align-items:center;gap:5px}
+.jr-leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.jr-leg i.o{background:var(--acc)}
+.jr-leg i.k{background:var(--border)}
+.jr-cats{display:flex;flex-direction:column;gap:9px}
+.jr-c{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+.jr-c-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text)}
+.jr-c-top b{font-family:var(--font-display);font-weight:400}
+.jr-c-bar{height:4px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:7px}
+.jr-c-bar div{height:100%;background:var(--acc);border-radius:3px;transition:width .4s ease}
+.jr-kws{display:flex;flex-direction:column}
+.jr-kw{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--bg2);border:1px solid var(--border);border-bottom:none;
+  border-radius:11px 11px 0 0;padding:11px 13px;
+}
+.jr-kw.dichtbij{border-color:var(--acc)}
+.jr-kw-t{font-size:13px;color:var(--text)}
+.jr-kw-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+.jr-kw-r{text-align:right;flex-shrink:0}
+.jr-kw-b{font-family:var(--font-display);font-size:15px;color:var(--text)}
+.jr-kw-m{font-size:9.5px;color:var(--text3)}
+.jr-kw-dl{
+  background:var(--bg3);border:1px solid var(--border);border-top:none;
+  border-radius:0 0 11px 11px;padding:7px 13px;font-size:10.5px;color:var(--text3);margin-bottom:9px;
+}
+.jr-kw-dl.let{color:var(--acc);border-color:var(--acc)}
+.jr-slot{margin-top:20px;font-size:10.5px;color:var(--text3);line-height:1.55;padding:11px 13px;background:var(--bg2);border-radius:10px}
+@media(max-width:600px){
+  .jr-grote{gap:6px}
+  .jr-g{padding:12px 6px}
+  .jr-g-n{font-size:14px}
+  .jr-graf{height:88px;gap:2px}
+  .jr-ml{font-size:8px}
+}
+
+/* ─── Bonnetjes ─────────────────────────────────────────────────────── */
+.bon-vak{margin-top:14px}
+.bon-kies{
+  width:100%;background:none;border:1px dashed var(--border);color:var(--text3);
+  border-radius:10px;padding:11px;font-size:12.5px;font-family:var(--font-ui);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:border-color .18s,color .18s;
+}
+.bon-kies:hover{border-color:var(--acc);color:var(--acc)}
+.bon-kies svg{fill:currentColor}
+.bon-uit{font-size:10.5px;color:var(--text3);margin-top:6px;line-height:1.45;text-align:center}
+.bon-vb{
+  display:flex;align-items:center;gap:11px;background:var(--bg3);
+  border-radius:10px;padding:9px 11px;position:relative;
+}
+.bon-vb img{width:42px;height:42px;object-fit:cover;border-radius:7px;flex-shrink:0;background:#fff}
+.bon-vb-r{flex:1;min-width:0}
+.bon-vb-t{font-size:12.5px;color:var(--text)}
+.bon-vb-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+.bon-vb-s a{color:var(--acc);text-decoration:none}
+.bon-x{
+  background:none;border:none;color:var(--text3);font-size:14px;cursor:pointer;
+  padding:4px 6px;flex-shrink:0;line-height:1;
+}
+.bon-x:hover{color:var(--acc)}
+.zak-bon{color:var(--acc);cursor:pointer;white-space:nowrap}
+.zak-bon svg{fill:currentColor;vertical-align:-1px}
+.zak-bon:hover{text-decoration:underline}
+.bon-groot{max-width:92vw!important;width:520px}
+.bon-groot img{width:100%;max-height:70vh;object-fit:contain;border-radius:9px;background:#fff;display:block}
+
+/* ─── ETEN & KOSTEN ─────────────────────────────────────────────────── */
+.et-nieuw{
+  width:100%;background:var(--acc);border:none;color:#fff;border-radius:12px;
+  padding:12px;font-size:13px;font-weight:600;font-family:var(--font-ui);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:16px;
+  transition:filter .18s,transform .12s;
+}
+.et-nieuw:hover{filter:brightness(1.08)}
+.et-nieuw:active{transform:scale(.985)}
+
+.et-grote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:20px}
+.et-groot{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:16px 12px;text-align:center;
+}
+.et-groot.acc{border-color:var(--acc)}
+.et-groot-n{font-family:var(--font-display);font-size:23px;color:var(--text);line-height:1.1}
+.et-groot.acc .et-groot-n{color:var(--acc)}
+.et-groot-l{font-size:10px;color:var(--text3);margin-top:5px;letter-spacing:.04em;text-transform:uppercase}
+
+.et-kop{
+  font-size:11px;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;
+  margin:18px 0 9px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.et-kop-s{font-size:11px;color:var(--acc);letter-spacing:0;text-transform:none}
+
+.et-hint{
+  background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--acc);
+  border-radius:11px;padding:13px 15px;font-size:12.5px;color:var(--text2);line-height:1.55;margin-bottom:16px;
+}
+.et-leeg{font-size:12px;color:var(--text3);padding:10px 2px;line-height:1.5}
+
+.et-posten{display:flex;flex-direction:column;gap:11px}
+.et-post{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:11px 13px}
+.et-post-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.et-post-n{font-size:13px;color:var(--text);font-weight:500}
+.et-post-b{font-size:14px;color:var(--text);font-family:var(--font-display)}
+.et-post-b small{font-size:10px;color:var(--text3);font-family:var(--font-ui);margin-left:2px}
+.et-bar{height:4px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:8px 0 6px}
+.et-bar-v{height:100%;background:var(--acc);border-radius:3px;transition:width .4s ease}
+.et-post-sub{font-size:10.5px;color:var(--text3)}
+
+.et-pp{background:var(--bg2);border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.et-pp-r{
+  display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
+  padding:10px 13px;border-bottom:1px solid var(--border);
+}
+.et-pp-r:last-child{border-bottom:none}
+.et-pp-n{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-pp-m{font-size:10.5px;color:var(--text3)}
+.et-pp-b{font-size:13px;color:var(--acc);font-family:var(--font-display);min-width:52px;text-align:right}
+
+.et-split{
+  margin-top:18px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;
+  padding:13px 15px;font-size:12px;color:var(--text2);line-height:1.8;
+}
+.et-split b{color:var(--text);font-family:var(--font-display);font-size:14px}
+
+.et-ilijst{background:var(--bg2);border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.et-i{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 13px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;
+}
+.et-i:last-child{border-bottom:none}
+.et-i:hover{background:var(--bg3)}
+.et-i-l{min-width:0}
+.et-i-n{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-i-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+.et-i-p{font-size:11.5px;color:var(--acc);flex-shrink:0;text-align:right}
+
+.et-f{margin-top:11px}
+.et-f label{display:block;font-size:10.5px;color:var(--text3);margin-bottom:4px;letter-spacing:.03em}
+.et-f input,.et-f select{width:100%;font-size:16px}
+.et-row2{display:grid;grid-template-columns:1fr 100px;gap:9px}
+.et-row3{display:grid;grid-template-columns:1fr 1fr 90px;gap:9px}
+.et-vb{
+  margin-top:12px;font-size:12px;color:var(--text2);background:var(--bg3);
+  border-radius:9px;padding:9px 12px;min-height:0;line-height:1.5;
+}
+.et-vb:empty{display:none}
+.et-vb b{color:var(--acc)}
+
+.et-rr{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.et-rr:last-of-type{border-bottom:none}
+.et-rr-l{flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.et-rr-l:hover .et-rr-n{color:var(--acc)}
+.et-rr-n{font-size:12.5px;color:var(--text);transition:color .15s}
+.et-rr-h{font-size:10.5px;color:var(--text3)}
+.et-rr-b{font-size:12.5px;color:var(--text2);flex-shrink:0;font-family:var(--font-display)}
+
+.et-koppel{
+  width:100%;background:none;border:1px dashed var(--border);color:var(--text3);
+  border-radius:10px;padding:9px;font-size:12px;font-family:var(--font-ui);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;
+  transition:border-color .18s,color .18s;
+}
+.et-koppel:hover{border-color:var(--acc);color:var(--acc)}
+.et-koppel svg path,.et-koppel svg line,.et-koppel svg circle{stroke:currentColor}
+
+.et-freq-in{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:14px;padding-top:13px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--text2);
+}
+.et-step{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.et-step button{
+  width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);
+  color:var(--text2);font-size:15px;line-height:1;cursor:pointer;font-family:var(--font-ui);
+  display:flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s;
+}
+.et-step button:hover{border-color:var(--acc);color:var(--acc)}
+.et-step button:active{transform:scale(.92)}
+.et-step b{
+  min-width:34px;text-align:center;font-size:13px;color:var(--text);
+  font-family:var(--font-display);font-weight:400;
+}
+
+.et-dvl{display:flex;flex-direction:column;gap:8px}
+.et-dv{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:11px;
+  padding:11px 13px;cursor:pointer;transition:border-color .15s;
+}
+.et-dv:hover{border-color:var(--acc)}
+.et-dv-n{font-size:13px;color:var(--text)}
+.et-dv-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+.et-dv-b{font-size:13px;color:var(--acc);font-family:var(--font-display);flex-shrink:0}
+.et-dv-b small{font-size:9.5px;color:var(--text3);font-family:var(--font-ui)}
+
+.et-fl{display:flex;flex-direction:column;gap:8px}
+.et-fr{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:11px 13px;
+  transition:border-color .15s,opacity .15s;opacity:.62;
+}
+.et-fr.aan{opacity:1;border-color:var(--border)}
+.et-fr-l{min-width:0}
+.et-fr-n{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-fr-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+
+.et-slot{
+  margin-top:22px;background:var(--bg2);border:1px solid var(--acc);border-radius:14px;
+  padding:18px;text-align:center;
+}
+.et-slot-n{font-family:var(--font-display);font-size:28px;color:var(--acc);line-height:1}
+.et-slot-l{font-size:11px;color:var(--text3);margin-top:6px}
+
+@media(max-width:600px){
+  .et-grote{gap:6px}
+  .et-groot{padding:13px 7px}
+  .et-groot-n{font-size:18px}
+  .et-groot-l{font-size:9px}
+  .et-row3{grid-template-columns:1fr 1fr;}
+  .et-row3 .et-f:last-child{grid-column:1/-1}
+  .et-pp-r{grid-template-columns:1fr auto;row-gap:3px}
+  .et-pp-m{grid-column:1;font-size:10px}
+  .et-pp-b{grid-row:1/3;grid-column:2}
+}
+
 
 /* DM Serif Display ships only weight 400 — neutraliseer faux-bold synthese */
 .pt, .ring-num, .stat-num, .review-score, .fin-ov-num,
@@ -3512,6 +3784,360 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
   background:var(--acc-softer);border:1px dashed var(--acc-line);
   font-size:12.5px;color:var(--acc);font-weight:600}
 @media(prefers-reduced-motion:reduce){.vr-body{animation:none}.vr-chev{transition:none}}
+
+/* ══════════ Week als kolommen ══════════ */
+.wkk-rail{
+  display:flex;gap:7px;
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  padding:2px 0 10px;
+  margin:0 -18px;padding-left:18px;padding-right:18px;
+}
+.wkk-rail::-webkit-scrollbar{height:5px}
+.wkk-rail::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.wkk-kol{
+  flex:0 0 auto;
+  width:calc((100% - 14px) / 3);
+  min-width:112px;max-width:190px;
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:9px 8px;min-height:190px;
+  transition:border-color .15s,background .15s;
+}
+.wkk-kol.nu{border-color:var(--acc-line);background:var(--acc-softer)}
+.wkk-kol.doelwit{border-color:var(--acc);background:var(--acc-soft);
+  box-shadow:inset 0 0 0 1px var(--acc-line)}
+
+.wkk-hd{display:flex;align-items:baseline;gap:5px;width:100%;padding:0 0 6px;
+  background:none;border:0;cursor:pointer;font-family:var(--font-ui);text-align:left}
+.wkk-naam{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--text3)}
+.wkk-kol.nu .wkk-naam{color:var(--acc)}
+.wkk-nr{font-size:14px;font-weight:600;color:var(--text2);
+  font-variant-numeric:tabular-nums;margin-left:auto}
+.wkk-kol.nu .wkk-nr{color:var(--acc)}
+
+.wkk-cap{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.wkk-baan{display:block;height:3px;border-radius:2px;background:var(--bg3);overflow:hidden}
+.wkk-baan i{display:block;height:100%;background:var(--acc);border-radius:2px;
+  transition:width .4s cubic-bezier(.22,.61,.36,1)}
+.wkk-cijfer{font-size:9.5px;color:var(--text3);font-variant-numeric:tabular-nums}
+.wkk-cijfer.bijnavol{color:var(--acc)}
+.wkk-cijfer.tevol{color:#C5524A;font-weight:600}
+
+.wkk-body{flex:1;display:flex;flex-direction:column;gap:4px;min-height:60px}
+.wkk-blok{display:flex;align-items:center;gap:5px;width:100%;
+  padding:5px 6px;border-radius:7px;cursor:pointer;text-align:left;
+  background:var(--bg3);border:0;border-left:2px solid var(--acc);
+  font-family:var(--font-ui);position:relative;
+  transition:opacity .15s}
+.wkk-blok:hover{opacity:.82}
+.wkk-blok.leeg{border-left-style:dashed;background:transparent;
+  box-shadow:inset 0 0 0 1px var(--border)}
+.wkk-blok-t{font-size:9px;font-weight:700;color:var(--acc);flex-shrink:0;
+  font-variant-numeric:tabular-nums}
+.wkk-blok-n{flex:1;min-width:0;font-size:10.5px;color:var(--text2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkk-blok-c{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+.wkk-taak{display:flex;align-items:center;gap:5px;
+  padding:5px 6px;border-radius:7px;
+  background:var(--bg3);
+  touch-action:auto;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  transition:box-shadow .15s}
+.wkk-taak-d{width:5px;height:5px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.wkk-taak-t{flex:1;min-width:0;font-size:10.5px;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkk-taak-e{font-size:8.5px;color:var(--text3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.wkk-taak.sleep-actief{background:var(--bg3);box-shadow:0 10px 24px -8px rgba(0,0,0,.6);
+  position:relative;z-index:30}
+
+.wkk-leeg{font-size:10px;color:var(--text3);font-style:italic;padding:6px 2px}
+.wkk-add{width:100%;min-height:26px;margin-top:6px;border-radius:7px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:1px dashed var(--border);color:var(--text3);
+  transition:border-color .15s,color .15s}
+.wkk-add:hover{border-color:var(--acc-line);color:var(--acc)}
+
+.vr-rij[data-drag]{touch-action:auto;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.vr-rij.sleep-actief{background:var(--bg3);border-radius:9px;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.6);position:relative;z-index:30}
+
+@media(min-width:760px){
+  .wkk-kol{width:calc((100% - 28px) / 5)}
+}
+@media(min-width:1100px){
+  .wkk-rail{overflow-x:visible}
+  .wkk-kol{width:calc((100% - 42px) / 7);max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .wkk-baan i{transition:none}
+}
+
+/* ══════════ Lijst plakken ══════════ */
+.ib-plak{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  min-height:38px;margin-bottom:16px;border-radius:10px;cursor:pointer;
+  font-family:var(--font-ui);font-size:12.5px;font-weight:600;
+  background:transparent;border:1px dashed var(--border);color:var(--text3);
+  transition:border-color .15s,color .15s,background .15s}
+.ib-plak:hover{border-color:var(--acc-line);color:var(--acc);background:var(--acc-softer)}
+
+.plak-box{max-width:460px}
+.plak-txt{width:100%;min-height:150px;padding:12px 14px;border-radius:11px;
+  background:var(--bg3);border:1px solid var(--border);color:var(--text);
+  font-family:var(--font-ui);font-size:15px;line-height:1.55;outline:none;resize:vertical;
+  transition:border-color .15s}
+.plak-txt:focus{border-color:var(--acc-line)}
+.plak-txt::placeholder{color:var(--text3)}
+
+.plak-out{margin-top:14px;max-height:280px;overflow-y:auto}
+.plak-som{font-size:12px;font-weight:700;color:var(--acc);margin-bottom:10px;
+  letter-spacing:.3px}
+.plak-blok{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.plak-blok.uit{opacity:.4}
+.plak-kop{display:flex;align-items:center;gap:8px;width:100%;padding:9px 11px;
+  background:var(--bg3);border:0;cursor:pointer;font-family:var(--font-ui);text-align:left}
+.plak-kop.los{cursor:default;background:transparent}
+.plak-vink{display:inline-flex;align-items:center;justify-content:center;
+  width:16px;height:16px;flex-shrink:0;border-radius:4px;
+  background:var(--acc);color:#fff}
+.plak-blok.uit .plak-vink{background:transparent;border:1px solid var(--text3)}
+.plak-vink svg{stroke:#fff}
+.plak-naam{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plak-bestaat{font-size:9.5px;color:var(--text3);flex-shrink:0;font-style:italic}
+.plak-aantal{font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0;
+  font-variant-numeric:tabular-nums}
+.plak-taken{padding:4px 11px 8px}
+.plak-taak{font-size:12px;color:var(--text2);line-height:1.5;padding:3px 0 3px 12px;
+  position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plak-taak::before{content:'';position:absolute;left:2px;top:11px;
+  width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:.6}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ══════════ Week klaarzetten ══════════ */
+.wk-klaar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:46px;margin-bottom:8px;border-radius:12px;cursor:pointer;
+  font-family:var(--font-ui);font-size:14px;font-weight:600;
+  background:var(--acc);border:1px solid var(--acc);color:#fff;
+  transition:opacity .15s,transform .12s}
+.wk-klaar:hover{opacity:.93}
+.wk-klaar:active{transform:scale(.99)}
+.wk-klaar svg{stroke:#fff}
+
+.wkk-box{max-width:440px}
+.wkk-som{font-size:12.5px;color:var(--text2);margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--border)}
+.wkk-som b{color:var(--acc);font-size:14px}
+.wkk-leeg-n{color:var(--acc);font-weight:600}
+.wkk-vol{color:var(--text3)}
+.wkk-lijst{max-height:50vh;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.wkk-dag{margin-bottom:14px}
+.wkk-kop{display:flex;align-items:baseline;gap:8px;padding:0 2px 6px}
+.wkk-kop span{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--text3)}
+.wkk-kop.nu span{color:var(--acc)}
+.wkk-kop i{font-style:normal;font-size:10.5px;color:var(--text3);opacity:.7}
+.wkk-vast{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 7px}
+.wkk-vast span{font-size:10.5px;color:var(--text3);background:var(--bg3);
+  border-radius:6px;padding:2px 7px}
+
+.wkk-rij{display:flex;align-items:center;gap:10px;width:100%;
+  padding:11px 12px;margin-bottom:5px;border-radius:11px;cursor:pointer;
+  background:var(--bg2);border:1px solid var(--border);
+  font-family:var(--font-ui);text-align:left;
+  transition:border-color .15s,background .15s}
+.wkk-rij:hover{border-color:var(--acc-line);background:var(--acc-softer)}
+.wkk-rij.leeg{border-style:dashed;border-color:var(--acc-line)}
+.wkk-tijd{font-size:12px;font-weight:700;color:var(--acc);flex-shrink:0;min-width:38px;
+  font-variant-numeric:tabular-nums}
+.wkk-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wkk-blok{font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkk-blok i{font-style:normal;font-size:10.5px;color:var(--text3);margin-left:4px}
+.wkk-doel{font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkk-doel.vraag{color:var(--acc);font-weight:500;font-style:italic}
+.wkk-chev{display:inline-flex;color:var(--text3);flex-shrink:0}
+
+.wkk-niets{padding:8px 0}
+.wkk-niets-t{font-size:14px;color:var(--text);margin-bottom:8px}
+.wkk-niets-u{font-size:12.5px;color:var(--text3);line-height:1.6}
+
+.vd-zondag{display:flex;align-items:center;gap:12px;width:100%;
+  padding:14px 15px;margin-bottom:14px;border-radius:13px;cursor:pointer;
+  background:var(--acc-soft);border:1px solid var(--acc-line);
+  font-family:var(--font-ui);text-align:left;
+  transition:border-color .15s}
+.vd-zondag:hover{border-color:var(--acc)}
+.vd-zondag > svg:first-child{color:var(--acc);stroke:var(--acc);flex-shrink:0}
+.vd-zondag span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vd-zondag b{font-size:14px;color:var(--text);font-weight:600}
+.vd-zondag i{font-style:normal;font-size:11.5px;color:var(--text3)}
+.vd-zondag > svg:last-child{color:var(--acc);stroke:var(--acc);flex-shrink:0}
+
+/* ══════════════════════════════════════════════════════════════
+   ZAKELIJK
+   ══════════════════════════════════════════════════════════════ */
+.zak-nieuw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:46px;margin-bottom:12px;border-radius:12px;cursor:pointer;
+  font-family:var(--font-ui);font-size:14px;font-weight:600;
+  background:var(--acc);border:1px solid var(--acc);color:#fff;transition:opacity .15s}
+.zak-nieuw:hover{opacity:.93}
+.zak-nieuw svg{stroke:#fff}
+
+.zak-open{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;margin-bottom:12px;border-radius:13px;
+  background:var(--acc-soft);border:1px solid var(--acc-line)}
+.zak-open.laat{background:rgba(197,82,74,.1);border-color:rgba(197,82,74,.3)}
+.zak-open b{display:block;font-family:var(--font-display,inherit);font-size:21px;color:var(--acc)}
+.zak-open.laat b{color:#C5524A}
+.zak-open span{font-size:11.5px;color:var(--text3)}
+.zak-laat-n{font-size:11.5px;font-weight:700;color:#C5524A}
+
+.zak-rij{display:flex;align-items:center;gap:11px;padding:11px 2px;
+  border-bottom:1px solid var(--border);cursor:pointer;transition:background .14s}
+.zak-rij:last-child{border-bottom:0}
+.zak-rij:hover{background:var(--acc-softer)}
+.zak-st{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--text3)}
+.zak-st.concept{background:var(--text3)}
+.zak-st.verstuurd{background:var(--acc)}
+.zak-st.betaald{background:#5B9E6F}
+.zak-st.uitgave{background:#C5524A}
+.zak-st.laat{background:#C5524A}
+.zak-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zak-t{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zak-m{font-size:11.5px;color:var(--text3)}
+.zak-m b.laat{color:#C5524A;font-weight:700}
+.zak-bedrag{font-size:13.5px;font-weight:600;color:var(--text);flex-shrink:0;
+  font-variant-numeric:tabular-nums}
+.zak-bedrag.in{color:#5B9E6F}
+.zak-bedrag.uit{color:var(--text2)}
+
+.zak-duo{display:flex;gap:8px;margin-bottom:10px}
+.zak-knop{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;border-radius:11px;cursor:pointer;font-family:var(--font-ui);
+  font-size:13px;font-weight:600;background:var(--bg2);border:1px solid var(--border);
+  color:var(--text2);transition:border-color .15s,color .15s}
+.zak-knop.in:hover{border-color:#5B9E6F;color:#5B9E6F}
+.zak-knop.uit:hover{border-color:#C5524A;color:#C5524A}
+
+.zak-mkop{display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.zak-mkop span{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3)}
+.zak-mkop i{font-style:normal;font-size:11.5px;color:var(--text3);font-variant-numeric:tabular-nums}
+
+.zak-qkop{font-family:var(--font-display,inherit);font-size:17px;margin-bottom:12px}
+.zak-cijfers,.zak-btw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zak-btw{margin-top:10px;padding-top:12px;border-top:1px solid var(--border)}
+.zak-cijfers div,.zak-btw div{text-align:center}
+.zak-cijfers span,.zak-btw span{display:block;font-size:10px;color:var(--text3);margin-bottom:3px}
+.zak-cijfers b,.zak-btw b{font-size:14px;font-variant-numeric:tabular-nums}
+.zak-cijfers .winst b{color:var(--acc);font-size:16px}
+.zak-btw .af b{color:var(--acc)}
+.zak-nogopen{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);
+  font-size:11.5px;color:var(--text3)}
+
+.leeg-vak{text-align:center;padding:30px 16px}
+.leeg-e{font-size:28px;margin-bottom:10px;opacity:.55}
+.leeg-t{font-size:13px;color:var(--text3);line-height:1.6}
+.lbl2{font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:5px}
+.hint2{font-size:11px;color:var(--text3);line-height:1.5;margin-top:5px}
+.btn.gev2{color:#C5524A;border-color:rgba(197,82,74,.3)}
+
+/* ── Factuur maken ── */
+.fac-box{max-width:520px}
+.fac-duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+.fac-euro{display:flex;align-items:center;gap:6px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;padding:0 10px}
+.fac-euro span{color:var(--text3);font-size:14px;flex-shrink:0}
+.fac-euro input{background:none;border:0;padding:10px 0;width:100%}
+.fac-soort{display:flex;gap:6px}
+.fac-s{flex:1;min-height:40px;border-radius:10px;cursor:pointer;font-family:var(--font-ui);
+  font-size:12.5px;font-weight:600;background:var(--bg3);border:1px solid var(--border);
+  color:var(--text3);transition:all .15s}
+.fac-s.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.fac-regels{margin-top:6px}
+.fac-kop5,.fac-kop3{display:grid;gap:5px;padding:0 2px 5px;font-size:9.5px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;color:var(--text3)}
+.fac-kop5{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 26px}
+.fac-kop3{grid-template-columns:2.4fr .8fr 1fr 26px}
+.fac-r5,.fac-r3{display:grid;gap:5px;margin-bottom:5px;align-items:center;position:relative}
+.fac-r5{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 26px}
+.fac-r3{grid-template-columns:2.4fr .8fr 1fr 26px}
+.fac-r5 input,.fac-r3 input{padding:8px 7px;font-size:13px;border-radius:8px;min-width:0}
+.fac-x{background:none;border:0;color:var(--text3);cursor:pointer;font-size:12px;padding:4px}
+.fac-x:hover{color:#C5524A}
+.fac-u{position:absolute;right:30px;bottom:-11px;font-size:9px;color:var(--acc);font-weight:600}
+.fac-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-height:34px;margin-top:10px;border-radius:9px;cursor:pointer;
+  font-family:var(--font-ui);font-size:12px;font-weight:600;background:transparent;
+  border:1px dashed var(--border);color:var(--text3);transition:all .15s}
+.fac-add:hover{border-color:var(--acc-line);color:var(--acc)}
+.fac-tot{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.fac-tot div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:12.5px}
+.fac-tot span{color:var(--text3)}
+.fac-tot b{font-variant-numeric:tabular-nums}
+.fac-tot .groot{margin-top:6px;padding-top:8px;border-top:1px solid var(--border);font-size:15px}
+.fac-tot .groot b{color:var(--acc);font-size:17px}
+.zi-logo{display:flex;align-items:center;justify-content:center;height:56px;border-radius:9px;
+  background:var(--bg3);border:1px solid var(--border);overflow:hidden}
+.zi-logo img{max-height:46px;max-width:90%;object-fit:contain}
+.zi-logo span{font-size:11px;color:var(--text3)}
+
+/* ── De factuur zelf ── */
+.pf-bg{align-items:flex-start;overflow-y:auto;padding:0}
+.pf-wrap{width:100%;max-width:820px;margin:0 auto;padding:12px}
+.pf-bar{display:flex;gap:8px;padding:10px 0 14px;position:sticky;top:0;z-index:5}
+.pf-bar .btn{flex:1}
+.pf-vel{background:#fff;color:#1a1a1a;padding:42px 44px 30px;border-radius:4px;
+  font-family:-apple-system,'Segoe UI',sans-serif;font-size:12px;line-height:1.5;
+  box-shadow:0 10px 40px -12px rgba(0,0,0,.5)}
+.pf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:34px}
+.pf-logo img{max-height:56px;max-width:230px;object-fit:contain}
+.pf-logo span{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.pf-mij{text-align:right;font-size:11.5px;line-height:1.65;color:#333}
+.pf-aan{margin-bottom:26px;font-size:12.5px;line-height:1.6}
+.pf-aan b{font-size:13px}
+.pf-plaats{font-weight:700;font-size:13px;margin-bottom:22px}
+.pf-meta{margin-bottom:26px;border-collapse:collapse}
+.pf-meta td{padding:2px 0;font-size:12px}
+.pf-meta td:first-child{font-weight:700;padding-right:22px;white-space:nowrap}
+.pf-tab{width:100%;border-collapse:collapse;margin-bottom:18px}
+.pf-tab th{background:#1a1a1a;color:#fff;text-align:left;padding:8px 10px;
+  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.pf-tab td{padding:7px 10px;border-bottom:1px solid #e4e4e4;font-size:12px}
+.pf-tab .r{text-align:right}
+.pf-tot{width:100%;max-width:290px;margin-left:auto;border-collapse:collapse}
+.pf-tot td{padding:5px 10px;font-size:12px}
+.pf-tot .r{text-align:right;font-variant-numeric:tabular-nums}
+.pf-tot .pf-eind td{border-top:2px solid #1a1a1a;font-weight:700;font-size:14px;padding-top:8px}
+.pf-voet{margin-top:40px;padding-top:16px;border-top:1px solid #e4e4e4;
+  font-size:10.5px;line-height:1.6;color:#555;text-align:center}
+
+/* ── Printen: alleen de factuur ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body.bezig-printen > *{display:none!important}
+  body.bezig-printen .pf-bg{display:block!important;position:static!important;
+    background:#fff!important;padding:0!important;overflow:visible!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+  body.bezig-printen .pf-wrap{max-width:none!important;padding:0!important;margin:0!important}
+  body.bezig-printen .pf-bar{display:none!important}
+  body.bezig-printen .pf-vel{box-shadow:none!important;border-radius:0!important;
+    padding:0!important;font-size:11px!important}
+  body.bezig-printen .pf-tab th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:560px){
+  .fac-kop5,.fac-r5{grid-template-columns:1.3fr 1fr 1fr .9fr .9fr 22px;gap:3px}
+  .fac-r5 input{padding:7px 4px;font-size:11.5px}
+  .fac-kop5{font-size:8.5px}
+  .pf-vel{padding:24px 20px}
+  .pf-top{flex-direction:column;gap:14px}
+  .pf-mij{text-align:left}
+}
 </style>
 <script type="module">
   // Firebase laden met foutafhandeling. Faalt het laden (offline, CDN-blokkade)?
@@ -3520,6 +4146,13 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
     const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js");
     const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js");
     const { getFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js");
+    // Storage is optioneel: lukt het laden niet, dan werkt alles verder gewoon zonder bonfoto's.
+    let stg = null, sRef = null, sUpload = null, sUrl = null, sDel = null;
+    try {
+      const sm = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-storage.js");
+      sRef = sm.ref; sUpload = sm.uploadBytes; sUrl = sm.getDownloadURL; sDel = sm.deleteObject;
+      stg = sm.getStorage;
+    } catch(e) { console.warn('Firebase Storage niet beschikbaar \u2014 bonfoto\'s uitgeschakeld'); }
 
     const firebaseConfig = {
       apiKey: "AIzaSyAQtC8wM7RU3vibCJZHo6Lcm5p0EEDKSd4",
@@ -3533,6 +4166,7 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const storage = stg ? stg(app) : null;
 
     // Brug naar de hoofd-app (niet-module script). Alles via window.PimFB.
     window.PimFB = {
@@ -3561,6 +4195,19 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
         var ref = doc(db, 'users', auth.currentUser.uid);
         await setDoc(ref, { data: dataStr, updated: Date.now() });
         return true;
+      },
+      bonKan: function(){ return !!(storage && auth.currentUser); },
+      bonUpload: async function(blob, naam){
+        if(!storage || !auth.currentUser) throw new Error('geen-opslag');
+        var pad = 'bonnen/' + auth.currentUser.uid + '/' + naam;
+        var r = sRef(storage, pad);
+        await sUpload(r, blob, { contentType: 'image/jpeg' });
+        var url = await sUrl(r);
+        return { pad: pad, url: url };
+      },
+      bonWeg: async function(pad){
+        if(!storage || !auth.currentUser || !pad) return false;
+        try { await sDel(sRef(storage, pad)); return true; } catch(e) { return false; }
       }
     };
 
@@ -3643,6 +4290,7 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
   <div class="ni" data-s="eig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Eigenschappen</div>
   <div class="ni" data-s="rules"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Rules to live by</div>
 <div class="gl">Bijhouden</div>
+  <div class="ni" data-s="zak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h3"/></svg>Zakelijk</div>
   <div class="ni" data-s="fin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Financiën</div>
   <div class="ni" data-s="werk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Werk</div>
   <div class="ni" data-s="fit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Fitness</div>
@@ -3650,7 +4298,7 @@ body.sleep-bezig .tkz:not(.sleep-actief){transition:transform .16s}
   <div class="ni" data-s="supp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 0-2-2v-4m0 0h18"/></svg>Supplementen</div>
   <div class="gl">Verzamelen</div>
   <div class="ni" data-s="notes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aantekeningen</div>
-  <div class="ni" data-s="gerecht"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v8a3 3 0 0 1-2 2.83V22H7v-9.17A3 3 0 0 1 5 10V2h2v7h1V2h2v7h1V2h2Zm6 0c-1.7 0-3 2.2-3 5 0 2.4 1 4.3 2 4.8V22h2V2h-1Z"/></svg>Gerechten</div>
+  <div class="ni" data-s="gerecht"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v8a3 3 0 0 1-2 2.83V22H7v-9.17A3 3 0 0 1 5 10V2h2v7h1V2h2v7h1V2h2Zm6 0c-1.7 0-3 2.2-3 5 0 2.4 1 4.3 2 4.8V22h2V2h-1Z"/></svg>Eten</div>
   <div class="ni" data-s="shop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Shopping</div>
   <div class="ni" data-s="lees"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Lees &amp; Wachtlijst</div>
   <div class="ni" data-s="ctc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Contacten</div>
@@ -4397,7 +5045,7 @@ function normalizeData(){
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
 const RENDERS = {
   dash:rDash, vandaag:rVandaag, plan:rPlan, review:rReview, visie:rVisie, eig:rEig, rules:rRules, goals:rGoals,
-  inbox:rInbox, proj:rProj, taken:rTaken, hab:rHab, rout:rRout, refl:rRefl, fit:rFit, supp:rSupp, fin:rFin, werk:rWerk, oef:rOef,
+  inbox:rInbox, zak:rZak, proj:rProj, taken:rTaken, hab:rHab, rout:rRout, refl:rRefl, fit:rFit, supp:rSupp, fin:rFin, werk:rWerk, oef:rOef,
   shop:rShop, lees:rLees, ops:rOps, gerecht:rGerecht, ctc:rCtc, qt:rQt, notes:rNotes, settings:rSettings, help:rHelp
 };
 document.querySelectorAll('.ni').forEach(n => n.addEventListener('click', () => {
@@ -4433,6 +5081,7 @@ function setDates() {
 // ─── DASHBOARD ───────────────────────────────────────────────────────────────
 // ── Icon system: thin line SVG icons (terracotta or currentColor) ──
 var ICONS = {
+  bon:'<path d="M6 2h12a1 1 0 0 1 1 1v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3a1 1 0 0 1 1-1Zm2 5v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/>',
   flag:'<path d="M5 2a1 1 0 0 1 1 1v1h11.5a.5.5 0 0 1 .4.8L16 8l1.9 2.2a.5.5 0 0 1-.4.8H6v10a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1Z"/>',
   euro:'<path d="M15 18.5a5 5 0 0 1-4.9-4H14v-2H9.9c0-.33 0-.67 0-1H14V9.5h-3.9a5 5 0 0 1 7.3-2.2l1.2-1.6A7 7 0 0 0 8 9.5H6v2h1.6c0 .33 0 .67 0 1H6v2h1.9a7 7 0 0 0 10.8 3.3l-1.2-1.6a5 5 0 0 1-2.5.8Z"/>',
   drag:'<circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>',
@@ -4495,7 +5144,7 @@ function getLang(){ return (S && S.settings && S.settings.lang) || 'nl'; }
 function t(s){ var L=getLang(); if(L==='nl') return s; var d=I18N[L]; return (d && d[s]) || s; }
 const NAV_I18N = {
   groups: {nl:['Hoofd','Kern','Plannen','Trackers','Over mij','Archief','Instellingen'], en:['Main','Core','Planning','Trackers','About me','Archive','Settings']},
-  items: { dash:['Dashboard','Dashboard'], vandaag:['Vandaag','Today'], taken:['Taken','Tasks'], rout:['Routine','Routine'], hab:['Habits','Habits'], goals:['Goals','Goals'], refl:['Reflectie','Reflection'], review:['Review','Review'], plan:['Planner','Planner'], proj:['Projecten','Projects'], fit:['Fitness','Fitness'], oef:['Oefeningen','Exercises'], supp:['Supplementen','Supplements'], fin:['Financi\u00ebn','Finances'], werk:['Werk','Work'], visie:['Visie & Frame','Vision & Frame'], eig:['Eigenschappen','Traits'], rules:['Rules to live by','Rules to live by'], shop:['Shopping','Shopping'], lees:['Lees & Wachtlijst','Read & Watchlist'], ops:['Opgeslagen','Saved'], gerecht:['Gerechten','Meals'], ctc:['Contacten','Contacts'], qt:['Quotes','Quotes'], notes:['Aantekeningen','Notes'], settings:['Instellingen','Settings'], help:['Zo werkt het','How it works'] },
+  items: { dash:['Dashboard','Dashboard'], vandaag:['Vandaag','Today'], taken:['Taken','Tasks'], rout:['Routine','Routine'], hab:['Habits','Habits'], goals:['Goals','Goals'], refl:['Reflectie','Reflection'], review:['Review','Review'], plan:['Planner','Planner'], proj:['Projecten','Projects'], fit:['Fitness','Fitness'], oef:['Oefeningen','Exercises'], supp:['Supplementen','Supplements'], fin:['Financi\u00ebn','Finances'], werk:['Werk','Work'], visie:['Visie & Frame','Vision & Frame'], eig:['Eigenschappen','Traits'], rules:['Rules to live by','Rules to live by'], shop:['Shopping','Shopping'], lees:['Lees & Wachtlijst','Read & Watchlist'], ops:['Opgeslagen','Saved'], gerecht:['Eten & Kosten','Food & Cost'], ctc:['Contacten','Contacts'], qt:['Quotes','Quotes'], notes:['Aantekeningen','Notes'], settings:['Instellingen','Settings'], help:['Zo werkt het','How it works'] },
   bnav: { dash:['Home','Home'], vandaag:['Vandaag','Today'], taken:['Taken','Tasks'], review:['Review','Review'] }
 };
 function applyStaticNav(L){
@@ -5578,7 +6227,30 @@ function rVandaag() {
 
   // ── Ochtendstart: nog niets gekozen? ──
   var uur = new Date().getHours();
+  // Zondag: tijd om de week klaar te zetten
   var ochtendPrompt = '';
+  if(isToday && new Date().getDay() === 0){
+    var legeBlokken = 0;
+    (function(){
+      var s = new Date(td()+'T00:00');
+      for(var q=1;q<=7;q++){
+        var dd = new Date(s); dd.setDate(dd.getDate()+q);
+        var ds2 = dstr(dd);
+        evsFor(ds2).forEach(function(ev){
+          if(ev.isDeadline || ev.isRoutine) return;
+          var basis = (S.events||[]).find(function(x){ return x.id===ev.id; });
+          if(basis && basis.open && !evLinkInfo(ev)) legeBlokken++;
+        });
+      }
+    })();
+    if(legeBlokken){
+      ochtendPrompt = '<button class="vd-zondag" onclick="openWeekKlaar()">'
+        + icon('calendar',16)
+        + '<span><b>Zet je week klaar</b>'
+        + '<i>' + legeBlokken + ' blok' + (legeBlokken===1?'':'ken') + ' wacht' + (legeBlokken===1?'':'en') + ' nog op een richting</i></span>'
+        + icon('arrow',15) + '</button>';
+    }
+  }
 
   // ── Agenda: samenvatting voor als de kaart dicht staat ──
   var dagEvs = evsFor(t).slice().sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
@@ -7069,44 +7741,1534 @@ function planToMorgen(tid,morgenStr){
   rMorgenView(el('plcal'),morgenStr);
 }
 
+// ══════════════════════════════════════════════════════════════
+//  WEEK KLAARZETTEN — zondagavond, één scherm, één tik per blok
+// ══════════════════════════════════════════════════════════════
+function wkkDagen(){
+  var uit = [], s = new Date(td()+'T00:00');
+  for(var i=0;i<7;i++){ var d = new Date(s); d.setDate(d.getDate()+i); uit.push(dstr(d)); }
+  return uit;
+}
+function wkkIsOpen(ev){
+  var basis = (S.events||[]).find(function(x){ return x.id===ev.id; });
+  return !!(basis && basis.open);
+}
+function openWeekKlaar(){
+  var dagen = wkkDagen();
+  var nBlok = 0, nLeeg = 0, nMin = 0;
+
+  var body = dagen.map(function(d){
+    var dt = new Date(d+'T00:00');
+    var evs = evsFor(d).filter(function(e){ return !e.isDeadline && !e.isRoutine; })
+      .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
+    if(!evs.length) return '';
+
+    var open = evs.filter(wkkIsOpen);
+    var vast = evs.filter(function(e){ return !wkkIsOpen(e); });
+
+    var vastH = vast.length
+      ? '<div class="wkk-vast">' + vast.map(function(e){
+          return '<span>' + (e.st||'') + ' ' + e.title + '</span>';
+        }).join('') + '</div>'
+      : '';
+
+    var openH = open.map(function(ev){
+      nBlok++;
+      if(ev.st && ev.et) nMin += Math.max(0, tijdMin(ev.et) - tijdMin(ev.st));
+      var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
+      if(!lnk) nLeeg++;
+      var duur = (ev.st && ev.et) ? wkUurTxt(Math.max(0, tijdMin(ev.et) - tijdMin(ev.st))) : '';
+      return '<button class="wkk-rij' + (lnk?'':' leeg') + '" onclick="wkkKies(\'' + ev.id + '\',\'' + d + '\')">'
+        + '<span class="wkk-tijd">' + (ev.st||'') + '</span>'
+        + '<span class="wkk-mid">'
+        +   '<span class="wkk-blok">' + ev.title + (duur ? ' <i>' + duur + '</i>' : '') + '</span>'
+        +   (lnk
+              ? '<span class="wkk-doel" style="color:' + lnk.kleur + '">' + lnk.naam + '</span>'
+              : '<span class="wkk-doel vraag">Waar werk je aan?</span>')
+        + '</span>'
+        + '<span class="wkk-chev">' + icon('arrow',14) + '</span>'
+        + '</button>';
+    }).join('');
+
+    if(!openH && !vastH) return '';
+    var isVandaag = (d === td());
+    return '<div class="wkk-dag">'
+      + '<div class="wkk-kop' + (isVandaag?' nu':'') + '">'
+      +   '<span>' + dt.toLocaleDateString('nl-NL',{weekday:'long'}) + '</span>'
+      +   '<i>' + dt.getDate() + ' ' + dt.toLocaleDateString('nl-NL',{month:'short'}) + '</i>'
+      + '</div>'
+      + vastH + openH
+      + '</div>';
+  }).join('');
+
+  var kop = '<div class="rv-kop">Je week klaarzetten</div>';
+  var som = nBlok
+    ? '<div class="wkk-som">'
+      + '<b>' + wkUurTxt(nMin) + '</b> vrij in ' + nBlok + ' blok' + (nBlok===1?'':'ken')
+      + (nLeeg ? ' · <span class="wkk-leeg-n">' + nLeeg + ' nog leeg</span>' : ' · <span class="wkk-vol">alles ingedeeld</span>')
+      + '</div>'
+    : '';
+
+  var leegScherm = !nBlok
+    ? '<div class="wkk-niets">'
+      + '<div class="wkk-niets-t">Je hebt nog geen blokken die je per keer invult.</div>'
+      + '<div class="wkk-niets-u">Zet in <b>Vaste week</b> een blok op “ik bepaal per keer waar ik aan werk”. '
+      + 'Die verschijnen hier elke zondag om in te delen.</div>'
+      + '<button class="btn pri" style="width:100%;margin-top:14px" onclick="closeModal();openWeekopzet()">Vaste week instellen</button>'
+      + '</div>'
+    : '';
+
+  var html2 = kop + som
+    + (nBlok ? '<div class="wkk-lijst">' + body + '</div>' : leegScherm)
+    + (nBlok ? '<button class="btn pri" style="width:100%;margin-top:16px" onclick="closeModal()">Klaar</button>' : '');
+
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box wkk-box">' + html2 + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+
+// Eén tik: waar gaat dit blok heen (alleen deze dag)
+function wkkKies(evId, d){
+  var acties = [];
+  (S.projects||[]).forEach(function(p){
+    acties.push({l:p.name, ic:icon('list',16), klik:"wkkZet('"+evId+"','"+d+"','p:"+p.id+"')"});
+  });
+  (S.goals||[]).filter(function(g){ return !g.done; }).forEach(function(g){
+    acties.push({l:(g.title||'Doel'), ic:icon('target',16), klik:"wkkZet('"+evId+"','"+d+"','g:"+g.id+"')"});
+  });
+  acties.push({l:'Leeg laten', ic:'✕', klik:"wkkZet('"+evId+"','"+d+"','')"});
+  var basis = (S.events||[]).find(function(x){ return x.id===evId; });
+  var dt = new Date(d+'T00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'short'});
+  rijVenster((basis?basis.title:'Blok'), dt, acties);
+}
+function wkkZet(evId, d, linkId){
+  zetEvOverride(d, evId, { linkId: linkId || null });
+  closeModal();
+  openWeekKlaar();
+  hertekenNu();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ZAKELIJK — facturen, inkomsten, uitgaven
+// ══════════════════════════════════════════════════════════════
+var ZAK_DEF = {
+  bedrijf: {
+    naam:'SimSalaPim', adres:'Langstraat 59', pc:'6596BL', plaats:'Milsbeek',
+    tel:'06 21 41 99 75', email:'info@simsalapim.com', web:'www.simsalapim.com',
+    kvk:'94949190', btw:'NL00 5119 609B 47', iban:'NL85 KNAB 0775 8463 76',
+    stad:'Nijmegen', termijn:14, uurtarief:32.50, btwPct:21, logo:''
+  },
+  klanten: [], facturen: [], mutaties: []
+};
+function zak(){
+  if(!S.zak) S.zak = JSON.parse(JSON.stringify(ZAK_DEF));
+  if(!S.zak.bedrijf) S.zak.bedrijf = JSON.parse(JSON.stringify(ZAK_DEF.bedrijf));
+  ['klanten','facturen','mutaties'].forEach(function(k){ if(!S.zak[k]) S.zak[k] = []; });
+  return S.zak;
+}
+function zEur(n){
+  n = Number(n) || 0;
+  var neg = n < 0; if(neg) n = -n;
+  var d = n.toFixed(2).split('.');
+  var heel = d[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (neg ? '-€' : '€') + heel + ',' + d[1];
+}
+function zakKlant(id){ return (zak().klanten||[]).find(function(k){ return k.id===id; }) || null; }
+
+// ── Uren rekenen: eind - start - pauze + reistijd ──
+function zakMin(t){
+  if(!t) return 0;
+  var p = String(t).replace(',','.').replace('.',':').split(':');
+  return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0);
+}
+function zakRegelUren(r){
+  var s = zakMin(r.van), e = zakMin(r.tot);
+  if(e < s) e += 24*60;
+  var bruto = Math.max(0, e - s);
+  var netto = bruto - (zakMin(r.pauze)||0) + (zakMin(r.reis)||0);
+  return Math.max(0, netto) / 60;
+}
+function zakUurTxt(u){ return (Math.round(u*100)/100).toFixed(2).replace('.',','); }
+
+// ── Totalen van een factuur ──
+function zakTotaal(f){
+  var b = zak().bedrijf;
+  var excl = 0, uren = 0, bruto = 0;
+  (f.regels||[]).forEach(function(r){
+    if(f.soort === 'uren'){
+      var u = zakRegelUren(r);
+      uren += u;
+      var s = zakMin(r.van), e = zakMin(r.tot); if(e<s) e+=24*60;
+      bruto += Math.max(0, e-s)/60;
+      excl += u * (Number(f.tarief || b.uurtarief) || 0);
+    } else {
+      excl += (Number(r.aantal)||1) * (Number(r.prijs)||0);
+    }
+  });
+  var pct = (f.btwPct !== undefined ? f.btwPct : b.btwPct) || 0;
+  var btw = excl * pct / 100;
+  return { excl:excl, btw:btw, incl:excl+btw, uren:uren, bruto:bruto, pct:pct };
+}
+function zakNieuwNr(){
+  var jaar = new Date().getFullYear();
+  var hoogste = 0;
+  (zak().facturen||[]).forEach(function(f){
+    var m = String(f.nr||'').match(/^(\d{4})(\d{4})$/);
+    if(m && +m[1] === jaar) hoogste = Math.max(hoogste, +m[2]);
+  });
+  return String(jaar) + String(hoogste + 1).padStart(4, '0');
+}
+function zakVervalt(f){
+  var b = zak().bedrijf;
+  var d = new Date((f.datum || td()) + 'T00:00');
+  d.setDate(d.getDate() + (Number(b.termijn) || 14));
+  return dstr(d);
+}
+function zakTeLaat(f){
+  return f.status !== 'betaald' && f.status !== 'concept' && zakVervalt(f) < td();
+}
+
+// ══════════ De pagina ══════════
+function rZak(){
+  zak();
+  if(!window._zakTab) window._zakTab = 'fact';
+  var t = window._zakTab;
+  var html = '<div class="ph"><div class="pt">Zakelijk</div>'
+    + '<button class="btn sm" onclick="openZakInst()">' + icon('edit',13) + '</button></div>'
+    + '<div class="tbar">'
+    +   ['fact','geld','cijfers'].map(function(k){
+          var l = {fact:'Facturen', geld:'In &amp; uit', cijfers:'Overzicht'}[k];
+          return '<button class="tb' + (k===t?' on':'') + '" onclick="zetZakTab(\'' + k + '\')">' + l + '</button>';
+        }).join('')
+    + '</div>';
+  M.innerHTML = html + (t==='fact' ? zakFacturen() : (t==='geld' ? zakGeld() : zakCijfers()));
+}
+function zetZakTab(k){ window._zakTab = k; rZak(); }
+
+function zakFacturen(){
+  var fs = (zak().facturen||[]).slice().sort(function(a,b){
+    return String(b.datum||'').localeCompare(String(a.datum||'')) ||
+           String(b.nr||'').localeCompare(String(a.nr||''));
+  });
+  var open = fs.filter(function(f){ return f.status==='verstuurd'; });
+  var openBedrag = open.reduce(function(a,f){ return a + zakTotaal(f).incl; }, 0);
+  var teLaat = open.filter(zakTeLaat).length;
+
+  var h = '<button class="zak-nieuw" onclick="openFactuur()">' + icon('plus',15,'#fff') + ' Nieuwe factuur</button>';
+
+  if(open.length){
+    h += '<div class="zak-open' + (teLaat?' laat':'') + '">'
+      + '<div><b>' + zEur(openBedrag) + '</b><span>openstaand · ' + open.length + ' factu' + (open.length===1?'ur':'ren') + '</span></div>'
+      + (teLaat ? '<span class="zak-laat-n">' + teLaat + ' te laat</span>' : '')
+      + '</div>';
+  }
+
+  if(!fs.length){
+    return h + '<div class="card"><div class="leeg-vak">'
+      + '<div class="leeg-e">🧾</div>'
+      + '<div class="leeg-t">Nog geen facturen.<br>Maak je eerste met de knop hierboven.</div>'
+      + '</div></div>';
+  }
+
+  h += '<div class="card">' + fs.map(function(f){
+    var tot = zakTotaal(f);
+    var k = zakKlant(f.klantId);
+    var st = f.status || 'concept';
+    var laat = zakTeLaat(f);
+    return '<div class="zak-rij" onclick="openFactuurVenster(\'' + f.id + '\')">'
+      + '<span class="zak-st ' + st + (laat?' laat':'') + '"></span>'
+      + '<span class="zak-mid">'
+      +   '<span class="zak-t">' + (k ? k.naam : (f.betreft || 'Factuur')) + '</span>'
+      +   '<span class="zak-m">' + f.nr + ' · '
+      +     new Date((f.datum||td())+'T00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})
+      +     (f.betreft && k ? ' · ' + f.betreft : '')
+      +     (laat ? ' · <b class="laat">te laat</b>' : '')
+      +   '</span>'
+      + '</span>'
+      + '<span class="zak-bedrag">' + zEur(tot.incl) + '</span>'
+      + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+
+// ══════════ Factuur maken / bewerken ══════════
+var _fac = null;
+function openFactuur(id){
+  var b = zak().bedrijf;
+  var bestaand = id ? (zak().facturen||[]).find(function(f){ return f.id===id; }) : null;
+  _fac = bestaand
+    ? JSON.parse(JSON.stringify(bestaand))
+    : { id:'f'+Date.now(), nr:zakNieuwNr(), klantId:'', datum:td(), betreft:'',
+        soort:'uren', tarief:b.uurtarief, btwPct:b.btwPct, status:'concept',
+        regels:[{datum:td(), van:'08:00', tot:'16:30', pauze:'01:00', reis:''}] };
+  tekenFactuur();
+}
+function tekenFactuur(){
+  var b = zak().bedrijf, f = _fac;
+  var klanten = zak().klanten || [];
+  var body = '<div class="rv-kop">' + (f.nr ? 'Factuur ' + f.nr : 'Nieuwe factuur') + '</div>'
+
+    + '<div class="fac-duo">'
+    +   '<div><div class="lbl2">Klant</div>'
+    +     '<select id="facKlant" onchange="facZetKlant(this.value)">'
+    +       '<option value="">— kies —</option>'
+    +       klanten.map(function(k){
+              return '<option value="' + k.id + '"' + (k.id===f.klantId?' selected':'') + '>' + plakEsc(k.naam) + '</option>';
+            }).join('')
+    +       '<option value="__nieuw">+ Nieuwe klant…</option>'
+    +     '</select></div>'
+    +   '<div><div class="lbl2">Datum</div>'
+    +     '<input type="date" id="facDatum" value="' + f.datum + '" onchange="_fac.datum=this.value;tekenFactuur()"></div>'
+    + '</div>'
+
+    + '<div class="rij"><div class="lbl2">Betreft</div>'
+    +   '<input type="text" id="facBetreft" value="' + plakEsc(f.betreft||'') + '" '
+    +   'placeholder="Bijv. Week 51 of Website" oninput="_fac.betreft=this.value"></div>'
+
+    + '<div class="rij"><div class="lbl2">Hoe factureer je?</div>'
+    +   '<div class="fac-soort">'
+    +     '<button class="fac-s' + (f.soort==='uren'?' on':'') + '" onclick="facSoort(\'uren\')">Op uren</button>'
+    +     '<button class="fac-s' + (f.soort==='project'?' on':'') + '" onclick="facSoort(\'project\')">Vast bedrag</button>'
+    +   '</div></div>'
+
+    + '<div class="fac-duo">'
+    +   (f.soort==='uren'
+        ? '<div><div class="lbl2">Uurtarief</div>'
+          + '<div class="fac-euro"><span>€</span>'
+          + '<input type="number" id="facTarief" step="0.50" min="0" value="' + (f.tarief!==undefined?f.tarief:b.uurtarief) + '" '
+          + 'oninput="_fac.tarief=parseFloat(this.value)||0;facTotBij()"></div></div>'
+        : '<div></div>')
+    +   '<div><div class="lbl2">Btw</div>'
+    +     '<select id="facBtw" onchange="_fac.btwPct=parseInt(this.value,10);facTotBij()">'
+    +       [21,9,0].map(function(p){
+              return '<option value="' + p + '"' + (p===(f.btwPct!==undefined?f.btwPct:b.btwPct)?' selected':'') + '>' + p + '%</option>';
+            }).join('')
+    +     '</select></div>'
+    + '</div>'
+
+    + '<div class="fac-regels" id="facRegels">' + facRegelsHtml() + '</div>'
+    + '<button class="fac-add" onclick="facRegelBij()">' + icon('plus',13) + ' Regel toevoegen</button>'
+    + '<div class="fac-tot" id="facTot">' + facTotHtml() + '</div>'
+
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="facBewaar()" style="flex:1">Opslaan</button>'
+    + '</div>';
+
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box fac-box">' + body + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+function facRegelsHtml(){
+  var f = _fac;
+  if(f.soort === 'uren'){
+    return '<div class="fac-kop5"><span>Datum</span><span>Van</span><span>Tot</span><span>Pauze</span><span>Reis</span><span></span></div>'
+      + (f.regels||[]).map(function(r, i){
+          var u = zakRegelUren(r);
+          return '<div class="fac-r5">'
+            + '<input type="date" value="' + (r.datum||'') + '" onchange="facZet(' + i + ',\'datum\',this.value)">'
+            + '<input type="time" value="' + (r.van||'') + '" onchange="facZet(' + i + ',\'van\',this.value)">'
+            + '<input type="time" value="' + (r.tot||'') + '" onchange="facZet(' + i + ',\'tot\',this.value)">'
+            + '<input type="time" value="' + (r.pauze||'') + '" onchange="facZet(' + i + ',\'pauze\',this.value)">'
+            + '<input type="time" value="' + (r.reis||'') + '" onchange="facZet(' + i + ',\'reis\',this.value)">'
+            + '<button class="fac-x" onclick="facRegelWeg(' + i + ')" aria-label="Verwijderen">✕</button>'
+            + '<span class="fac-u">' + zakUurTxt(u) + ' u</span>'
+            + '</div>';
+        }).join('');
+  }
+  return '<div class="fac-kop3"><span>Omschrijving</span><span>Aantal</span><span>Prijs</span><span></span></div>'
+    + (f.regels||[]).map(function(r, i){
+        return '<div class="fac-r3">'
+          + '<input type="text" value="' + plakEsc(r.oms||'') + '" placeholder="Website" oninput="facZet(' + i + ',\'oms\',this.value,1)">'
+          + '<input type="number" step="0.5" value="' + (r.aantal!==undefined?r.aantal:1) + '" onchange="facZet(' + i + ',\'aantal\',parseFloat(this.value)||0)">'
+          + '<input type="number" step="0.01" value="' + (r.prijs||0) + '" onchange="facZet(' + i + ',\'prijs\',parseFloat(this.value)||0)">'
+          + '<button class="fac-x" onclick="facRegelWeg(' + i + ')" aria-label="Verwijderen">✕</button>'
+          + '</div>';
+      }).join('');
+}
+function facTotHtml(){
+  var t = zakTotaal(_fac);
+  return (_fac.soort==='uren'
+      ? '<div><span>Uren</span><b>' + zakUurTxt(t.uren) + '</b></div>'
+      : '')
+    + '<div><span>Totaal excl.</span><b>' + zEur(t.excl) + '</b></div>'
+    + '<div><span>Btw ' + t.pct + '%</span><b>' + zEur(t.btw) + '</b></div>'
+    + '<div class="groot"><span>Te betalen</span><b>' + zEur(t.incl) + '</b></div>';
+}
+function facTotBij(){
+  var e = el('facTot'); if(e) e.innerHTML = facTotHtml();
+  var r = el('facRegels'); if(r) r.innerHTML = facRegelsHtml();
+}
+function facZet(i, veld, waarde, stil){
+  if(!_fac.regels[i]) return;
+  _fac.regels[i][veld] = waarde;
+  if(!stil) facTotBij();
+}
+function facSoort(s){
+  _fac.soort = s;
+  _fac.regels = (s==='uren')
+    ? [{datum:td(), van:'08:00', tot:'16:30', pauze:'01:00', reis:''}]
+    : [{oms:'', aantal:1, prijs:0}];
+  tekenFactuur();
+}
+function facRegelBij(){
+  var f = _fac;
+  if(f.soort==='uren'){
+    var laatste = f.regels[f.regels.length-1] || {};
+    var d = laatste.datum ? new Date(laatste.datum+'T00:00') : new Date();
+    if(laatste.datum) d.setDate(d.getDate()+1);
+    f.regels.push({ datum:dstr(d), van:laatste.van||'08:00', tot:laatste.tot||'16:30',
+                    pauze:laatste.pauze||'01:00', reis:laatste.reis||'' });
+  } else {
+    f.regels.push({ oms:'', aantal:1, prijs:0 });
+  }
+  facTotBij();
+}
+function facRegelWeg(i){
+  _fac.regels.splice(i,1);
+  if(!_fac.regels.length) facRegelBij(); else facTotBij();
+}
+function facZetKlant(v){
+  if(v === '__nieuw'){ openNieuweKlant(); return; }
+  _fac.klantId = v;
+  var k = zakKlant(v);
+  if(k && k.tarief) _fac.tarief = k.tarief;
+  tekenFactuur();
+}
+function facBewaar(){
+  var f = _fac;
+  if(!f.klantId){ toast('Kies eerst een klant'); return; }
+  var t = zakTotaal(f);
+  if(t.excl <= 0){ toast('Deze factuur komt op €0 uit'); return; }
+  var lijst = zak().facturen;
+  var i = lijst.findIndex(function(x){ return x.id===f.id; });
+  if(i >= 0) lijst[i] = f; else lijst.push(f);
+  save(); closeModal(); rZak();
+  toast('Factuur ' + f.nr + ' opgeslagen', function(){ undo(); });
+}
+
+// ── Klanten ──
+function openNieuweKlant(id){
+  var k = id ? zakKlant(id) : null;
+  var b = zak().bedrijf;
+  var body = '<div class="rv-kop">' + (k ? 'Klant aanpassen' : 'Nieuwe klant') + '</div>'
+    + '<div class="rij"><div class="lbl2">Naam</div><input type="text" id="klNaam" value="' + plakEsc(k?k.naam:'') + '" placeholder="Bedrijfsnaam"></div>'
+    + '<div class="rij"><div class="lbl2">Adres</div><input type="text" id="klAdres" value="' + plakEsc(k?k.adres:'') + '" placeholder="Straat en nummer"></div>'
+    + '<div class="fac-duo">'
+    +   '<div><div class="lbl2">Postcode</div><input type="text" id="klPc" value="' + plakEsc(k?k.pc:'') + '"></div>'
+    +   '<div><div class="lbl2">Plaats</div><input type="text" id="klPlaats" value="' + plakEsc(k?k.plaats:'') + '"></div>'
+    + '</div>'
+    + '<div class="fac-duo">'
+    +   '<div><div class="lbl2">E-mail</div><input type="text" id="klMail" value="' + plakEsc(k?k.email:'') + '"></div>'
+    +   '<div><div class="lbl2">Uurtarief</div><input type="number" step="0.50" id="klTarief" value="' + (k&&k.tarief?k.tarief:b.uurtarief) + '"></div>'
+    + '</div>'
+    + '<div class="hint2">Laat het tarief staan als je het standaardtarief gebruikt.</div>'
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    +   '<button class="btn" onclick="' + (_fac ? 'tekenFactuur()' : 'closeModal()') + '" style="flex:1">Terug</button>'
+    +   '<button class="btn pri" onclick="klBewaar(\'' + (k?k.id:'') + '\')" style="flex:1">Opslaan</button>'
+    + '</div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box">' + body + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+  setTimeout(function(){ var i = el('klNaam'); if(i) i.focus(); }, 70);
+}
+function klBewaar(id){
+  var naam = (el('klNaam')||{}).value || '';
+  if(!naam.trim()){ toast('Vul een naam in'); return; }
+  var k = {
+    id: id || ('k'+Date.now()),
+    naam: stripEmoji(naam.trim()),
+    adres: ((el('klAdres')||{}).value||'').trim(),
+    pc: ((el('klPc')||{}).value||'').trim(),
+    plaats: ((el('klPlaats')||{}).value||'').trim(),
+    email: ((el('klMail')||{}).value||'').trim(),
+    tarief: parseFloat((el('klTarief')||{}).value) || 0
+  };
+  var lijst = zak().klanten;
+  var i = lijst.findIndex(function(x){ return x.id===k.id; });
+  if(i >= 0) lijst[i] = k; else lijst.push(k);
+  save();
+  if(_fac){ _fac.klantId = k.id; if(k.tarief) _fac.tarief = k.tarief; tekenFactuur(); }
+  else { closeModal(); rZak(); }
+  toast(k.naam + ' opgeslagen', function(){ undo(); });
+}
+
+// ══════════ Factuur-venster: acties ══════════
+function openFactuurVenster(id){
+  var f = (zak().facturen||[]).find(function(x){ return x.id===id; });
+  if(!f) return;
+  var k = zakKlant(f.klantId), t = zakTotaal(f);
+  var st = f.status || 'concept';
+  var meta = [zEur(t.incl), {concept:'concept', verstuurd:'verstuurd', betaald:'betaald'}[st]];
+  if(zakTeLaat(f)) meta.push('te laat sinds ' + new Date(zakVervalt(f)+'T00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'}));
+  var acties = [
+    {l:'Bekijken en opslaan als pdf', ic:icon('cloud',16), soort:'pri', klik:"closeModal();toonFactuur('"+id+"')"},
+    {l:'Aanpassen', ic:icon('edit',16), klik:"closeModal();openFactuur('"+id+"')"}
+  ];
+  if(st === 'concept') acties.push({l:'Markeren als verstuurd', ic:icon('check',16), klik:"zakStatus('"+id+"','verstuurd')"});
+  if(st !== 'betaald') acties.push({l:'Markeren als betaald', ic:icon('euro',16), klik:"zakStatus('"+id+"','betaald')"});
+  if(st === 'betaald') acties.push({l:'Toch nog niet betaald', ic:icon('refresh',16), klik:"zakStatus('"+id+"','verstuurd')"});
+  acties.push({l:'Verwijderen', ic:'✕', soort:'danger', klik:"closeModal();zakWeg('"+id+"')"});
+  rijVenster((k?k.naam:'Factuur') + ' · ' + f.nr, meta.join(' · '), acties);
+}
+function zakStatus(id, st){
+  var f = (zak().facturen||[]).find(function(x){ return x.id===id; });
+  if(!f) return;
+  f.status = st;
+  if(st === 'betaald') f.betaaldOp = td(); else delete f.betaaldOp;
+  save(); closeModal(); rZak();
+  toast(st === 'betaald' ? 'Betaald — staat nu in je omzet' : 'Op ' + st + ' gezet', function(){ undo(); });
+}
+function zakWeg(id){
+  var f = (zak().facturen||[]).find(function(x){ return x.id===id; });
+  var nr = f ? f.nr : '';
+  vraagBevestiging('Factuur verwijderen?', 'Factuur ' + nr + ' wordt verwijderd.', 'Verwijderen', function(){
+    S.zak.facturen = (zak().facturen||[]).filter(function(x){ return x.id!==id; });
+    save(); rZak();
+    toast('Verwijderd', function(){ undo(); });
+  }, true);
+}
+
+// ══════════ De factuur zelf — printbaar als pdf ══════════
+// ─── PDF-GENERATOR ───
+// ─── Mini PDF-schrijver: tekst + lijnen + vlakken, Helvetica, WinAnsi ───
+// Genoeg voor een factuur. Geen library, ~6 KB.
+
+var PF_W = {
+  n:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+  b:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]
+};
+// Unicode -> WinAnsi byte voor de tekens buiten Latin-1
+var PF_WIN = {0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,
+  0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,
+  0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,
+  0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F};
+// Accenten terugbrengen tot basisletter voor de breedtetabel
+var PF_BASIS = {0xE0:'a',0xE1:'a',0xE2:'a',0xE3:'a',0xE4:'a',0xE5:'a',0xE8:'e',0xE9:'e',0xEA:'e',0xEB:'e',
+  0xEC:'i',0xED:'i',0xEE:'i',0xEF:'i',0xF2:'o',0xF3:'o',0xF4:'o',0xF5:'o',0xF6:'o',0xF9:'u',0xFA:'u',
+  0xFB:'u',0xFC:'u',0xE7:'c',0xF1:'n',0xFD:'y',0xFF:'y',0x80:'0'};
+
+function pfBreedte(txt, size, vet){
+  var tab = vet ? PF_W.b : PF_W.n, som = 0;
+  for(var i=0;i<txt.length;i++){
+    var cp = txt.charCodeAt(i);
+    var b = (PF_WIN[cp]!==undefined) ? PF_WIN[cp] : cp;
+    if(PF_BASIS[b]) b = PF_BASIS[b].charCodeAt(0);
+    som += (b>=32 && b<=126) ? tab[b-32] : 556;
+  }
+  return som/1000*size;
+}
+var PF_MM = 2.834645669;            // mm -> points
+function pfBreedteMm(txt, size, vet){ return pfBreedte(txt,size,vet)/PF_MM; }
+function pfKap(txt, maxMm, size, vet){
+  if(pfBreedteMm(txt,size,vet) <= maxMm) return txt;
+  var t = txt;
+  while(t.length>1 && pfBreedteMm(t+'\u2026',size,vet) > maxMm) t = t.slice(0,-1);
+  return t + '\u2026';
+}
+// String veilig in PDF-syntax, als WinAnsi-bytes
+function pfStr(txt){
+  var out = '';
+  for(var i=0;i<txt.length;i++){
+    var cp = txt.charCodeAt(i);
+    var b = (PF_WIN[cp]!==undefined) ? PF_WIN[cp] : cp;
+    if(b > 255) b = 63; // ?
+    if(b===40||b===41||b===92) out += '\\' + String.fromCharCode(b);
+    else if(b < 32 || b > 126) out += '\\' + ('00'+b.toString(8)).slice(-3);
+    else out += String.fromCharCode(b);
+  }
+  return out;
+}
+
+// ─── Tekenvel: mm als eenheid, oorsprong linksboven ───
+function PfVel(bW, bH){
+  this.w = bW||210; this.h = bH||297;
+  this.paginas = []; this.ops = [];
+  this.paginas.push(this.ops);
+}
+PfVel.prototype.nieuwePagina = function(){ this.ops = []; this.paginas.push(this.ops); };
+PfVel.prototype._y = function(mm){ return (this.h - mm) * 2.834645669; };
+PfVel.prototype._x = function(mm){ return mm * 2.834645669; };
+PfVel.prototype.tekst = function(x, y, txt, o){
+  o = o || {};
+  var size = o.size||10, vet = !!o.vet, kleur = o.kleur||[0,0,0];
+  txt = String(txt===undefined||txt===null ? '' : txt);
+  if(o.max) txt = pfKap(txt, o.max, size, vet);
+  var px = this._x(x);
+  if(o.rechts) px = this._x(x) - pfBreedte(txt,size,vet);
+  else if(o.midden) px = this._x(x) - pfBreedte(txt,size,vet)/2;
+  this.ops.push('BT /' + (vet?'F2':'F1') + ' ' + size + ' Tf '
+    + kleur.map(function(c){ return (c/255).toFixed(3); }).join(' ') + ' rg '
+    + px.toFixed(2) + ' ' + this._y(y).toFixed(2) + ' Td (' + pfStr(txt) + ') Tj ET');
+  return this;
+};
+PfVel.prototype.lijn = function(x1,y1,x2,y2,o){
+  o = o||{};
+  var k = o.kleur||[180,180,180];
+  this.ops.push(k.map(function(c){ return (c/255).toFixed(3); }).join(' ') + ' RG '
+    + (o.dik||0.3).toFixed(2) + ' w '
+    + this._x(x1).toFixed(2)+' '+this._y(y1).toFixed(2)+' m '
+    + this._x(x2).toFixed(2)+' '+this._y(y2).toFixed(2)+' l S');
+  return this;
+};
+PfVel.prototype.vlak = function(x,y,w,h,kleur){
+  var k = kleur||[240,240,240];
+  this.ops.push(k.map(function(c){ return (c/255).toFixed(3); }).join(' ') + ' rg '
+    + this._x(x).toFixed(2)+' '+this._y(y+h).toFixed(2)+' '
+    + (w*2.834645669).toFixed(2)+' '+(h*2.834645669).toFixed(2)+' re f');
+  return this;
+};
+PfVel.prototype.afbeelding = function(x, y, w, h, jpegBytes, bW, bH){
+  if(!jpegBytes || !jpegBytes.length) return this;
+  if(!this.plaatjes) this.plaatjes = [];
+  var naam = 'Im' + (this.plaatjes.length + 1);
+  this.plaatjes.push({naam:naam, bytes:jpegBytes, w:bW||1, h:bH||1});
+  this.ops.push('q ' + (w*PF_MM).toFixed(2) + ' 0 0 ' + (h*PF_MM).toFixed(2) + ' '
+    + this._x(x).toFixed(2) + ' ' + this._y(y+h).toFixed(2) + ' cm /' + naam + ' Do Q');
+  return this;
+};
+PfVel.prototype.breedte = function(txt, size, vet){ return pfBreedteMm(String(txt), size, vet); };
+
+PfVel.prototype.bouw = function(){
+  var self = this;
+  var objs = [];                       // 1-gebaseerd
+  var paginaIds = [];
+  var nPag = this.paginas.length;
+  // 1 = Catalog, 2 = Pages, 3 = F1, 4 = F2, daarna per pagina: Page + Contents
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  var nr = 5;
+  var xobj = '';
+  (this.plaatjes||[]).forEach(function(p){
+    var iid = nr++;
+    objs[iid] = '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h
+      + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '
+      + p.bytes.length + ' >>\nstream\n' + p.bytes + '\nendstream';
+    xobj += ' /' + p.naam + ' ' + iid + ' 0 R';
+  });
+  if(xobj) xobj = ' /XObject <<' + xobj + ' >>';
+  this.paginas.forEach(function(ops){
+    var pid = nr++, cid = nr++;
+    paginaIds.push(pid);
+    var stroom = ops.join('\n');
+    objs[pid] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '
+      + (self.w*2.834645669).toFixed(2) + ' ' + (self.h*2.834645669).toFixed(2) + ']'
+      + ' /Resources << /Font << /F1 3 0 R /F2 4 0 R >>' + xobj + ' >> /Contents ' + cid + ' 0 R >>';
+    objs[cid] = '<< /Length ' + stroom.length + ' >>\nstream\n' + stroom + '\nendstream';
+  });
+  objs[2] = '<< /Type /Pages /Count ' + nPag + ' /Kids ['
+    + paginaIds.map(function(i){ return i + ' 0 R'; }).join(' ') + '] >>';
+
+  var uit = '%PDF-1.4\n%âãÏÓ\n';
+  var offsets = [];
+  var max = nr - 1;
+  for(var i=1;i<=max;i++){
+    offsets[i] = uit.length;
+    uit += i + ' 0 obj\n' + objs[i] + '\nendobj\n';
+  }
+  var xref = uit.length;
+  uit += 'xref\n0 ' + (max+1) + '\n0000000000 65535 f \n';
+  for(var j=1;j<=max;j++){
+    uit += ('0000000000' + offsets[j]).slice(-10) + ' 00000 n \n';
+  }
+  uit += 'trailer\n<< /Size ' + (max+1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+  return uit;
+};
+
+// ─── Factuur als PDF opmaken ───
+function pfBlob(str){
+  var arr = new Uint8Array(str.length);
+  for(var i=0;i<str.length;i++) arr[i] = str.charCodeAt(i) & 0xFF;
+  return new Blob([arr], {type:'application/pdf'});
+}
+function pfDatum(d){
+  if(!d) return '';
+  try{ return new Date(d+'T00:00').toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+  catch(e){ return String(d); }
+}
+
+function bouwFactuurPdf(f, b, k, logo){
+  var L = 18, R = 192, v = new PfVel(210, 297);
+  var ACC = [217,119,87], GRIJS = [120,120,120], LIJN = [205,195,185];
+  var t = zakTotaal(f);
+
+  // ── Kop: logo of bedrijfsnaam links, gegevens rechts ──
+  if(logo && logo.bytes){
+    var lh = 16, lw = Math.min(62, lh * (logo.verhouding || 3));
+    if(lw > 62){ lw = 62; lh = lw / (logo.verhouding || 3); }
+    v.afbeelding(L, 18, lw, lh, logo.bytes, logo.w, logo.h);
+  } else {
+    v.tekst(L, 26, b.naam||'', {size:19, vet:true, kleur:ACC, max:95});
+  }
+  var rg = [b.adres, (b.pc||'') + ' ' + (b.plaats||''), b.tel, b.email, b.web,
+            b.kvk ? 'kvk nr. ' + b.kvk : '', b.btw ? 'btw nr. ' + b.btw : ''];
+  var ry = 20;
+  rg.forEach(function(r){
+    if(!r || !String(r).trim()) return;
+    v.tekst(R, ry, r, {size:8, rechts:true, kleur:GRIJS});
+    ry += 4.2;
+  });
+
+  // ── Aan ──
+  v.tekst(L, 62, 'FACTUUR', {size:12, vet:true});
+  var ay = 72;
+  v.tekst(L, ay, k.naam||'', {size:10, vet:true, max:90}); ay += 5;
+  if(k.adres){ v.tekst(L, ay, k.adres, {size:9.5, max:90}); ay += 4.6; }
+  if(k.pc || k.plaats){ v.tekst(L, ay, (k.pc||'') + ' ' + (k.plaats||''), {size:9.5, max:90}); ay += 4.6; }
+
+  // ── Plaats + datum ──
+  v.tekst(R, 72, (b.stad||'') + ', ' + pfDatum(f.datum), {size:9.5, rechts:true});
+
+  // ── Meta ──
+  var my = Math.max(ay + 8, 92);
+  var meta = [['Factuurnummer', String(f.nr||'')],
+              ['Factuurdatum', pfDatum(f.datum)],
+              ['Vervaldatum', pfDatum(zakVervalt(f))]];
+  if(f.betreft) meta.push(['Betreft', f.betreft]);
+  meta.forEach(function(p){
+    v.tekst(L, my, p[0], {size:9, kleur:GRIJS});
+    v.tekst(L + 36, my, p[1], {size:9, max:120});
+    my += 5;
+  });
+
+  // ── Regeltabel ──
+  var y = my + 10;
+  var uren = (f.soort === 'uren');
+  // kolommen: [x, breedte, uitlijning, kop]
+  var kol = uren
+    ? [[L, 34, 'l', 'Datum'], [L+34, 34, 'l', 'Tijd'], [L+68, 20, 'l', 'Reis'],
+       [L+88, 20, 'l', 'Pauze'], [R, 24, 'r', 'Uren']]
+    : [[L, 96, 'l', 'Omschrijving'], [L+96, 18, 'r', 'Aantal'],
+       [L+124, 22, 'r', 'Prijs'], [R, 24, 'r', 'Bedrag']];
+
+  function kopRij(yy){
+    v.vlak(L - 2, yy - 4.6, (R - L) + 4, 6.6, [246,238,232]);
+    kol.forEach(function(c){
+      v.tekst(c[2]==='r' ? c[0] : c[0], yy, c[3], {size:8, vet:true, rechts:(c[2]==='r')});
+    });
+    return yy + 7.5;
+  }
+  y = kopRij(y);
+
+  var regels = f.regels || [];
+  regels.forEach(function(r){
+    if(y > 238){                      // pagina vol -> door op een nieuw vel
+      v.tekst(R, 285, 'Factuur ' + (f.nr||'') + ' — vervolg', {size:7.5, rechts:true, kleur:GRIJS});
+      v.nieuwePagina();
+      y = kopRij(24);
+    }
+    if(uren){
+      v.tekst(kol[0][0], y, pfDatum(r.datum), {size:9});
+      v.tekst(kol[1][0], y, (r.van||'') + ' - ' + (r.tot||''), {size:9});
+      v.tekst(kol[2][0], y, r.reis || '–', {size:9});
+      v.tekst(kol[3][0], y, r.pauze || '–', {size:9});
+      v.tekst(R, y, zakUurTxt(zakRegelUren(r)), {size:9, rechts:true});
+    } else {
+      var aant = (r.aantal !== undefined ? r.aantal : 1);
+      v.tekst(kol[0][0], y, r.oms || '', {size:9, max:94});
+      v.tekst(kol[1][0], y, String(aant), {size:9, rechts:true});
+      v.tekst(kol[2][0], y, zEur(r.prijs), {size:9, rechts:true});
+      v.tekst(R, y, zEur((Number(aant)||1) * (Number(r.prijs)||0)), {size:9, rechts:true});
+    }
+    v.lijn(L, y + 2.2, R, y + 2.2, {kleur:LIJN});
+    y += 7;
+  });
+
+  // ── Totalen ──
+  if(y > 230){ v.nieuwePagina(); y = 28; }
+  y += 6;
+  var tx = R - 46;
+  function totRij(lbl, waarde, vet, lijnBoven){
+    if(lijnBoven){ v.lijn(tx, y - 4.4, R, y - 4.4, {kleur:[60,60,60], dik:0.5}); }
+    v.tekst(tx, y, lbl, {size: vet?10:9, vet:vet});
+    v.tekst(R, y, waarde, {size: vet?10:9, vet:vet, rechts:true});
+    y += vet ? 6.5 : 5.4;
+  }
+  if(uren){
+    totRij('Totaal uren', zakUurTxt(t.uren), false);
+    totRij('Uurtarief', zEur(f.tarief !== undefined ? f.tarief : b.uurtarief), false);
+  }
+  totRij('Totaal excl. btw', zEur(t.excl), false);
+  totRij('Btw ' + t.pct + '%', zEur(t.btw), false);
+  totRij('Te betalen', zEur(t.incl), true, true);
+
+  // ── Voettekst onderaan ──
+  var voet = 'Gelieve uw betaling binnen ' + (b.termijn || 14) + ' dagen te voldoen op bankrekeningnummer '
+    + (b.iban||'') + ' t.n.v. ' + (b.naam||'') + ' o.v.v. factuurnummer ' + (f.nr||'') + '.';
+  var woorden = voet.split(' '), regel = '', vy = 272;
+  woorden.forEach(function(w){
+    var poging = regel ? regel + ' ' + w : w;
+    if(v.breedte(poging, 8, false) > (R - L)){
+      v.tekst(L, vy, regel, {size:8, kleur:GRIJS}); vy += 4; regel = w;
+    } else { regel = poging; }
+  });
+  if(regel) v.tekst(L, vy, regel, {size:8, kleur:GRIJS});
+
+  return v.bouw();
+}
+
+// ─── Logo naar JPEG-bytes (async, want de afbeelding moet eerst laden) ───
+function pfLogoBytes(dataUrl, klaar){
+  if(!dataUrl){ klaar(null); return; }
+  try{
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var maxB = 480, sch = Math.min(1, maxB / img.width);
+        var w = Math.max(1, Math.round(img.width * sch)), h = Math.max(1, Math.round(img.height * sch));
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);   // transparantie wordt wit, niet zwart
+        ctx.drawImage(img, 0, 0, w, h);
+        var dat = c.toDataURL('image/jpeg', 0.88).split(',')[1];
+        var bin = atob(dat);
+        klaar({ bytes: bin, w: w, h: h, verhouding: img.width / img.height });
+      }catch(e){ klaar(null); }
+    };
+    img.onerror = function(){ klaar(null); };
+    img.src = dataUrl;
+  }catch(e){ klaar(null); }
+}
+
+// ─── Factuur downloaden als .pdf ───
+function downloadFactuur(id){
+  var f = (zak().facturen||[]).find(function(x){ return x.id===id; });
+  if(!f){ toast('Factuur niet gevonden'); return; }
+  var b = zak().bedrijf, k = zakKlant(f.klantId) || {};
+  toast('Pdf maken…');
+  pfLogoBytes(b.logo, function(logo){
+    var pdf;
+    try{ pdf = bouwFactuurPdf(f, b, k, logo); }
+    catch(e){ toast('Pdf maken mislukte'); return; }
+    var naam = 'Factuur-' + (f.nr || 'concept')
+      + (k.naam ? '-' + String(k.naam).replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'') : '') + '.pdf';
+    pfBewaar(pfBlob(pdf), naam);
+  });
+}
+function pfBewaar(blob, naam){
+  try{
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    if(a.download !== undefined){
+      a.href = url; a.download = naam;
+      a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} URL.revokeObjectURL(url); }, 1500);
+      toast('Opgeslagen als ' + naam);
+    } else {
+      window.open(url, '_blank');      // oudere iOS: opent in een tabblad, vandaar bewaren
+      toast('Pdf geopend — bewaar hem via het deelmenu');
+    }
+  }catch(e){ toast('Opslaan mislukte'); }
+}
+
+
+function toonFactuur(id){
+  var f = (zak().facturen||[]).find(function(x){ return x.id===id; });
+  if(!f) return;
+  var b = zak().bedrijf, k = zakKlant(f.klantId) || {}, t = zakTotaal(f);
+  var dat = new Date((f.datum||td())+'T00:00').toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'});
+
+  var regels = (f.soort==='uren')
+    ? '<table class="pf-tab"><thead><tr>'
+      + '<th>Datum / specificatie</th><th>Tijd</th><th>Reis</th><th>Pauze</th><th class="r">Uren</th>'
+      + '</tr></thead><tbody>'
+      + (f.regels||[]).map(function(r){
+          return '<tr><td>' + (r.datum ? new Date(r.datum+'T00:00').toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}) : '') + '</td>'
+            + '<td>' + (r.van||'') + ' tot ' + (r.tot||'') + '</td>'
+            + '<td>' + (r.reis||'–') + '</td>'
+            + '<td>' + (r.pauze||'–') + '</td>'
+            + '<td class="r">' + zakUurTxt(zakRegelUren(r)) + '</td></tr>';
+        }).join('')
+      + '</tbody></table>'
+    : '<table class="pf-tab"><thead><tr>'
+      + '<th>Omschrijving</th><th class="r">Aantal</th><th class="r">Prijs</th><th class="r">Bedrag</th>'
+      + '</tr></thead><tbody>'
+      + (f.regels||[]).map(function(r){
+          return '<tr><td>' + plakEsc(r.oms||'') + '</td>'
+            + '<td class="r">' + (r.aantal!==undefined?r.aantal:1) + '</td>'
+            + '<td class="r">' + zEur(r.prijs) + '</td>'
+            + '<td class="r">' + zEur((Number(r.aantal)||1)*(Number(r.prijs)||0)) + '</td></tr>';
+        }).join('')
+      + '</tbody></table>';
+
+  var tot = '<table class="pf-tot">'
+    + (f.soort==='uren'
+        ? '<tr><td>Totaal uren</td><td class="r">' + zakUurTxt(t.uren) + '</td></tr>'
+          + '<tr><td>Uurtarief</td><td class="r">' + zEur(f.tarief!==undefined?f.tarief:b.uurtarief) + '</td></tr>'
+        : '')
+    + '<tr><td>Totaal excl. btw</td><td class="r">' + zEur(t.excl) + '</td></tr>'
+    + '<tr><td>Btw ' + t.pct + '%</td><td class="r">' + zEur(t.btw) + '</td></tr>'
+    + '<tr class="pf-eind"><td>Te betalen</td><td class="r">' + zEur(t.incl) + '</td></tr>'
+    + '</table>';
+
+  var vel = '<div class="pf-vel" id="pfVel">'
+    + '<div class="pf-top">'
+    +   '<div class="pf-logo">' + (b.logo ? '<img src="' + b.logo + '" alt="">' : '<span>' + plakEsc(b.naam) + '</span>') + '</div>'
+    +   '<div class="pf-mij">'
+    +     plakEsc(b.adres) + ', ' + plakEsc(b.pc) + '<br>'
+    +     plakEsc(b.plaats) + '<br>' + plakEsc(b.tel) + '<br>'
+    +     plakEsc(b.email) + '<br>' + plakEsc(b.web) + '<br>'
+    +     'kvk nr. ' + plakEsc(b.kvk) + '<br>'
+    +     'btw nr. ' + plakEsc(b.btw)
+    +   '</div>'
+    + '</div>'
+    + '<div class="pf-aan">'
+    +   '<b>' + plakEsc(k.naam||'') + '</b><br>'
+    +   (k.adres ? plakEsc(k.adres) + '<br>' : '')
+    +   (k.pc || k.plaats ? plakEsc(k.pc||'') + ' ' + plakEsc(k.plaats||'') : '')
+    + '</div>'
+    + '<div class="pf-plaats">' + plakEsc(b.stad) + ', ' + dat + '</div>'
+    + '<table class="pf-meta">'
+    +   '<tr><td>Factuurnummer</td><td>' + f.nr + '</td></tr>'
+    +   '<tr><td>Factuurdatum</td><td>' + dat + '</td></tr>'
+    +   '<tr><td>Vervaldatum</td><td>' + new Date(zakVervalt(f)+'T00:00').toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}) + '</td></tr>'
+    +   (f.betreft ? '<tr><td>Betreft</td><td>' + plakEsc(f.betreft) + '</td></tr>' : '')
+    + '</table>'
+    + regels + tot
+    + '<div class="pf-voet">Gelieve uw betaling binnen ' + (b.termijn||14) + ' dagen te voldoen op bankrekeningnummer '
+    +   plakEsc(b.iban) + ' t.n.v. ' + plakEsc(b.naam) + ' o.v.v. factuurnummer ' + f.nr + '. '
+    +   'Voor vragen of opmerkingen over deze factuur kunt u contact opnemen met ' + plakEsc(b.naam) + '.</div>'
+    + '</div>';
+
+  closeModal();
+  var m = document.createElement('div');
+  m.className = 'modal-bg pf-bg';
+  m.innerHTML = '<div class="pf-wrap">'
+    + '<div class="pf-bar">'
+    +   '<button class="btn" onclick="closeModal()">Sluiten</button>'
+    +   '<button class="btn" onclick="printFactuur()">Printen</button>'
+    +   '<button class="btn pri" onclick="downloadFactuur(\'' + id + '\')">' + icon('cloud',14,'#fff') + ' Download pdf</button>'
+    + '</div>' + vel + '</div>';
+  document.body.appendChild(m);
+}
+function printFactuur(){
+  document.body.classList.add('bezig-printen');
+  try{ window.print(); }catch(e){}
+  setTimeout(function(){ document.body.classList.remove('bezig-printen'); }, 600);
+}
+
+// ══════════ In & uit ══════════
+var ZAK_CATS = ['Materiaal','Gereedschap','Vervoer','Software','Kantoor','Verzekering','Opleiding','Overig'];
+
+function zakGeld(){
+  var muts = (zak().mutaties||[]).slice().sort(function(a,b){ return String(b.datum).localeCompare(String(a.datum)); });
+  var h = '<div class="zak-duo">'
+    + '<button class="zak-knop in" onclick="openMutatie(null,\'in\')">' + icon('plus',14) + ' Inkomst</button>'
+    + '<button class="zak-knop uit" onclick="openMutatie(null,\'uit\')">' + icon('plus',14) + ' Uitgave</button>'
+    + '</div>'
+    + '<div class="hint2" style="margin-bottom:14px">Betaalde facturen tellen automatisch mee als omzet — die hoef je hier niet in te voeren.</div>';
+
+  if(!muts.length){
+    return h + '<div class="card"><div class="leeg-vak">'
+      + '<div class="leeg-e">💶</div>'
+      + '<div class="leeg-t">Nog niks geboekt.<br>Zet hier je kosten in: materiaal, gereedschap, software.</div>'
+      + '</div></div>';
+  }
+  var perMaand = {};
+  muts.forEach(function(m){
+    var k = String(m.datum||'').slice(0,7);
+    if(!perMaand[k]) perMaand[k] = [];
+    perMaand[k].push(m);
+  });
+  h += Object.keys(perMaand).sort().reverse().map(function(mk){
+    var lijst = perMaand[mk];
+    var inn = lijst.filter(function(m){return m.soort==='in';}).reduce(function(a,m){return a+(+m.bedrag||0);},0);
+    var uit = lijst.filter(function(m){return m.soort==='uit';}).reduce(function(a,m){return a+(+m.bedrag||0);},0);
+    var d = new Date(mk+'-01T00:00');
+    var naam = d.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
+    return '<div class="card">'
+      + '<div class="zak-mkop"><span>' + naam.charAt(0).toUpperCase()+naam.slice(1) + '</span>'
+      +   '<i>' + (inn?'+'+zEur(inn)+' ':'') + (uit?'−'+zEur(uit):'') + '</i></div>'
+      + lijst.map(function(m){
+          return '<div class="zak-rij" onclick="openMutatie(\'' + m.id + '\')">'
+            + '<span class="zak-st ' + (m.soort==='in'?'betaald':'uitgave') + '"></span>'
+            + '<span class="zak-mid"><span class="zak-t">' + plakEsc(m.oms||'') + '</span>'
+            + '<span class="zak-m">' + new Date(m.datum+'T00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})
+            + (m.cat ? ' · ' + plakEsc(m.cat) : '')
+            + (m.bonUrl ? ' · <span class="zak-bon" onclick="event.stopPropagation();bonBekijk(\'' + m.bonUrl + '\')">' + icon('bon',10) + ' bon</span>' : '')
+            + '</span></span>'
+            + '<span class="zak-bedrag ' + (m.soort==='in'?'in':'uit') + '">'
+            + (m.soort==='in'?'+':'−') + zEur(m.bedrag) + '</span></div>';
+        }).join('')
+      + '</div>';
+  }).join('');
+  return h;
+}
+
+// ─── Bonnetjes ───────────────────────────────────────────────────────────────
+var _muBon = null;        // nog niet geüploade foto, alleen in het geheugen
+var _muBonWeg = null;     // pad van een bestaande bon die weg moet bij opslaan
+
+function bonDataUrlNaarBlob(d){
+  try{
+    var deel = String(d).split(',');
+    var bin = atob(deel[1]);
+    var arr = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], {type:'image/jpeg'});
+  }catch(e){ return null; }
+}
+function bonVerklein(file, klaar){
+  try{
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var max = 1400, sch = Math.min(1, max / Math.max(img.width, img.height));
+          var w = Math.max(1, Math.round(img.width*sch)), h = Math.max(1, Math.round(img.height*sch));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = c.toDataURL('image/jpeg', 0.72);
+          var blob = bonDataUrlNaarBlob(dataUrl);
+          klaar(blob ? { dataUrl:dataUrl, blob:blob, naam:'bon_'+Date.now()+'.jpg', kb:Math.round(blob.size/1024) } : null);
+        }catch(e){ klaar(null); }
+      };
+      img.onerror = function(){ klaar(null); };
+      img.src = fr.result;
+    };
+    fr.onerror = function(){ klaar(null); };
+    fr.readAsDataURL(file);
+  }catch(e){ klaar(null); }
+}
+function muBonKies(){
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = function(){
+    var f = inp.files && inp.files[0];
+    if(!f){ return; }
+    toast('Foto verwerken\u2026');
+    bonVerklein(f, function(res){
+      if(!res){ toast('Kon de foto niet lezen'); return; }
+      _muBon = res; _muBonWeg = null;
+      muBonToon();
+    });
+  };
+  try{ inp.click(); }catch(e){ toast('Kon de bestandskiezer niet openen'); }
+}
+function muBonToon(){
+  var vak = el('muBonVak'); if(!vak) return;
+  var best = el('muBonBestaand') ? el('muBonBestaand').value : '';
+  if(_muBon){
+    vak.innerHTML = '<div class="bon-vb"><img src="' + _muBon.dataUrl + '" alt="">'
+      + '<div class="bon-vb-r"><div class="bon-vb-t">Nieuwe bon</div>'
+      + '<div class="bon-vb-s">' + _muBon.kb + ' kB \u00b7 wordt bewaard bij opslaan</div></div>'
+      + '<button class="bon-x" onclick="muBonLeeg()">\u2715</button></div>';
+  } else if(best && !_muBonWeg){
+    vak.innerHTML = '<div class="bon-vb"><img src="' + best + '" alt="">'
+      + '<div class="bon-vb-r"><div class="bon-vb-t">Bon bewaard</div>'
+      + '<div class="bon-vb-s"><a href="' + best + '" target="_blank" rel="noopener">Openen</a></div></div>'
+      + '<button class="bon-x" onclick="muBonLeeg()">\u2715</button></div>';
+  } else {
+    var kan = !!(window.PimFB && window.PimFB.bonKan && window.PimFB.bonKan());
+    vak.innerHTML = '<button class="bon-kies" onclick="muBonKies()">' + icon('bon',14) + ' Bonnetje toevoegen</button>'
+      + (kan ? '' : '<div class="bon-uit">Je bent niet ingelogd, dus de foto kan niet bewaard worden. De boeking zelf wel.</div>');
+  }
+}
+function muBonLeeg(){
+  if(_muBon){ _muBon = null; }
+  else { var b = el('muBonBestaand'); _muBonWeg = b ? b.value : null; }
+  muBonToon();
+}
+function bonBekijk(url){
+  if(!url) return;
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box bon-groot">'
+    + '<img src="' + url + '" alt="Bonnetje">'
+    + '<div style="display:flex;gap:6px;margin-top:10px">'
+    + '<a class="btn" href="' + url + '" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">Openen</a>'
+    + '<button class="btn" onclick="closeModal()" style="flex:1">Sluiten</button></div></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+
+function openMutatie(id, soort){
+  var m = id ? (zak().mutaties||[]).find(function(x){ return x.id===id; }) : null;
+  var s = m ? m.soort : (soort||'uit');
+  var body = '<div class="rv-kop">' + (m ? 'Aanpassen' : (s==='in'?'Inkomst':'Uitgave')) + '</div>'
+    + '<div class="rij"><div class="lbl2">Wat was het?</div>'
+    +   '<input type="text" id="muOms" value="' + plakEsc(m?m.oms:'') + '" placeholder="' + (s==='in'?'Bijv. losse klus':'Bijv. plantgoed') + '"></div>'
+    + '<div class="fac-duo">'
+    +   '<div><div class="lbl2">Bedrag incl. btw</div>'
+    +     '<div class="fac-euro"><span>€</span><input type="number" step="0.01" id="muBedrag" value="' + (m?m.bedrag:'') + '"></div></div>'
+    +   '<div><div class="lbl2">Datum</div><input type="date" id="muDatum" value="' + (m?m.datum:td()) + '"></div>'
+    + '</div>'
+    + '<div class="fac-duo">'
+    +   '<div><div class="lbl2">Btw</div><select id="muBtw">'
+    +     [21,9,0].map(function(p){ return '<option value="'+p+'"'+((m&&m.btw===p)||(!m&&p===21)?' selected':'')+'>'+p+'%</option>'; }).join('')
+    +   '</select></div>'
+    +   '<div><div class="lbl2">Categorie</div><select id="muCat">'
+    +     ZAK_CATS.map(function(c){ return '<option value="'+c+'"'+(m&&m.cat===c?' selected':'')+'>'+c+'</option>'; }).join('')
+    +   '</select></div>'
+    + '</div>'
+    + '<input type="hidden" id="muBonBestaand" value="' + (m && m.bonUrl ? m.bonUrl : '') + '">'
+    + '<div id="muBonVak" class="bon-vak"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    +   (m ? '<button class="btn gev2" onclick="muWeg(\'' + m.id + '\')">Verwijderen</button>' : '')
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="muBewaar(\'' + (m?m.id:'') + '\',\'' + s + '\')" style="flex:1">Opslaan</button>'
+    + '</div>';
+  closeModal();
+  var mm = document.createElement('div'); mm.className = 'modal-bg';
+  mm.innerHTML = '<div class="modal-box rv-box">' + body + '</div>';
+  document.body.appendChild(mm);
+  mm.addEventListener('click', function(e){ if(e.target===mm) closeModal(); });
+  _muBon = null; _muBonWeg = null;
+  setTimeout(function(){ muBonToon(); var i = el('muOms'); if(i) i.focus(); }, 70);
+}
+function muBewaar(id, soort){
+  var oms = ((el('muOms')||{}).value||'').trim();
+  var bedrag = parseFloat((el('muBedrag')||{}).value) || 0;
+  if(!oms){ toast('Vul in wat het was'); return; }
+  if(!bedrag){ toast('Vul een bedrag in'); return; }
+  var m = {
+    id: id || ('mu'+Date.now()), soort: soort,
+    oms: stripEmoji(oms), bedrag: bedrag,
+    datum: (el('muDatum')||{}).value || td(),
+    btw: parseInt((el('muBtw')||{}).value,10) || 0,
+    cat: (el('muCat')||{}).value || 'Overig'
+  };
+  // bestaande bon behouden, tenzij hij weggehaald is
+  var oudeM = (zak().mutaties||[]).find(function(x){ return x.id===m.id; });
+  if(oudeM && oudeM.bonUrl && !_muBonWeg && !_muBon){
+    m.bonUrl = oudeM.bonUrl; m.bonPad = oudeM.bonPad;
+  }
+  if(_muBonWeg && oudeM && oudeM.bonPad && window.PimFB && window.PimFB.bonWeg){
+    try{ window.PimFB.bonWeg(oudeM.bonPad); }catch(e){}
+  }
+
+  if(_muBon && _muBon.blob){
+    var kan = !!(window.PimFB && window.PimFB.bonKan && window.PimFB.bonKan());
+    if(kan){
+      toast('Bon uploaden\u2026');
+      try{
+        window.PimFB.bonUpload(_muBon.blob, _muBon.naam).then(function(r){
+          m.bonUrl = r.url; m.bonPad = r.pad;
+          muVastleggen(m);
+        }).catch(function(){
+          toast('Bon uploaden mislukte \u2014 de boeking is wel bewaard');
+          muVastleggen(m);
+        });
+      }catch(e){
+        toast('Bon uploaden mislukte \u2014 de boeking is wel bewaard');
+        muVastleggen(m);
+      }
+      return;
+    }
+    toast('Niet ingelogd \u2014 alleen de boeking is bewaard');
+  }
+  muVastleggen(m);
+}
+function muVastleggen(m){
+  var lijst = zak().mutaties;
+  var i = lijst.findIndex(function(x){ return x.id===m.id; });
+  if(i>=0) lijst[i] = m; else lijst.push(m);
+  _muBon = null; _muBonWeg = null;
+  save(); closeModal(); rZak();
+  toast('Opgeslagen', function(){ undo(); });
+}
+function muWeg(id){
+  var oudeM = (zak().mutaties||[]).find(function(x){ return x.id===id; });
+  if(oudeM && oudeM.bonPad && window.PimFB && window.PimFB.bonWeg){
+    try{ window.PimFB.bonWeg(oudeM.bonPad); }catch(e){}
+  }
+  S.zak.mutaties = (zak().mutaties||[]).filter(function(x){ return x.id!==id; });
+  save(); closeModal(); rZak();
+  toast('Verwijderd', function(){ undo(); });
+}
+
+// ══════════ Overzicht per kwartaal ══════════
+function zakKwartaal(d){
+  var m = parseInt(String(d).slice(5,7),10);
+  return { jaar: String(d).slice(0,4), q: Math.ceil(m/3) };
+}
+// ─── Jaaroverzicht ───────────────────────────────────────────────────────────
+var ZAK_URENEIS = 1225;     // urencriterium voor de zelfstandigenaftrek
+
+function zakJaren(){
+  var jr = {};
+  (zak().facturen||[]).forEach(function(f){ var j = String(f.datum||'').slice(0,4); if(j) jr[j]=1; });
+  (zak().mutaties||[]).forEach(function(m){ var j = String(m.datum||'').slice(0,4); if(j) jr[j]=1; });
+  var lijst = Object.keys(jr).sort().reverse();
+  if(!lijst.length) lijst = [String(new Date().getFullYear())];
+  return lijst;
+}
+function zakJaar(){
+  if(!window._zakJaar || zakJaren().indexOf(window._zakJaar) < 0) window._zakJaar = zakJaren()[0];
+  return window._zakJaar;
+}
+function zetZakJaar(j){ window._zakJaar = j; rZak(); }
+
+function zakJaarCijfers(jaar){
+  var r = { omzet:0, kosten:0, btwIn:0, btwUit:0, open:0, uren:0, facturen:0, maand:[], cats:{} };
+  for(var i=0;i<12;i++) r.maand.push({ omzet:0, kosten:0 });
+
+  (zak().facturen||[]).forEach(function(f){
+    var t = zakTotaal(f);
+    var dJ = String(f.datum||'').slice(0,4);
+    if(dJ === jaar && f.soort === 'uren') r.uren += t.uren;   // uren tellen op factuurdatum
+    if(f.status === 'betaald'){
+      var bd = f.betaaldOp || f.datum;
+      if(String(bd).slice(0,4) !== jaar) return;
+      var mi = parseInt(String(bd).slice(5,7),10) - 1;
+      r.omzet += t.excl; r.btwIn += t.btw; r.facturen++;
+      if(mi>=0 && mi<12) r.maand[mi].omzet += t.excl;
+    } else if(f.status === 'verstuurd' && dJ === jaar){
+      r.open += t.incl;
+    }
+  });
+
+  (zak().mutaties||[]).forEach(function(m){
+    if(String(m.datum||'').slice(0,4) !== jaar) return;
+    var mi = parseInt(String(m.datum).slice(5,7),10) - 1;
+    var incl = +m.bedrag || 0;
+    var excl = incl / (1 + (m.btw||0)/100);
+    var btw = incl - excl;
+    if(m.soort === 'in'){
+      r.omzet += excl; r.btwIn += btw;
+      if(mi>=0 && mi<12) r.maand[mi].omzet += excl;
+    } else {
+      r.kosten += excl; r.btwUit += btw;
+      if(mi>=0 && mi<12) r.maand[mi].kosten += excl;
+      var c = m.cat || 'Overig';
+      r.cats[c] = (r.cats[c]||0) + excl;
+    }
+  });
+  r.winst = r.omzet - r.kosten;
+  return r;
+}
+
+// Kwartalen van één jaar (voor de btw-aangifte)
+function zakKwartalen(jaar){
+  var q = [];
+  for(var i=1;i<=4;i++) q.push({ q:i, omzet:0, kosten:0, btwIn:0, btwUit:0 });
+  (zak().facturen||[]).forEach(function(f){
+    if(f.status !== 'betaald') return;
+    var bd = f.betaaldOp || f.datum;
+    if(String(bd).slice(0,4) !== jaar) return;
+    var k = zakKwartaal(bd), t = zakTotaal(f);
+    q[k.q-1].omzet += t.excl; q[k.q-1].btwIn += t.btw;
+  });
+  (zak().mutaties||[]).forEach(function(m){
+    if(String(m.datum||'').slice(0,4) !== jaar) return;
+    var k = zakKwartaal(m.datum);
+    var incl = +m.bedrag||0, excl = incl/(1+(m.btw||0)/100), btw = incl-excl;
+    if(m.soort==='in'){ q[k.q-1].omzet += excl; q[k.q-1].btwIn += btw; }
+    else { q[k.q-1].kosten += excl; q[k.q-1].btwUit += btw; }
+  });
+  return q;
+}
+// Uiterste aangiftedatum: maand na afloop van het kwartaal
+function zakBtwDeadline(jaar, q){
+  // Aangifte binnen een maand na afloop van het kwartaal: Q1 -> 30 april, Q4 -> 31 januari erop.
+  return new Date(Number(jaar), q*3 + 1, 0);
+}
+
+function zakCijfers(){
+  var jaren = zakJaren(), jaar = zakJaar();
+  var c = zakJaarCijfers(jaar);
+  var leeg = !c.omzet && !c.kosten && !c.open && !c.uren;
+  var h = '';
+
+  if(jaren.length > 1){
+    h += '<div class="jr-kiez">' + jaren.map(function(j){
+      return '<button class="jr-k' + (j===jaar?' on':'') + '" onclick="zetZakJaar(\'' + j + '\')">' + j + '</button>';
+    }).join('') + '</div>';
+  }
+  if(leeg){
+    return h + '<div class="card"><div class="leeg-vak">'
+      + '<div class="leeg-e">📊</div>'
+      + '<div class="leeg-t">Nog niks te berekenen voor ' + jaar + '.<br>Maak eerst een factuur of boek een uitgave.</div>'
+      + '</div></div>';
+  }
+
+  // ── Omzet, kosten, winst ──
+  h += '<div class="jr-grote">'
+    + '<div class="jr-g"><div class="jr-g-n">' + zEur(c.omzet) + '</div><div class="jr-g-l">omzet</div></div>'
+    + '<div class="jr-g"><div class="jr-g-n">' + zEur(c.kosten) + '</div><div class="jr-g-l">kosten</div></div>'
+    + '<div class="jr-g acc"><div class="jr-g-n">' + zEur(c.winst) + '</div><div class="jr-g-l">winst</div></div>'
+    + '</div>';
+  if(c.open) h += '<div class="jr-open">' + zEur(c.open) + ' staat nog open bij klanten</div>';
+
+  // ── Opzij zetten ──
+  var pct = (zak().bedrijf.reservePct !== undefined) ? zak().bedrijf.reservePct : 35;
+  if(c.winst > 0){
+    h += '<div class="jr-res">'
+      + '<div class="jr-res-l"><div class="jr-res-t">Opzij zetten voor de belasting</div>'
+      +   '<div class="jr-res-s">' + pct + '% van je winst · <span class="jr-link" onclick="openReserve()">aanpassen</span></div></div>'
+      + '<div class="jr-res-b">' + zEur(c.winst * pct / 100) + '</div>'
+      + '</div>';
+  }
+
+  // ── Urenteller ──
+  var nu = new Date(), ditJaar = (String(nu.getFullYear()) === jaar);
+  var pctU = Math.min(100, (c.uren / ZAK_URENEIS) * 100);
+  h += '<div class="jr-kop">Gefactureerde uren</div>'
+    + '<div class="jr-uren">'
+    + '<div class="jr-u-top"><b>' + zakUurTxt(c.uren) + '</b> van de ' + ZAK_URENEIS + ' uur</div>'
+    + '<div class="jr-u-bar"><div class="jr-u-v" style="width:' + pctU.toFixed(1) + '%"></div></div>';
+  if(ditJaar && c.uren > 0){
+    var dagVoorbij = Math.max(1, Math.round((nu - new Date(Number(jaar),0,1)) / 86400000));
+    var prognose = c.uren / dagVoorbij * 365;
+    var resterend = Math.max(0, ZAK_URENEIS - c.uren);
+    var wekenOver = Math.max(0.1, (new Date(Number(jaar),11,31) - nu) / (7*86400000));
+    h += '<div class="jr-u-sub">Op dit tempo kom je op <b>' + Math.round(prognose) + ' uur</b> dit jaar.'
+      + (resterend > 0 ? ' Nog ' + Math.round(resterend) + ' uur te gaan — dat is ' + (resterend/wekenOver).toFixed(1) + ' uur per week.' : ' Je zit er al overheen.')
+      + '</div>';
+  }
+  h += '<div class="jr-u-let">Dit telt alleen je gefactureerde uren. Voor het urencriterium mag je ook '
+    + 'administratie, acquisitie en reistijd meetellen, dus je werkelijke aantal ligt hoger. '
+    + 'Houd die apart bij — de Belastingdienst wil ze kunnen zien.</div>'
+    + '</div>';
+
+  // ── Maandgrafiek ──
+  var maxM = 0;
+  c.maand.forEach(function(m){ maxM = Math.max(maxM, m.omzet, m.kosten); });
+  if(maxM > 0){
+    var mnd = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+    h += '<div class="jr-kop">Per maand <span class="jr-kop-s">omzet &amp; kosten</span></div>'
+      + '<div class="jr-graf">'
+      + c.maand.map(function(m, i){
+          var ho = maxM ? (m.omzet/maxM*100) : 0, hk = maxM ? (m.kosten/maxM*100) : 0;
+          var tip = mnd[i] + ': ' + zEur(m.omzet) + ' in, ' + zEur(m.kosten) + ' uit';
+          return '<div class="jr-mx" title="' + tip + '">'
+            + '<div class="jr-mb">'
+            +   '<div class="jr-mo" style="height:' + ho.toFixed(1) + '%"></div>'
+            +   '<div class="jr-mk" style="height:' + hk.toFixed(1) + '%"></div>'
+            + '</div><div class="jr-ml">' + mnd[i] + '</div></div>';
+        }).join('')
+      + '</div>'
+      + '<div class="jr-leg"><span><i class="o"></i>omzet</span><span><i class="k"></i>kosten</span></div>';
+  }
+
+  // ── Kosten per categorie ──
+  var cats = Object.keys(c.cats).map(function(k){ return {naam:k, bedrag:c.cats[k]}; })
+    .sort(function(a,b){ return b.bedrag - a.bedrag; });
+  if(cats.length){
+    var maxC = cats[0].bedrag || 1;
+    h += '<div class="jr-kop">Waar het geld heen ging</div><div class="jr-cats">'
+      + cats.map(function(x){
+          return '<div class="jr-c">'
+            + '<div class="jr-c-top"><span>' + plakEsc(x.naam) + '</span><b>' + zEur(x.bedrag) + '</b></div>'
+            + '<div class="jr-c-bar"><div style="width:' + Math.max(2, x.bedrag/maxC*100).toFixed(1) + '%"></div></div>'
+            + '</div>';
+        }).join('')
+      + '</div>';
+  }
+
+  // ── Btw per kwartaal ──
+  var kw = zakKwartalen(jaar);
+  var heeftKw = kw.some(function(q){ return q.omzet || q.kosten; });
+  if(heeftKw){
+    h += '<div class="jr-kop">Btw per kwartaal</div><div class="jr-kws">';
+    kw.forEach(function(q){
+      if(!q.omzet && !q.kosten) return;
+      var af = q.btwIn - q.btwUit;
+      var dl = zakBtwDeadline(jaar, q.q);
+      var over = Math.ceil((dl - new Date()) / 86400000);
+      var dicht = over >= 0 && over <= 31;
+      h += '<div class="jr-kw' + (dicht?' dichtbij':'') + '">'
+        + '<div class="jr-kw-l"><div class="jr-kw-t">Kwartaal ' + q.q + '</div>'
+        +   '<div class="jr-kw-s">' + zEur(q.omzet) + ' omzet · ' + zEur(q.kosten) + ' kosten</div></div>'
+        + '<div class="jr-kw-r"><div class="jr-kw-b">' + zEur(Math.abs(af)) + '</div>'
+        +   '<div class="jr-kw-m">' + (af>=0 ? 'af te dragen' : 'terug te vragen') + '</div></div>'
+        + '</div>'
+        + '<div class="jr-kw-dl' + (dicht?' let':'') + '">Aangifte vóór '
+        +   dl.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})
+        +   (dicht ? ' — nog ' + over + ' dag' + (over===1?'':'en') : '') + '</div>';
+    });
+    h += '</div>';
+  }
+
+  h += '<div class="jr-slot">Dit zijn je eigen cijfers, geen aangifte. Laat ze door je boekhouder nalopen '
+    + 'voordat je er iets op baseert.</div>';
+  return h;
+}
+
+function openReserve(){
+  var nu = (zak().bedrijf.reservePct !== undefined) ? zak().bedrijf.reservePct : 35;
+  var h = '<div class="rv-kop">Opzij zetten</div>'
+    + '<div class="rv-meta">Welk deel van je winst reserveer je voor de inkomstenbelasting? '
+    + 'Veel zzp’ers houden 35 tot 40% aan. Je boekhouder weet wat in jouw geval klopt.</div>'
+    + '<div class="et-f"><label>Percentage</label>'
+    + '<input type="number" min="0" max="100" step="1" id="rsPct" value="' + nu + '"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    + '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    + '<button class="btn pri" onclick="reserveBewaar()" style="flex:1">Opslaan</button></div>';
+  closeModal();
+  var m = document.createElement('div'); m.className='modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box">' + h + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+  setTimeout(function(){ var i = el('rsPct'); if(i) i.focus(); }, 70);
+}
+function reserveBewaar(){
+  var v = parseFloat((el('rsPct')||{}).value);
+  if(isNaN(v) || v < 0 || v > 100){ toast('Vul een percentage tussen 0 en 100 in'); return; }
+  zak().bedrijf.reservePct = Math.round(v);
+  save(); closeModal(); rZak(); toast('Aangepast');
+}
+
+// ══════════ Je eigen gegevens ══════════
+function openZakInst(){
+  var b = zak().bedrijf;
+  function veld(id, lbl, w, type){
+    return '<div><div class="lbl2">' + lbl + '</div><input type="' + (type||'text') + '" id="' + id + '" value="' + plakEsc(w) + '"></div>';
+  }
+  var body = '<div class="rv-kop">Jouw gegevens</div>'
+    + '<div class="rv-meta">Deze komen op elke factuur. Kvk- en btw-nummer zijn wettelijk verplicht.</div>'
+    + '<div class="rij">' + veld('ziNaam','Bedrijfsnaam', b.naam).slice(5) + '</div>'
+    + '<div class="rij">' + veld('ziAdres','Adres', b.adres).slice(5) + '</div>'
+    + '<div class="fac-duo">' + veld('ziPc','Postcode', b.pc) + veld('ziPlaats','Plaats', b.plaats) + '</div>'
+    + '<div class="fac-duo">' + veld('ziTel','Telefoon', b.tel) + veld('ziMail','E-mail', b.email) + '</div>'
+    + '<div class="rij">' + veld('ziWeb','Website', b.web).slice(5) + '</div>'
+    + '<div class="fac-duo">' + veld('ziKvk','Kvk-nummer', b.kvk) + veld('ziBtw','Btw-nummer', b.btw) + '</div>'
+    + '<div class="rij">' + veld('ziIban','Iban', b.iban).slice(5) + '</div>'
+    + '<div class="fac-duo">' + veld('ziStad','Plaats op factuur', b.stad) + veld('ziTermijn','Betaaltermijn (dagen)', b.termijn, 'number') + '</div>'
+    + '<div class="fac-duo">' + veld('ziTarief','Standaard uurtarief', b.uurtarief, 'number') + veld('ziBtwPct','Standaard btw %', b.btwPct, 'number') + '</div>'
+    + '<div class="rij"><div class="lbl2">Logo</div>'
+    +   '<div class="zi-logo">' + (b.logo ? '<img src="' + b.logo + '" alt="">' : '<span>geen logo</span>') + '</div>'
+    +   '<div style="display:flex;gap:6px;margin-top:7px">'
+    +     '<button class="btn" style="flex:1;min-height:36px;font-size:12px" onclick="ziLogoKies()">Logo kiezen</button>'
+    +     (b.logo ? '<button class="btn" style="min-height:36px;font-size:12px" onclick="ziLogoWeg()">Weg</button>' : '')
+    +   '</div></div>'
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="ziBewaar()" style="flex:1">Opslaan</button>'
+    + '</div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box fac-box">' + body + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+function ziBewaar(){
+  var b = zak().bedrijf;
+  [['ziNaam','naam'],['ziAdres','adres'],['ziPc','pc'],['ziPlaats','plaats'],['ziTel','tel'],
+   ['ziMail','email'],['ziWeb','web'],['ziKvk','kvk'],['ziBtw','btw'],['ziIban','iban'],
+   ['ziStad','stad']].forEach(function(p){
+    var e = el(p[0]); if(e) b[p[1]] = String(e.value||'').trim();
+  });
+  b.termijn = parseInt((el('ziTermijn')||{}).value,10) || 14;
+  b.uurtarief = parseFloat((el('ziTarief')||{}).value) || 0;
+  b.btwPct = parseInt((el('ziBtwPct')||{}).value,10);
+  if(isNaN(b.btwPct)) b.btwPct = 21;
+  save(); closeModal(); rZak();
+  toast('Gegevens opgeslagen', function(){ undo(); });
+}
+function ziLogoKies(){
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = function(){
+    var f = inp.files && inp.files[0];
+    if(!f) return;
+    if(f.size > 400*1024){ toast('Kies een kleiner logo (max 400 kB)'); return; }
+    var r = new FileReader();
+    r.onload = function(){
+      zak().bedrijf.logo = String(r.result||'');
+      save(); openZakInst();
+      toast('Logo ingesteld');
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+function ziLogoWeg(){ zak().bedrijf.logo = ''; save(); openZakInst(); }
+
 function rWeekView(cal, dates){
   var today = td();
   if(!window._wkOpen) window._wkOpen = {};
 
-  var kop = '<div class="wk-top">'
+  var kop = '<button class="wk-klaar" onclick="openWeekKlaar()">'
+    + icon('check',14,'#fff') + ' Week klaarzetten</button>'
+    + '<div class="wk-top">'
     + '<button class="btn sm" onclick="openWeekopzet()">' + icon('repeat',13) + ' Vaste week</button>'
-    + '<button class="btn sm pri" onclick="plNieuwBlok(selDay)">' + icon('plus',13,'#fff') + ' Blok</button>'
+    + '<button class="btn sm" onclick="plNieuwBlok(selDay)">' + icon('plus',13) + ' Blok</button>'
     + '</div>';
 
-  var body = dates.map(function(d){
-    var dt = new Date(d+'T00:00');
-    var isT = (d === today);
-    var evs = evsFor(d).filter(function(e){ return !e.isDeadline; })
-      .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
-    var open = !!window._wkOpen[d];
-    var cap = dagCapaciteit(d);
+  var kolommen = dates.map(function(d){ return wkKolom(d, today); }).join('');
 
-    var rijen = evs.length
-      ? evs.map(function(ev){ return wkBlok(ev, d, open); }).join('')
-      : '<div class="wk-leeg">Vrij</div>';
+  cal.innerHTML = kop
+    + '<div class="wkk-rail" id="wkkRail">' + kolommen + '</div>'
+    + wkVoorraad(dates);
 
-    return '<div class="wk-dag' + (isT?' nu':'') + (open?' open':'') + '">'
-      + '<button class="wk-hd" onclick="togWkDag(\'' + d + '\')">'
-      +   '<span class="wk-chev">' + icon('arrow',13) + '</span>'
-      +   '<span class="wk-naam">' + dt.toLocaleDateString('nl-NL',{weekday:'long'}) + '</span>'
-      +   '<span class="wk-nr">' + dt.getDate() + ' ' + dt.toLocaleDateString('nl-NL',{month:'short'}) + '</span>'
-      +   wkCapBadge(cap)
-      + '</button>'
-      + '<div class="wk-body">' + rijen
-      +   (cap.taken.length ? wkDagTaken(cap.taken) : '')
-      +   (open
-            ? '<button class="wk-add" onclick="plNieuwBlok(\'' + d + '\')">' + icon('plus',12) + ' Blok op deze dag</button>'
-            : '')
-      + '</div>'
+  // begin bij vandaag als die in deze week valt
+  setTimeout(function(){
+    var rail = el('wkkRail');
+    if(!rail || window._wkkScrolled) return;
+    var i = dates.indexOf(today);
+    if(i > 0){
+      var kol = rail.children[i];
+      if(kol) rail.scrollLeft = kol.offsetLeft - 6;
+    }
+  }, 30);
+}
+
+function wkKolom(d, today){
+  var dt = new Date(d+'T00:00');
+  var isT = (d === today);
+  var evs = evsFor(d).filter(function(e){ return !e.isDeadline; })
+    .sort(function(a,b){ return String(a.st||'').localeCompare(String(b.st||'')); });
+  var cap = dagCapaciteit(d);
+  var vol = cap.ruimte ? Math.min(1.4, cap.belegd / cap.ruimte) : 0;
+  var kl = vol > 1 ? ' tevol' : (vol > 0.85 ? ' bijnavol' : '');
+
+  var blokken = evs.map(function(ev){
+    var lnk = (typeof evLinkInfo==='function') ? evLinkInfo(ev) : null;
+    var basis = (S.events||[]).find(function(x){ return x.id===ev.id; });
+    var perKeer = !!(basis && basis.open);
+    return '<button class="wkk-blok' + (perKeer && !lnk ? ' leeg' : '') + '"'
+      + ' onclick="wkBlokVenster(\'' + ev.id + '\',\'' + d + '\')">'
+      + '<span class="wkk-blok-t">' + (ev.st||'') + '</span>'
+      + '<span class="wkk-blok-n">' + ev.title + '</span>'
+      + (lnk ? '<span class="wkk-blok-c" style="background:' + lnk.kleur + '"></span>' : '')
+      + '</button>';
+  }).join('');
+
+  var taken = cap.taken.map(function(t){
+    var p = proj(t);
+    return '<div class="wkk-taak" data-drag="' + t.id + '"'
+      + ' onpointerdown="sleepAan(event,\'weekdag\')" ontouchstart="sleepTouch(event,\'weekdag\')">'
+      + '<span class="wkk-taak-d"' + (p ? ' style="background:' + p.color + '"' : '') + '></span>'
+      + '<span class="wkk-taak-t">' + t.title + '</span>'
+      + (t.estimate ? '<span class="wkk-taak-e">' + estLabel(t.estimate) + '</span>' : '')
       + '</div>';
   }).join('');
 
-  cal.innerHTML = kop + body + wkVoorraad(dates);
+  return '<div class="wkk-kol' + (isT?' nu':'') + '" data-dag="' + d + '">'
+    + '<button class="wkk-hd" onclick="wkNaarDag(\'' + d + '\')">'
+    +   '<span class="wkk-naam">' + dt.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','') + '</span>'
+    +   '<span class="wkk-nr">' + dt.getDate() + '</span>'
+    + '</button>'
+    + '<div class="wkk-cap">'
+    +   '<span class="wkk-baan"><i style="width:' + Math.round(Math.min(1,vol)*100) + '%"></i></span>'
+    +   '<span class="wkk-cijfer' + kl + '">'
+    +     (cap.ruimte ? wkUurTxt(cap.belegd) + '/' + wkUurTxt(cap.ruimte) : (cap.taken.length ? cap.taken.length + ' taken' : '\u2013'))
+    +     (cap.zonder ? ' +' + cap.zonder : '')
+    +   '</span>'
+    + '</div>'
+    + '<div class="wkk-body" data-dag="' + d + '">'
+    +   (blokken || '')
+    +   (taken || '')
+    +   (!blokken && !taken ? '<div class="wkk-leeg">vrij</div>' : '')
+    + '</div>'
+    + '<button class="wkk-add" onclick="plNieuwBlok(\'' + d + '\')" aria-label="Blok toevoegen">' + icon('plus',12) + '</button>'
+    + '</div>';
+}
+function wkNaarDag(d){
+  selDay = d;
+  setPlTab(plTabBtn('dag'), 'dag');
 }
 
 // ── Hoeveel tijd heb ik die dag, en hoeveel is er al belegd? ──
@@ -7136,18 +9298,6 @@ function wkCapBadge(cap){
     + (cap.zonder ? '<i>+' + cap.zonder + '</i>' : '')
     + '</span>';
 }
-function wkDagTaken(taken){
-  return '<div class="wk-taken">' + taken.map(function(t){
-    var p = proj(t);
-    return '<div class="wk-taak">'
-      + '<span class="wk-taak-dot"' + (p ? ' style="background:' + p.color + '"' : '') + '></span>'
-      + '<span class="wk-taak-t">' + t.title + '</span>'
-      + (t.estimate ? '<span class="wk-taak-e">' + estLabel(t.estimate) + '</span>' : '')
-      + '<button class="wk-taak-x" onclick="wkHaalWeg(\'' + t.id + '\')" title="Terug naar de voorraad" aria-label="Terug">\u2715</button>'
-      + '</div>';
-  }).join('') + '</div>';
-}
-
 // ── De voorraad: alles wat nog geen dag heeft ──
 function wkVoorraad(dates){
   if(!window._vrOpen) window._vrOpen = {};
@@ -7180,7 +9330,8 @@ function wkVoorraad(dates){
     if(p) meta.push('<span style="color:' + p.color + '">' + p.name + '</span>');
     if(t.prio === 'hoog') meta.push('dringend');
     if(t.deadline) meta.push('deadline ' + new Date(t.deadline+'T00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'}));
-    return '<div class="vr-rij">'
+    return '<div class="vr-rij" data-drag="' + t.id + '"'
+      + ' onpointerdown="sleepAan(event,\'voorraad\')" ontouchstart="sleepTouch(event,\'voorraad\')">'
       + '<span class="vr-dot"' + (p ? ' style="background:' + p.color + '"' : '') + '></span>'
       + '<span class="vr-mid">'
       +   '<span class="vr-titel">' + t.title + '</span>'
@@ -9263,10 +11414,38 @@ function _sleepPak(rij, soort, startY){
   if(document.body.classList) document.body.classList.add('sleep-bezig');
   try{ if(navigator.vibrate) navigator.vibrate(12); }catch(_){}
 }
-function _sleepSchuif(y){
+function _sleepSchuif(y, x){
   var s = _sleep;
   if(!s) return;
   s.moved = true;
+
+  // Taak van de ene dag naar de andere slepen
+  if(s.soort === 'weekdag' || s.soort === 'voorraad'){
+    s.rij.style.transform = 'translateY(' + (y - s.pointerStart) + 'px)';
+    var onder = null;
+    try{
+      s.rij.style.pointerEvents = 'none';
+      var e = document.elementFromPoint(x === undefined ? 40 : x, y);
+      s.rij.style.pointerEvents = '';
+      while(e && e !== document.body){
+        if(e.getAttribute && e.getAttribute('data-dag')){ onder = e.getAttribute('data-dag'); break; }
+        e = e.parentNode;
+      }
+    }catch(_){}
+    if(onder !== s.doelDag){
+      qsa('.wkk-kol.doelwit').forEach(function(k){ k.classList.remove('doelwit'); });
+      s.doelDag = onder;
+      if(onder){
+        var kol = document.querySelector('.wkk-kol[data-dag="' + onder + '"]');
+        if(kol) kol.classList.add('doelwit');
+      }
+    }
+    var vh = window.innerHeight || 800;
+    if(y < 110) window.scrollBy(0, -14);
+    else if(y > vh - 110) window.scrollBy(0, 14);
+    return;
+  }
+
   var c = s.container, d = s.rij;
   var zussen = Array.prototype.slice.call(c.children).filter(function(x){
     return x !== d && x.classList && x.classList.contains('tkz');
@@ -9352,7 +11531,7 @@ function sleepTouch(e, soort){
       return;
     }
     ev.preventDefault();          // houdt het scrollen tegen
-    _sleepSchuif(t.clientY);
+    _sleepSchuif(t.clientY, t.clientX);
   }
   function eind(){ _sleepLos(); stop(); }
   function stop(){
@@ -9380,7 +11559,7 @@ function sleepAan(e, soort){
       return;
     }
     ev.preventDefault();
-    _sleepSchuif(ev.clientY);
+    _sleepSchuif(ev.clientY, ev.clientX);
   }
   function eind(){ _sleepLos(); stop(); }
   function stop(){
@@ -9395,6 +11574,24 @@ function sleepAan(e, soort){
 }
 
 function sleepKlaar(s){
+  if(s.soort === 'weekdag' || s.soort === 'voorraad'){
+    qsa('.wkk-kol.doelwit').forEach(function(k){ k.classList.remove('doelwit'); });
+    var tid = s.rij.getAttribute('data-drag');
+    var t = tid ? findTask(tid) : null;
+    if(t && s.doelDag && t.focusDate !== s.doelDag){
+      t.focusDate = s.doelDag;
+      save(); rPlBody();
+      var lbl = new Date(s.doelDag+'T00:00').toLocaleDateString('nl-NL',{weekday:'long'});
+      toast('Naar ' + lbl, function(){ undo(); });
+    } else if(t && !s.doelDag && s.soort === 'weekdag'){
+      delete t.focusDate;
+      save(); rPlBody();
+      toast('Terug in de voorraad', function(){ undo(); });
+    } else {
+      rPlBody();
+    }
+    return;
+  }
   var ids = Array.prototype.slice.call(s.container.children)
     .filter(function(x){ return x.classList && x.classList.contains('tkz'); })
     .map(function(x){ return x.getAttribute('data-drag'); })
@@ -9668,6 +11865,141 @@ function ibBadgeBij(){
   b.textContent = n > 9 ? '9+' : (n || '');
   b.style.display = n ? '' : 'none';
 }
+// ══════════════════════════════════════════════════════════════
+//  LIJST PLAKKEN — meerdere taken en projecten in één keer
+// ══════════════════════════════════════════════════════════════
+function plakEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function openPlakLijst(){
+  window._plakUit = {};
+  var body = '<div class="rv-kop">Hele lijst plakken</div>'
+    + '<div class="rv-meta">Plak je lijst hieronder. Een regel met een streepje ervoor wordt een taak '
+    + 'onder het kopje erboven; losse regels worden losse taken.</div>'
+    + '<textarea id="plakTxt" class="plak-txt" rows="9" placeholder="Website bouwen&#10;- Domein vastleggen&#10;- Huisstijl fixen&#10;&#10;Tandarts bellen&#10;Factuur sturen" oninput="plakPreview()"></textarea>'
+    + '<div id="plakOut" class="plak-out"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" id="plakBtn" onclick="plakVoegToe()" style="flex:1" disabled>Toevoegen</button>'
+    + '</div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box plak-box">' + body + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+  setTimeout(function(){ var t = el('plakTxt'); if(t) t.focus(); }, 70);
+}
+
+// Tekst omzetten naar projecten + losse taken
+function plakParse(tekst){
+  var regels = String(tekst||'').split('\n');
+  var blokken = [], los = [], huidig = null;
+  for(var i=0;i<regels.length;i++){
+    var r = regels[i].trim();
+    if(!r) continue;
+    var m = r.match(/^[-*•·–—]\s*(.+)$/);
+    if(m){
+      var t = m[1].trim();
+      if(!t) continue;
+      if(huidig) huidig.taken.push(t); else los.push(t);
+      continue;
+    }
+    if(/[:;]$/.test(r)){ huidig = null; continue; }   // sectiekop
+    // Volgt er een streepje? Dan is dit een projectkop.
+    var volgtBullet = false;
+    for(var j=i+1;j<regels.length;j++){
+      var v = regels[j].trim();
+      if(!v) continue;
+      volgtBullet = /^[-*•·–—]\s*\S/.test(v);
+      break;
+    }
+    if(volgtBullet){ huidig = { naam:r, taken:[] }; blokken.push(huidig); }
+    else { huidig = null; los.push(r); }
+  }
+  return { blokken: blokken.filter(function(b){ return b.taken.length; }), los: los };
+}
+
+function plakPreview(){
+  var out = el('plakOut'), btn = el('plakBtn');
+  if(!out) return;
+  var p = plakParse((el('plakTxt')||{}).value || '');
+  var nTaak = p.los.length + p.blokken.reduce(function(a,b){ return a + b.taken.length; }, 0);
+  if(btn) btn.disabled = !nTaak;
+  if(!nTaak){ out.innerHTML = ''; return; }
+
+  var h = '<div class="plak-som">' + nTaak + ' ' + (nTaak===1?'taak':'taken')
+    + (p.blokken.length ? ' · ' + p.blokken.length + ' project' + (p.blokken.length===1?'':'en') : '')
+    + '</div>';
+  h += p.blokken.map(function(b){
+    var bestaat = (S.projects||[]).some(function(x){
+      return String(x.name||'').toLowerCase() === b.naam.toLowerCase();
+    });
+    var uit = !!window._plakUit[b.naam];
+    return '<div class="plak-blok' + (uit?' uit':'') + '">'
+      + '<button class="plak-kop" onclick="plakTogBlok(this)" data-n="' + plakEsc(b.naam) + '">'
+      +   '<span class="plak-vink">' + (uit ? '' : icon('check',11)) + '</span>'
+      +   '<span class="plak-naam">' + plakEsc(b.naam) + '</span>'
+      +   (bestaat ? '<span class="plak-bestaat">bestaat al</span>' : '')
+      +   '<span class="plak-aantal">' + b.taken.length + '</span>'
+      + '</button>'
+      + '<div class="plak-taken">' + b.taken.map(function(t){
+          return '<div class="plak-taak">' + plakEsc(t) + '</div>';
+        }).join('') + '</div>'
+      + '</div>';
+  }).join('');
+  if(p.los.length){
+    h += '<div class="plak-blok"><div class="plak-kop los">'
+      + '<span class="plak-naam">Losse taken</span>'
+      + '<span class="plak-aantal">' + p.los.length + '</span></div>'
+      + '<div class="plak-taken">' + p.los.map(function(t){
+          return '<div class="plak-taak">' + plakEsc(t) + '</div>';
+        }).join('') + '</div></div>';
+  }
+  out.innerHTML = h;
+}
+function plakTogBlok(btn){
+  var n = btn.getAttribute('data-n');
+  if(!window._plakUit) window._plakUit = {};
+  window._plakUit[n] = !window._plakUit[n];
+  plakPreview();
+}
+
+function plakVoegToe(){
+  var p = plakParse((el('plakTxt')||{}).value || '');
+  if(!S.tasks) S.tasks = [];
+  if(!S.projects) S.projects = [];
+  var nu = Date.now(), n = 0, nProj = 0, nTaak = 0;
+
+  p.blokken.forEach(function(b){
+    if(window._plakUit && window._plakUit[b.naam]) return;
+    var bestaand = (S.projects||[]).find(function(x){
+      return String(x.name||'').toLowerCase() === b.naam.toLowerCase();
+    });
+    var pid;
+    if(bestaand){ pid = bestaand.id; }
+    else {
+      pid = 'p' + nu + (n++);
+      S.projects.push({ id:pid, name:stripEmoji(b.naam), cat:'Overig', color:'#E0a183' });
+      nProj++;
+    }
+    b.taken.forEach(function(t){
+      S.tasks.push({ id:'t'+nu+(n++), title:stripEmoji(t), proj:pid, prio:'normaal',
+                     deadline:'', done:false, created:td() });
+      nTaak++;
+    });
+  });
+  p.los.forEach(function(t){
+    S.tasks.push({ id:'t'+nu+(n++), title:stripEmoji(t), proj:'', prio:'normaal',
+                   deadline:'', done:false, created:td() });
+    nTaak++;
+  });
+
+  save(); closeModal(); hertekenNu();
+  toast(nTaak + ' taken toegevoegd' + (nProj ? ' in ' + nProj + ' nieuwe projecten' : ''),
+        function(){ undo(); });
+}
+
 function rInbox(){
   var items = inboxLijst();
   var html = '<div class="ph"><div class="pt">Inbox</div>'
@@ -9679,7 +12011,8 @@ function rInbox(){
     +     'onkeydown="if(event.key===\'Enter\'){event.preventDefault();ibVoegToe();}">'
     +   '<button class="ib-btn" onclick="ibVoegToe()" aria-label="Toevoegen">' + icon('plus',16) + '</button>'
     + '</div>'
-    + '<div class="ib-hint">Gooi het erin en ga verder. Sorteren doe je later.</div>';
+    + '<div class="ib-hint">Gooi het erin en ga verder. Sorteren doe je later.</div>'
+    + '<button class="ib-plak" onclick="openPlakLijst()">' + icon('list',13) + ' Hele lijst plakken</button>';
 
   if(items.length){
     html += '<div class="card">'
@@ -9958,11 +12291,6 @@ function takenFilterChange(type,val){
   else if(type==='prio') window._takenSortPrio=val;
   else if(type==='cat') window._takenSortCat=val;
   renderTakenTab(window._takenTab||'alle');
-}
-
-function setTakenSort(s) {
-  window._takenSort = s;
-  renderTakenTab(window._takenTab);
 }
 
 function openAddTaskModal() {
@@ -12650,156 +14978,650 @@ function gerTotaal(g){
 
 function eur(n){ return '€'+(n||0).toFixed(2).replace('.',','); }
 
-function rGerecht(){
-  if(!S.gerechten) S.gerechten=[];
-  var html='<div class="ph"><div class="pt">Gerechten & Kosten</div>'
-    +'<div style="font-size:11px;color:var(--text3);font-family:var(--font-serif);font-style:italic">'+S.gerechten.length+' gerechten</div></div>';
+// ─── ETEN & KOSTEN ───────────────────────────────────────────────────────────
+var ET_CATS = ['Zuivel','Groente','Fruit','Vlees & vis','Granen','Drinken','Kruiden','Overig'];
 
-  // Nieuw gerecht toevoegen
-  html+='<div class="card" style="margin-bottom:14px">'
-    +'<div style="display:flex;gap:7px;align-items:center">'
-    +'<input type="text" id="ger-new" placeholder="Nieuw gerecht (bijv. Eiwitshake)..." onkeydown="if(event.keyCode===13)addGerecht()" style="flex:1">'
-    +'<button class="btn pri" onclick="addGerecht()" style="flex-shrink:0;display:inline-flex;align-items:center;gap:5px">'+icon('plus',14,'#fff')+'Gerecht</button>'
-    +'</div></div>';
+function etIngr(){ if(!S.ingr) S.ingr=[]; return S.ingr; }
+function etDag(){ if(!S.dagvast) S.dagvast=[]; return S.dagvast; }
+function etGer(){ if(!S.gerechten) S.gerechten=[]; return S.gerechten; }
 
-  if(!S.gerechten.length){
-    html+=em('list','Nog geen gerechten. Voeg hierboven je eerste toe en zie meteen wat een maaltijd per portie kost.');
-    M.innerHTML=html; return;
-  }
+function etEur(n, dec){
+  n = n||0;
+  var d = (dec===undefined) ? 2 : dec;
+  return '€' + n.toFixed(d).replace('.',',');
+}
+function etNum(n){
+  if(n===undefined||n===null||n==='') return '?';
+  return String(Math.round(n*100)/100).replace('.',',');
+}
+function etModal(html){
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box">' + html + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+function etVind(id){ return etIngr().find(function(x){ return x.id===id; }); }
 
-  // Gerecht-kaarten
-  S.gerechten.forEach(function(g){
-    var tot=gerTotaal(g);
-    var porties=g.porties||1;
-    var perPortie=tot/porties;
-    var isOpen=!!g.open;
-
-    html+='<div class="ger-card">';
-    // Header (klikbaar uitklappen)
-    html+='<div class="ger-hd" data-gid="'+g.id+'" onclick="togGerechtEl(this)">'
-      +'<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0">'
-      +'<span class="ger-toggle'+(isOpen?' open':'')+'">'+icon('arrow',13)+'</span>'
-      +'<span class="ger-name">'+g.name+'</span>'
-      +'</div>'
-      +'<div style="display:flex;align-items:center;gap:14px;flex-shrink:0">'
-      +'<div style="text-align:right"><div class="ger-per-portie">'+eur(perPortie)+'</div><div class="ger-per-lbl">per portie</div></div>'
-      +'</div>'
-      +'</div>';
-
-    // Body (uitklapbaar)
-    html+='<div class="ger-body" style="display:'+(isOpen?'block':'none')+'">';
-
-    // Porties + totaal samenvatting
-    html+='<div class="ger-meta">'
-      +'<div class="ger-meta-item"><span class="ger-meta-lbl">Porties</span>'
-      +'<input type="number" min="1" value="'+porties+'" data-gid="'+g.id+'" onchange="setGerPorties(this)" class="ger-porties-inp"></div>'
-      +'<div class="ger-meta-item"><span class="ger-meta-lbl">Totaal</span><span class="ger-meta-val">'+eur(tot)+'</span></div>'
-      +'<div class="ger-meta-item"><span class="ger-meta-lbl">Per portie</span><span class="ger-meta-val" style="color:var(--acc)">'+eur(perPortie)+'</span></div>'
-      +'</div>';
-
-    // Ingredienten
-    html+='<div class="ger-ing-hd">Ingrediënten</div>';
-    if((g.ingredienten||[]).length){
-      g.ingredienten.forEach(function(ing){
-        var k=gerIngKosten(ing);
-        var ku=GER_UNITS[ing.koopUnit||'g'], gu=GER_UNITS[ing.gebruikUnit||'g'];
-        var mismatch=(ku&&gu&&ku.group!==gu.group);
-        html+='<div class="ger-ing">'
-          +'<div class="ger-ing-top">'
-          +'<span class="ger-ing-name">'+ing.name+'</span>'
-          +'<span class="ger-ing-kosten">'+(mismatch?'<span style="color:var(--text3);font-size:10px">eenheden ≠</span>':eur(k))+'</span>'
-          +'<button class="ger-ing-del" data-gid="'+g.id+'" data-iid="'+ing.id+'" onclick="delGerIng(this)">✕</button>'
-          +'</div>'
-          +'<div class="ger-ing-detail">'
-          +'Inkoop: '+eur(ing.prijs)+' / '+gerNum(ing.koopHoev)+' '+(ku?ku.label:'')
-          +' &nbsp;·&nbsp; Gebruik: '+gerNum(ing.gebruikHoev)+' '+(gu?gu.label:'')
-          +'</div>'
-          +'</div>';
-      });
-    } else {
-      html+='<div style="font-size:12px;color:var(--text3);padding:6px 0">Nog geen ingrediënten</div>';
-    }
-
-    // Ingredient toevoegen formulier
-    html+='<div class="ger-add-ing">'
-      +'<div class="ger-add-row">'
-      +'<input type="text" id="gi-name-'+g.id+'" placeholder="Ingrediënt (bijv. Rijst)" class="ger-add-name">'
-      +'</div>'
-      +'<div class="ger-add-row">'
-      +'<div class="ger-add-field"><label>Inkoopprijs €</label><input type="number" step="0.01" id="gi-prijs-'+g.id+'" placeholder="15.00"></div>'
-      +'<div class="ger-add-field"><label>Per hoeveelheid</label><input type="number" step="0.01" id="gi-koop-'+g.id+'" placeholder="1"></div>'
-      +'<div class="ger-add-field"><label>Eenheid</label><select id="gi-koopu-'+g.id+'">'+gerUnitOpts('kg')+'</select></div>'
-      +'</div>'
-      +'<div class="ger-add-row">'
-      +'<div class="ger-add-field"><label>Gebruikt in gerecht</label><input type="number" step="0.01" id="gi-geb-'+g.id+'" placeholder="200"></div>'
-      +'<div class="ger-add-field"><label>Eenheid</label><select id="gi-gebu-'+g.id+'">'+gerUnitOpts('g')+'</select></div>'
-      +'<button class="btn pri ger-add-btn" data-gid="'+g.id+'" onclick="addGerIng(this)">'+icon('plus',13,'#fff')+'</button>'
-      +'</div>'
-      +'</div>';
-
-    // Gerecht verwijderen
-    html+='<div style="text-align:right;margin-top:10px"><button class="ger-del-dish" data-gid="'+g.id+'" onclick="delGerecht(this)">Gerecht verwijderen</button></div>';
-
-    html+='</div>'; // ger-body
-    html+='</div>'; // ger-card
-  });
-
-  M.innerHTML=html;
+// Prijs per basiseenheid (gram / ml / stuk)
+function etPerBase(ing){
+  if(!ing) return 0;
+  var u = GER_UNITS[ing.unit||'g']; if(!u) return 0;
+  var base = (ing.hoev||0) * u.toBase;
+  if(base<=0) return 0;
+  return (ing.prijs||0) / base;
+}
+// Leesbare prijs: "€0,25 per 100 ml"
+function etPerLabel(ing){
+  if(!ing) return '';
+  var u = GER_UNITS[ing.unit||'g']; if(!u) return '';
+  var p = etPerBase(ing);
+  if(!p) return '—';
+  if(u.group==='stuk') return etEur(p) + ' per stuk';
+  var groot = (u.group==='gewicht') ? 'kg' : 'l';
+  var per100 = p*100;
+  if(per100 < 0.15) return etEur(p*1000) + ' per ' + groot;
+  return etEur(per100) + ' per 100' + (u.group==='gewicht'?'g':'ml');
+}
+// Kosten van een hoeveelheid van een ingredient
+function etKosten(ingId, hoev, unit){
+  var ing = etVind(ingId); if(!ing) return 0;
+  var iu = GER_UNITS[ing.unit||'g'], gu = GER_UNITS[unit||'g'];
+  if(!iu||!gu||iu.group!==gu.group) return 0;
+  return etPerBase(ing) * ((hoev||0) * gu.toBase);
+}
+// Eenheden die bij dit ingredient passen
+function etUnitOpts(ing, sel){
+  var grp = ing ? (GER_UNITS[ing.unit||'g']||{}).group : null;
+  return Object.keys(GER_UNITS).filter(function(u){
+    return !grp || GER_UNITS[u].group===grp;
+  }).map(function(u){
+    return '<option value="'+u+'"'+(sel===u?' selected':'')+'>'+GER_UNITS[u].label+'</option>';
+  }).join('');
 }
 
-function gerNum(n){
-  if(n===undefined||n===null||n==='') return '?';
-  return (Math.round(n*100)/100).toString().replace('.',',');
+// ── Gerecht-rekenwerk ──
+function etGerTot(g){
+  if(!g) return 0;
+  var t = (g.recept||[]).reduce(function(s,r){ return s + etKosten(r.ingId, r.hoev, r.unit); }, 0);
+  t += (g.ingredienten||[]).reduce(function(s,i){ return s + gerIngKosten(i); }, 0);
+  return t;
+}
+function etGerPortie(g){ return etGerTot(g) / Math.max(1, g.porties||1); }
+
+// ── Totalen ──
+function etDagTot(){
+  return etDag().reduce(function(s,d){ return s + etKosten(d.ingId, d.hoev, d.unit); }, 0);
+}
+function etGerWeekTot(){
+  return etGer().reduce(function(s,g){ return s + etGerPortie(g) * (g.perWeek||0); }, 0);
+}
+function etTotalen(){
+  var vast = etDagTot();
+  var ger  = etGerWeekTot();
+  var week = vast*7 + ger;
+  return { dag: week/7, week: week, maand: week*52/12, vast: vast, ger: ger };
+}
+
+// ── Kostenposten per ingredient, per week ──
+function etPosten(){
+  var map = {};
+  function bij(id, bedrag){
+    if(!bedrag || !id) return;
+    map[id] = (map[id]||0) + bedrag;
+  }
+  etDag().forEach(function(d){ bij(d.ingId, etKosten(d.ingId, d.hoev, d.unit) * 7); });
+  etGer().forEach(function(g){
+    var n = g.perWeek||0; if(!n) return;
+    var porties = Math.max(1, g.porties||1);
+    (g.recept||[]).forEach(function(r){
+      bij(r.ingId, etKosten(r.ingId, r.hoev, r.unit) / porties * n);
+    });
+  });
+  return Object.keys(map).map(function(id){
+    var ing = etVind(id);
+    return { id:id, name: ing ? ing.name : 'Onbekend', week: map[id] };
+  }).sort(function(a,b){ return b.week - a.week; });
+}
+
+// ── Migratie: ingredienten per gerecht -> centrale lijst ──
+function etMigreer(){
+  var nieuw = 0, samen = 0;
+  etGer().forEach(function(g){
+    var oud = g.ingredienten||[];
+    if(!oud.length) return;
+    if(!g.recept) g.recept = [];
+    oud.forEach(function(o){
+      var naam = String(o.name||'').trim();
+      if(!naam) return;
+      var best = etIngr().find(function(x){
+        return String(x.name).toLowerCase() === naam.toLowerCase();
+      });
+      if(!best){
+        best = { id:'in'+Date.now()+'_'+Math.floor(Math.random()*10000), name:naam,
+                 prijs:o.prijs||0, hoev:o.koopHoev||1, unit:o.koopUnit||'g', cat:'Overig' };
+        etIngr().push(best); nieuw++;
+      } else { samen++; }
+      g.recept.push({ ingId:best.id, hoev:o.gebruikHoev||0, unit:o.gebruikUnit||'g' });
+    });
+    g.ingredienten = [];
+  });
+  return { nieuw:nieuw, samen:samen };
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function rGerecht(){
+  etIngr(); etDag(); etGer();
+  if(!S._etMigr){
+    var r = etMigreer();
+    S._etMigr = 1; save();
+    if(r.nieuw || r.samen){
+      setTimeout(function(){
+        toast(r.nieuw + ' ingrediënten overgezet' + (r.samen ? ', ' + r.samen + ' samengevoegd' : ''));
+      }, 400);
+    }
+  }
+  if(!window._etTab) window._etTab = 'over';
+  var t = window._etTab;
+  var tabs = [['over','Overzicht'],['ger','Gerechten'],['ingr','Ingrediënten'],['week','Mijn week']];
+  var html = '<div class="ph"><div class="pt">Eten &amp; Kosten</div>'
+    + '<div style="font-size:11px;color:var(--text3);font-family:var(--font-serif);font-style:italic">'
+    + etEur(etTotalen().maand) + ' per maand</div></div>'
+    + '<div class="tbar">'
+    + tabs.map(function(p){
+        return '<button class="tb' + (p[0]===t?' on':'') + '" onclick="etTab(\'' + p[0] + '\')">' + p[1] + '</button>';
+      }).join('')
+    + '</div>';
+  var body = (t==='over') ? etOverzicht()
+           : (t==='ger')  ? etGerechten()
+           : (t==='ingr') ? etIngrLijst()
+           :                etMijnWeek();
+  M.innerHTML = html + body;
+}
+function etTab(k){ window._etTab = k; rGerecht(); }
+
+// ── Tab: Overzicht ──
+function etOverzicht(){
+  var tot = etTotalen();
+  var posten = etPosten();
+  if(!etIngr().length){
+    return em('list','Nog niets ingevuld. Begin bij <b>Ingrediënten</b>: zet daar neer wat je koopt en wat het kost. '
+      + 'Daarna maak je gerechten en stel je in hoe vaak je ze eet — dan rekent dit scherm je dag-, week- en maandkosten uit.');
+  }
+  var h = '<div class="et-grote">'
+    + '<div class="et-groot"><div class="et-groot-n">' + etEur(tot.dag) + '</div><div class="et-groot-l">per dag</div></div>'
+    + '<div class="et-groot"><div class="et-groot-n">' + etEur(tot.week) + '</div><div class="et-groot-l">per week</div></div>'
+    + '<div class="et-groot acc"><div class="et-groot-n">' + etEur(tot.maand) + '</div><div class="et-groot-l">per maand</div></div>'
+    + '</div>';
+
+  if(!tot.week){
+    h += '<div class="et-hint">Je ingrediënten staan erin, maar er is nog niets ingepland. '
+      + 'Ga naar <b>Mijn week</b> en zet per gerecht hoe vaak je het eet.'
+      + '<button class="btn pri" style="margin-top:10px" onclick="etTab(\'week\')">Naar Mijn week</button></div>';
+    return h;
+  }
+
+  // Grootste kostenposten
+  if(posten.length){
+    var max = posten[0].week || 1;
+    h += '<div class="et-kop">Grootste kostenposten</div>';
+    h += '<div class="et-posten">';
+    posten.slice(0,10).forEach(function(p){
+      var pct = Math.max(3, Math.round(p.week/max*100));
+      h += '<div class="et-post">'
+        + '<div class="et-post-top">'
+        +   '<span class="et-post-n">' + plakEsc(p.name) + '</span>'
+        +   '<span class="et-post-b">' + etEur(p.week*52/12) + '<small>/mnd</small></span>'
+        + '</div>'
+        + '<div class="et-bar"><div class="et-bar-v" style="width:' + pct + '%"></div></div>'
+        + '<div class="et-post-sub">' + etEur(p.week/7) + ' per dag · ' + etEur(p.week) + ' per week</div>'
+        + '</div>';
+    });
+    h += '</div>';
+  }
+
+  // Duurste gerechten per portie
+  var ger = etGer().filter(function(g){ return etGerTot(g) > 0; })
+    .slice().sort(function(a,b){ return etGerPortie(b) - etGerPortie(a); });
+  if(ger.length){
+    h += '<div class="et-kop">Prijs per portie</div><div class="et-pp">';
+    ger.slice(0,10).forEach(function(g){
+      var n = g.perWeek||0;
+      h += '<div class="et-pp-r">'
+        + '<span class="et-pp-n">' + plakEsc(g.name) + '</span>'
+        + '<span class="et-pp-m">' + (n ? n + '× per week' : '<i>niet ingepland</i>') + '</span>'
+        + '<span class="et-pp-b">' + etEur(etGerPortie(g)) + '</span>'
+        + '</div>';
+    });
+    h += '</div>';
+  }
+
+  // Verdeling vast vs gerechten
+  if(tot.vast && tot.ger){
+    var vastW = tot.vast*7;
+    h += '<div class="et-split">'
+      + '<div><b>' + etEur(vastW*52/12) + '</b> per maand aan vast verbruik (drinken e.d.)</div>'
+      + '<div><b>' + etEur(tot.ger*52/12) + '</b> per maand aan gerechten</div>'
+      + '</div>';
+  }
+  return h;
+}
+
+// ── Tab: Ingredienten ──
+function etIngrLijst(){
+  var lijst = etIngr();
+  var h = '<button class="et-nieuw" onclick="openIngr()">' + icon('plus',15,'#fff') + ' Nieuw ingrediënt</button>';
+  if(!lijst.length){
+    return h + em('list','Zet hier neer wat je koopt en wat het kost — bijvoorbeeld <b>Yoghurt · €2,50 · 1 liter</b>. '
+      + 'Je vult het één keer in; al je gerechten rekenen er daarna mee. Verandert de prijs? Dan pas je het op één plek aan.');
+  }
+  // Groepeer per categorie
+  var cats = {};
+  lijst.forEach(function(i){ var c = i.cat || 'Overig'; (cats[c] = cats[c] || []).push(i); });
+  var volg = ET_CATS.filter(function(c){ return cats[c]; })
+    .concat(Object.keys(cats).filter(function(c){ return ET_CATS.indexOf(c)<0; }));
+  volg.forEach(function(c){
+    h += '<div class="et-kop">' + plakEsc(c) + '</div><div class="et-ilijst">';
+    cats[c].slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); }).forEach(function(i){
+      var u = GER_UNITS[i.unit||'g'];
+      h += '<div class="et-i" onclick="openIngr(\'' + i.id + '\')">'
+        + '<div class="et-i-l">'
+        +   '<div class="et-i-n">' + plakEsc(i.name) + '</div>'
+        +   '<div class="et-i-s">' + etEur(i.prijs) + ' voor ' + etNum(i.hoev) + ' ' + (u?u.label:'') + '</div>'
+        + '</div>'
+        + '<div class="et-i-p">' + etPerLabel(i) + '</div>'
+        + '</div>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
+function openIngr(id){
+  var ing = id ? etVind(id) : null;
+  var h = '<div class="rv-kop">' + (ing ? 'Ingrediënt aanpassen' : 'Nieuw ingrediënt') + '</div>'
+    + '<div class="rv-meta">Zet neer wat je betaalt en hoeveel je daarvoor krijgt.</div>'
+    + '<div class="et-f"><label>Naam</label><input type="text" id="ig-naam" placeholder="Yoghurt" value="'
+    +   (ing ? String(ing.name).replace(/"/g,'&quot;') : '') + '"></div>'
+    + '<div class="et-row3">'
+    +   '<div class="et-f"><label>Prijs €</label><input type="number" step="0.01" id="ig-prijs" placeholder="2.50" value="'
+    +     (ing && ing.prijs ? ing.prijs : '') + '"></div>'
+    +   '<div class="et-f"><label>Inhoud</label><input type="number" step="0.01" id="ig-hoev" placeholder="1" value="'
+    +     (ing && ing.hoev ? ing.hoev : '') + '"></div>'
+    +   '<div class="et-f"><label>Eenheid</label><select id="ig-unit">' + gerUnitOpts(ing ? (ing.unit||'l') : 'l') + '</select></div>'
+    + '</div>'
+    + '<div class="et-f"><label>Soort</label><select id="ig-cat">'
+    +   ET_CATS.map(function(c){
+          return '<option value="' + c + '"' + (ing && ing.cat===c ? ' selected' : '') + '>' + c + '</option>';
+        }).join('')
+    + '</select></div>'
+    + '<div id="ig-vb" class="et-vb"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   (ing ? '<button class="btn" onclick="ingrWeg(\'' + ing.id + '\')" style="flex:0 0 auto;color:var(--acc)">Verwijder</button>' : '')
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="ingrBewaar(' + (ing ? '\'' + ing.id + '\'' : '') + ')" style="flex:1">Opslaan</button>'
+    + '</div>';
+  etModal(h);
+  setTimeout(function(){
+    ['ig-prijs','ig-hoev','ig-unit'].forEach(function(k){
+      var e = el(k); if(e){ e.addEventListener('input', igVb); e.addEventListener('change', igVb); }
+    });
+    igVb();
+    var n = el('ig-naam'); if(n && !ing) n.focus();
+  }, 70);
+}
+function igVb(){
+  var box = el('ig-vb'); if(!box) return;
+  var p = parseFloat((el('ig-prijs')||{}).value), hv = parseFloat((el('ig-hoev')||{}).value);
+  var u = (el('ig-unit')||{}).value || 'g';
+  if(!p || !hv){ box.innerHTML = ''; return; }
+  box.innerHTML = 'Dat is <b>' + etPerLabel({prijs:p, hoev:hv, unit:u}) + '</b>';
+}
+function ingrBewaar(id){
+  var naam = String((el('ig-naam')||{}).value || '').trim();
+  var prijs = parseFloat((el('ig-prijs')||{}).value);
+  var hoev = parseFloat((el('ig-hoev')||{}).value);
+  var unit = (el('ig-unit')||{}).value || 'g';
+  var cat = (el('ig-cat')||{}).value || 'Overig';
+  if(!naam){ toast('Vul een naam in'); return; }
+  if(!prijs || !hoev){ toast('Vul prijs en inhoud in'); return; }
+  if(id){
+    var ing = etVind(id);
+    if(ing){ ing.name = stripEmoji(naam); ing.prijs = prijs; ing.hoev = hoev; ing.unit = unit; ing.cat = cat; }
+  } else {
+    etIngr().push({ id:'in'+Date.now(), name:stripEmoji(naam), prijs:prijs, hoev:hoev, unit:unit, cat:cat });
+  }
+  save(); closeModal(); rGerecht(); toast(id ? 'Aangepast' : 'Toegevoegd');
+}
+function ingrWeg(id){
+  var inGebruik = 0;
+  etGer().forEach(function(g){
+    (g.recept||[]).forEach(function(r){ if(r.ingId===id) inGebruik++; });
+  });
+  etDag().forEach(function(d){ if(d.ingId===id) inGebruik++; });
+  var ing = etVind(id);
+  closeModal();
+  vraagBevestiging('Ingrediënt verwijderen?',
+    inGebruik ? 'Dit ingrediënt zit in ' + inGebruik + ' recept' + (inGebruik===1?'':'en') + '. Die regels verdwijnen mee.'
+              : 'Dit haalt ' + (ing ? ing.name : 'het ingrediënt') + ' uit je lijst.',
+    'Verwijderen', function(){
+      S.ingr = etIngr().filter(function(x){ return x.id!==id; });
+      etGer().forEach(function(g){ g.recept = (g.recept||[]).filter(function(r){ return r.ingId!==id; }); });
+      S.dagvast = etDag().filter(function(d){ return d.ingId!==id; });
+      save(); rGerecht(); toast('Verwijderd');
+    }, true);
+}
+
+// ── Tab: Gerechten ──
+function etGerechten(){
+  var h = '<div class="card" style="margin-bottom:14px">'
+    + '<div style="display:flex;gap:7px;align-items:center">'
+    + '<input type="text" id="ger-new" placeholder="Nieuw gerecht (bijv. Yoghurt met muesli)..." onkeydown="if(event.keyCode===13)addGerecht()" style="flex:1">'
+    + '<button class="btn pri" onclick="addGerecht()" style="flex-shrink:0;display:inline-flex;align-items:center;gap:5px">'
+    +   icon('plus',14,'#fff') + 'Gerecht</button>'
+    + '</div></div>';
+  if(!etGer().length){
+    return h + em('list','Nog geen gerechten. Voeg er hierboven een toe en kies daarna de ingrediënten erbij — '
+      + 'je ziet meteen wat een portie kost.');
+  }
+  etGer().forEach(function(g){
+    var tot = etGerTot(g), porties = Math.max(1, g.porties||1), pp = tot/porties;
+    var isOpen = !!g.open;
+    h += '<div class="ger-card">'
+      + '<div class="ger-hd" data-gid="' + g.id + '" onclick="togGerechtEl(this)">'
+      +   '<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0">'
+      +     '<span class="ger-toggle' + (isOpen?' open':'') + '">' + icon('arrow',13) + '</span>'
+      +     '<span class="ger-name">' + plakEsc(g.name) + '</span>'
+      +   '</div>'
+      +   '<div style="display:flex;align-items:center;gap:14px;flex-shrink:0">'
+      +     '<div style="text-align:right"><div class="ger-per-portie">' + etEur(pp) + '</div>'
+      +     '<div class="ger-per-lbl">per portie</div></div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="ger-body" style="display:' + (isOpen?'block':'none') + '">';
+
+    h += '<div class="ger-meta">'
+      + '<div class="ger-meta-item"><span class="ger-meta-lbl">Porties</span>'
+      +   '<input type="number" min="1" value="' + porties + '" data-gid="' + g.id + '" onchange="setGerPorties(this)" class="ger-porties-inp"></div>'
+      + '<div class="ger-meta-item"><span class="ger-meta-lbl">Totaal</span><span class="ger-meta-val">' + etEur(tot) + '</span></div>'
+      + '<div class="ger-meta-item"><span class="ger-meta-lbl">Per portie</span>'
+      +   '<span class="ger-meta-val" style="color:var(--acc)">' + etEur(pp) + '</span></div>'
+      + '</div>';
+
+    h += '<div class="ger-ing-hd">Ingrediënten</div>';
+    var rec = g.recept || [];
+    if(rec.length){
+      rec.forEach(function(r, idx){
+        var ing = etVind(r.ingId);
+        var u = GER_UNITS[r.unit||'g'];
+        h += '<div class="et-rr">'
+          + '<div class="et-rr-l" onclick="openRecept(\'' + g.id + '\',' + idx + ')">'
+          +   '<span class="et-rr-n">' + plakEsc(ing ? ing.name : 'Verwijderd ingrediënt') + '</span>'
+          +   '<span class="et-rr-h">' + etNum(r.hoev) + ' ' + (u?u.label:'') + '</span>'
+          + '</div>'
+          + '<span class="et-rr-b">' + etEur(etKosten(r.ingId, r.hoev, r.unit)) + '</span>'
+          + '<button class="ger-ing-del" onclick="receptWeg(\'' + g.id + '\',' + idx + ')">✕</button>'
+          + '</div>';
+      });
+    } else {
+      h += '<div style="font-size:12px;color:var(--text3);padding:6px 0">Nog geen ingrediënten</div>';
+    }
+    h += '<button class="et-koppel" onclick="openKoppel(\'' + g.id + '\')">' + icon('plus',13) + ' Ingrediënt toevoegen</button>';
+
+    var pw = g.perWeek || 0;
+    h += '<div class="et-freq-in">'
+      + '<span>Hoe vaak per week?</span>'
+      + '<div class="et-step">'
+      +   '<button onclick="etFreq(\'' + g.id + '\',-1)">−</button>'
+      +   '<b>' + pw + '×</b>'
+      +   '<button onclick="etFreq(\'' + g.id + '\',1)">+</button>'
+      + '</div>'
+      + '</div>';
+
+    h += '<div style="text-align:right;margin-top:10px">'
+      + '<button class="ger-del-dish" data-gid="' + g.id + '" onclick="delGerecht(this)">Gerecht verwijderen</button></div>';
+    h += '</div></div>';
+  });
+  return h;
 }
 
 function addGerecht(){
-  var inp=el('ger-new'); if(!inp) return;
-  var name=inp.value.trim(); if(!name) return;
-  if(!S.gerechten) S.gerechten=[];
-  S.gerechten.push({id:'ger'+Date.now(),name:stripEmoji(name),porties:1,open:true,ingredienten:[]});
-  inp.value=''; save(); rGerecht(); toast('Gerecht toegevoegd');
+  var inp = el('ger-new'); if(!inp) return;
+  var naam = inp.value.trim(); if(!naam) return;
+  etGer().push({ id:'ger'+Date.now(), name:stripEmoji(naam), porties:1, open:true, recept:[], perWeek:0 });
+  inp.value = ''; save(); rGerecht(); toast('Gerecht toegevoegd');
 }
-
 function togGerechtEl(elx){
-  var gid=elx.getAttribute('data-gid');
-  var g=S.gerechten.find(function(x){return x.id===gid;});
-  if(g){ g.open=!g.open; save(); rGerecht(); }
+  var gid = elx.getAttribute('data-gid');
+  var g = etGer().find(function(x){ return x.id===gid; });
+  if(g){ g.open = !g.open; save(); rGerecht(); }
 }
-
 function setGerPorties(elx){
-  var gid=elx.getAttribute('data-gid');
-  var g=S.gerechten.find(function(x){return x.id===gid;});
-  if(g){ g.porties=Math.max(1,parseInt(elx.value)||1); save(); rGerecht(); }
+  var gid = elx.getAttribute('data-gid');
+  var g = etGer().find(function(x){ return x.id===gid; });
+  if(g){ g.porties = Math.max(1, parseInt(elx.value)||1); save(); rGerecht(); }
 }
-
-function addGerIng(btn){
-  var gid=btn.getAttribute('data-gid');
-  var g=S.gerechten.find(function(x){return x.id===gid;});
-  if(!g) return;
-  var name=el('gi-name-'+gid).value.trim();
-  var prijs=parseFloat(el('gi-prijs-'+gid).value);
-  var koop=parseFloat(el('gi-koop-'+gid).value);
-  var koopu=el('gi-koopu-'+gid).value;
-  var geb=parseFloat(el('gi-geb-'+gid).value);
-  var gebu=el('gi-gebu-'+gid).value;
-  if(!name){ toast('Vul een naam in'); return; }
-  if(!prijs||!koop||!geb){ toast('Vul prijs, hoeveelheid en gebruik in'); return; }
-  if(!g.ingredienten) g.ingredienten=[];
-  g.ingredienten.push({id:'gi'+Date.now(),name:stripEmoji(name),prijs:prijs,koopHoev:koop,koopUnit:koopu,gebruikHoev:geb,gebruikUnit:gebu});
-  save(); rGerecht(); toast('Ingrediënt toegevoegd');
-}
-
-function delGerIng(btn){
-  var gid=btn.getAttribute('data-gid'), iid=btn.getAttribute('data-iid');
-  var g=S.gerechten.find(function(x){return x.id===gid;});
-  if(g){ g.ingredienten=(g.ingredienten||[]).filter(function(i){return i.id!==iid;}); save(); rGerecht(); }
-}
-
 function delGerecht(btn){
-  var gid=btn.getAttribute('data-gid');
-  if(!window._bevestigd){ vraagBevestiging('Gerecht verwijderen?','Dit gerecht wordt uit je lijst gehaald.','Verwijderen',function(){ window._bevestigd=1; delGerecht(id); window._bevestigd=0; },true); return; }
-  S.gerechten=S.gerechten.filter(function(x){return x.id!==gid;});
-  save(); rGerecht(); toast('Gerecht verwijderd');
+  var gid = btn.getAttribute('data-gid');
+  var g = etGer().find(function(x){ return x.id===gid; });
+  vraagBevestiging('Gerecht verwijderen?', 'Dit haalt ' + (g?g.name:'het gerecht') + ' uit je lijst.',
+    'Verwijderen', function(){
+      S.gerechten = etGer().filter(function(x){ return x.id!==gid; });
+      save(); rGerecht(); toast('Gerecht verwijderd');
+    }, true);
+}
+function etFreq(gid, d){
+  var g = etGer().find(function(x){ return x.id===gid; });
+  if(!g) return;
+  g.perWeek = Math.max(0, (g.perWeek||0) + d);
+  save(); rGerecht();
+}
+
+// ── Ingredient koppelen aan gerecht ──
+function openKoppel(gid){
+  if(!etIngr().length){
+    toast('Voeg eerst ingrediënten toe'); etTab('ingr'); return;
+  }
+  var h = '<div class="rv-kop">Ingrediënt toevoegen</div>'
+    + '<div class="et-f"><label>Welk ingrediënt</label><select id="ek-ing" onchange="ekSync()">'
+    +   etIngr().slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); })
+        .map(function(i){ return '<option value="' + i.id + '">' + plakEsc(i.name) + ' — ' + etPerLabel(i) + '</option>'; }).join('')
+    + '</select></div>'
+    + '<div class="et-row2">'
+    +   '<div class="et-f"><label>Hoeveelheid</label><input type="number" step="0.01" id="ek-hoev" placeholder="300"></div>'
+    +   '<div class="et-f"><label>Eenheid</label><select id="ek-unit"></select></div>'
+    + '</div>'
+    + '<div id="ek-vb" class="et-vb"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="koppelBewaar(\'' + gid + '\')" style="flex:1">Toevoegen</button></div>';
+  etModal(h);
+  setTimeout(function(){
+    ekSync();
+    ['ek-hoev','ek-unit'].forEach(function(k){
+      var e = el(k); if(e){ e.addEventListener('input', ekVb); e.addEventListener('change', ekVb); }
+    });
+    var i = el('ek-hoev'); if(i) i.focus();
+  }, 70);
+}
+function ekSync(){
+  var s = el('ek-ing'); if(!s) return;
+  var ing = etVind(s.value);
+  var us = el('ek-unit'); if(!us) return;
+  var grp = ing ? (GER_UNITS[ing.unit||'g']||{}).group : null;
+  var keus = Object.keys(GER_UNITS).filter(function(u){ return !grp || GER_UNITS[u].group===grp; });
+  us.innerHTML = keus.map(function(u){ return '<option value="' + u + '">' + GER_UNITS[u].label + '</option>'; }).join('');
+  if(keus.indexOf('g')>=0) us.value = 'g';
+  else if(keus.indexOf('ml')>=0) us.value = 'ml';
+  ekVb();
+}
+function ekVb(){
+  var box = el('ek-vb'); if(!box) return;
+  var s = el('ek-ing'); if(!s){ box.innerHTML=''; return; }
+  var hv = parseFloat((el('ek-hoev')||{}).value), u = (el('ek-unit')||{}).value;
+  if(!hv){ box.innerHTML = ''; return; }
+  box.innerHTML = 'Kost <b>' + etEur(etKosten(s.value, hv, u)) + '</b>';
+}
+function koppelBewaar(gid){
+  var g = etGer().find(function(x){ return x.id===gid; }); if(!g) return;
+  var ingId = (el('ek-ing')||{}).value;
+  var hoev = parseFloat((el('ek-hoev')||{}).value);
+  var unit = (el('ek-unit')||{}).value || 'g';
+  if(!ingId){ toast('Kies een ingrediënt'); return; }
+  if(!hoev){ toast('Vul een hoeveelheid in'); return; }
+  if(!g.recept) g.recept = [];
+  g.recept.push({ ingId:ingId, hoev:hoev, unit:unit });
+  g.open = true;
+  save(); closeModal(); rGerecht(); toast('Toegevoegd');
+}
+function openRecept(gid, idx){
+  var g = etGer().find(function(x){ return x.id===gid; }); if(!g) return;
+  var r = (g.recept||[])[idx]; if(!r) return;
+  var ing = etVind(r.ingId);
+  var h = '<div class="rv-kop">' + plakEsc(ing ? ing.name : 'Ingrediënt') + '</div>'
+    + '<div class="rv-meta">' + (ing ? etPerLabel(ing) : 'Dit ingrediënt bestaat niet meer') + '</div>'
+    + '<div class="et-row2">'
+    +   '<div class="et-f"><label>Hoeveelheid</label><input type="number" step="0.01" id="er-hoev" value="' + (r.hoev||'') + '"></div>'
+    +   '<div class="et-f"><label>Eenheid</label><select id="er-unit">' + etUnitOpts(ing, r.unit) + '</select></div>'
+    + '</div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="receptBewaar(\'' + gid + '\',' + idx + ')" style="flex:1">Opslaan</button></div>';
+  etModal(h);
+  setTimeout(function(){ var i = el('er-hoev'); if(i) i.focus(); }, 70);
+}
+function receptBewaar(gid, idx){
+  var g = etGer().find(function(x){ return x.id===gid; }); if(!g) return;
+  var r = (g.recept||[])[idx]; if(!r) return;
+  var hv = parseFloat((el('er-hoev')||{}).value);
+  if(!hv){ toast('Vul een hoeveelheid in'); return; }
+  r.hoev = hv; r.unit = (el('er-unit')||{}).value || r.unit;
+  save(); closeModal(); rGerecht(); toast('Aangepast');
+}
+function receptWeg(gid, idx){
+  var g = etGer().find(function(x){ return x.id===gid; }); if(!g) return;
+  g.recept = (g.recept||[]).filter(function(_, i){ return i!==idx; });
+  save(); rGerecht();
+}
+
+// ── Tab: Mijn week ──
+function etMijnWeek(){
+  var tot = etTotalen();
+  var h = '<div class="et-hint">Zet hier één keer neer wat je normaal eet en drinkt. '
+    + 'Daarna hoef je niets meer bij te houden — het overzicht rekent zelf door naar week en maand.</div>';
+
+  h += '<div class="et-kop">Elke dag <span class="et-kop-s">' + etEur(tot.vast) + ' per dag</span></div>';
+  h += '<div class="et-dvl">';
+  if(etDag().length){
+    etDag().forEach(function(d){
+      var ing = etVind(d.ingId), u = GER_UNITS[d.unit||'g'];
+      h += '<div class="et-dv" onclick="openDagVast(\'' + d.id + '\')">'
+        + '<div class="et-dv-l"><div class="et-dv-n">' + plakEsc(ing ? ing.name : 'Verwijderd') + '</div>'
+        +   '<div class="et-dv-s">' + etNum(d.hoev) + ' ' + (u?u.label:'') + ' per dag</div></div>'
+        + '<div class="et-dv-b">' + etEur(etKosten(d.ingId, d.hoev, d.unit)) + '<small>/dag</small></div>'
+        + '</div>';
+    });
+  } else {
+    h += '<div class="et-leeg">Nog niets. Denk aan water, koffie of melk — dingen die geen gerecht zijn maar wel geld kosten.</div>';
+  }
+  h += '</div><button class="et-koppel" onclick="openDagVast()">' + icon('plus',13) + ' Dagelijks verbruik toevoegen</button>';
+
+  h += '<div class="et-kop" style="margin-top:22px">Gerechten per week <span class="et-kop-s">' + etEur(tot.ger) + ' per week</span></div>';
+  if(!etGer().length){
+    h += '<div class="et-leeg">Nog geen gerechten. Maak ze aan in de tab <b>Gerechten</b>.</div>';
+  } else {
+    h += '<div class="et-fl">';
+    etGer().forEach(function(g){
+      var pp = etGerPortie(g), pw = g.perWeek||0;
+      h += '<div class="et-fr' + (pw?' aan':'') + '">'
+        + '<div class="et-fr-l"><div class="et-fr-n">' + plakEsc(g.name) + '</div>'
+        +   '<div class="et-fr-s">' + etEur(pp) + ' per portie' + (pw ? ' · ' + etEur(pp*pw) + ' per week' : '') + '</div></div>'
+        + '<div class="et-step">'
+        +   '<button onclick="etFreq(\'' + g.id + '\',-1)">−</button>'
+        +   '<b>' + pw + '×</b>'
+        +   '<button onclick="etFreq(\'' + g.id + '\',1)">+</button>'
+        + '</div>'
+        + '</div>';
+    });
+    h += '</div>';
+  }
+
+  h += '<div class="et-slot">'
+    + '<div class="et-slot-n">' + etEur(tot.maand) + '</div>'
+    + '<div class="et-slot-l">verwachte eetkosten per maand</div>'
+    + '</div>';
+  return h;
+}
+
+function openDagVast(id){
+  var d = id ? etDag().find(function(x){ return x.id===id; }) : null;
+  if(!etIngr().length){ toast('Voeg eerst ingrediënten toe'); etTab('ingr'); return; }
+  var h = '<div class="rv-kop">' + (d ? 'Dagelijks verbruik' : 'Dagelijks verbruik toevoegen') + '</div>'
+    + '<div class="rv-meta">Wat gaat er elke dag doorheen? Bijvoorbeeld 1,5 liter water.</div>'
+    + '<div class="et-f"><label>Ingrediënt</label><select id="dv-ing" onchange="dvSync()">'
+    +   etIngr().slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); })
+        .map(function(i){
+          return '<option value="' + i.id + '"' + (d && d.ingId===i.id ? ' selected' : '') + '>'
+            + plakEsc(i.name) + ' — ' + etPerLabel(i) + '</option>';
+        }).join('')
+    + '</select></div>'
+    + '<div class="et-row2">'
+    +   '<div class="et-f"><label>Per dag</label><input type="number" step="0.01" id="dv-hoev" placeholder="1.5" value="'
+    +     (d && d.hoev ? d.hoev : '') + '"></div>'
+    +   '<div class="et-f"><label>Eenheid</label><select id="dv-unit"></select></div>'
+    + '</div>'
+    + '<div id="dv-vb" class="et-vb"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   (d ? '<button class="btn" onclick="dvWeg(\'' + d.id + '\')" style="flex:0 0 auto;color:var(--acc)">Verwijder</button>' : '')
+    +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    +   '<button class="btn pri" onclick="dvBewaar(' + (d ? '\'' + d.id + '\'' : '') + ')" style="flex:1">Opslaan</button></div>';
+  etModal(h);
+  setTimeout(function(){
+    dvSync(d ? d.unit : null);
+    ['dv-hoev','dv-unit'].forEach(function(k){
+      var e = el(k); if(e){ e.addEventListener('input', dvVb); e.addEventListener('change', dvVb); }
+    });
+    var i = el('dv-hoev'); if(i) i.focus();
+  }, 70);
+}
+function dvSync(kies){
+  var s = el('dv-ing'); if(!s) return;
+  var ing = etVind(s.value);
+  var us = el('dv-unit'); if(!us) return;
+  var grp = ing ? (GER_UNITS[ing.unit||'g']||{}).group : null;
+  var keus = Object.keys(GER_UNITS).filter(function(u){ return !grp || GER_UNITS[u].group===grp; });
+  us.innerHTML = keus.map(function(u){ return '<option value="' + u + '">' + GER_UNITS[u].label + '</option>'; }).join('');
+  if(kies && keus.indexOf(kies)>=0) us.value = kies;
+  else if(keus.indexOf('l')>=0) us.value = 'l';
+  else if(keus.indexOf('g')>=0) us.value = 'g';
+  dvVb();
+}
+function dvVb(){
+  var box = el('dv-vb'); if(!box) return;
+  var s = el('dv-ing'); if(!s){ box.innerHTML=''; return; }
+  var hv = parseFloat((el('dv-hoev')||{}).value), u = (el('dv-unit')||{}).value;
+  if(!hv){ box.innerHTML = ''; return; }
+  var perDag = etKosten(s.value, hv, u);
+  box.innerHTML = '<b>' + etEur(perDag) + '</b> per dag · ' + etEur(perDag*7) + ' per week · <b>'
+    + etEur(perDag*7*52/12) + '</b> per maand';
+}
+function dvBewaar(id){
+  var ingId = (el('dv-ing')||{}).value;
+  var hoev = parseFloat((el('dv-hoev')||{}).value);
+  var unit = (el('dv-unit')||{}).value || 'g';
+  if(!ingId){ toast('Kies een ingrediënt'); return; }
+  if(!hoev){ toast('Vul een hoeveelheid in'); return; }
+  if(id){
+    var d = etDag().find(function(x){ return x.id===id; });
+    if(d){ d.ingId = ingId; d.hoev = hoev; d.unit = unit; }
+  } else {
+    etDag().push({ id:'dv'+Date.now(), ingId:ingId, hoev:hoev, unit:unit });
+  }
+  save(); closeModal(); rGerecht(); toast(id ? 'Aangepast' : 'Toegevoegd');
+}
+function dvWeg(id){
+  S.dagvast = etDag().filter(function(x){ return x.id!==id; });
+  save(); closeModal(); rGerecht(); toast('Verwijderd');
 }
 
 
