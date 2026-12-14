@@ -11898,6 +11898,7 @@ function plakParse(tekst){
   for(var i=0;i<regels.length;i++){
     var r = regels[i].trim();
     if(!r) continue;
+    if(/^[-*•·–—]+\s*$/.test(r)) continue;   // kaal streepje zonder tekst
     var m = r.match(/^[-*•·–—]\s*(.+)$/);
     if(m){
       var t = m[1].trim();
