@@ -1356,6 +1356,48 @@ body[data-theme="light"] .fin-ov-card {
   font-size:11px; padding: 4px 8px; text-decoration: underline;
 }
 .ger-del-dish:hover { color: var(--acc); }
+/* ─── Dagtypen ──────────────────────────────────────────────────────── */
+.dt-banner{
+  background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--acc);
+  border-radius:11px;padding:14px 16px;margin-bottom:12px;
+}
+.dt-banner-t{font-size:13.5px;color:var(--text);font-weight:600;margin-bottom:5px}
+.dt-banner-s{font-size:12px;color:var(--text2);line-height:1.55}
+.dt-strip{display:flex;align-items:center;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+.dt-chip{
+  width:30px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10.5px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);
+}
+.dt-chip.t-hoog{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dt-chip.t-eigen{background:var(--bg2);color:var(--acc);border-color:var(--acc)}
+.dt-chip.t-vrij{background:var(--bg3);color:var(--text2)}
+.dt-wijzig{
+  background:none;border:none;color:var(--text3);font-size:11px;font-family:var(--font-ui);
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px;margin-left:4px;
+}
+.dt-wijzig:hover{color:var(--acc)}
+.dt-box{max-width:460px!important}
+.dt-lijst{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.dt-rij{display:flex;align-items:center;gap:10px}
+.dt-dag{font-size:12.5px;color:var(--text2);width:74px;flex-shrink:0}
+.dt-keus{display:flex;gap:4px;flex:1}
+.dt-k{
+  flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text3);
+  border-radius:8px;padding:7px 4px;font-size:11px;font-family:var(--font-ui);cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.dt-k:hover{color:var(--text)}
+.dt-k.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dt-vb{
+  margin-top:13px;font-size:12px;color:var(--text2);background:var(--bg3);
+  border-radius:9px;padding:9px 12px;line-height:1.5;
+}
+.dt-vb b{color:var(--acc)}
+@media(max-width:600px){
+  .dt-dag{width:58px;font-size:11.5px}
+  .dt-k{font-size:10px;padding:7px 2px}
+}
+
 /* ─── Jaaroverzicht ─────────────────────────────────────────────────── */
 .jr-kiez{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .jr-k{
@@ -5532,7 +5574,12 @@ function buildVdRoutVandaag(rd){
   var groepen = VD_SECTIES.map(function(s){
     return { key:s.k, label:s.l, items: routZonderBlokken(S.routineItems[s.k]) };
   });
-  groepen.push({ key:wd, label: wd.charAt(0).toUpperCase()+wd.slice(1), items: routZonderBlokken(S.routineItems[wd]) });
+  var dtype = dagTypeVan(rd);
+  if(dtype){
+    groepen.push({ key:dtype, label: dtLabel(dtype), items: routZonderBlokken(S.routineItems[dtype]) });
+  } else {
+    groepen.push({ key:wd, label: wd.charAt(0).toUpperCase()+wd.slice(1), items: routZonderBlokken(S.routineItems[wd]) });
+  }
   var alle = groepen.reduce(function(a,g){ return a.concat(g.items); }, []);
   if(!alle.length) return '<div style="font-size:12px;color:var(--text3);padding:10px 2px">Nog geen routine \u2014 zet je items klaar via Beheer</div>';
   var c = alle.filter(function(x){ return checks[x.id]; }).length;
@@ -13230,6 +13277,115 @@ function routWeekdayKey(dateStr){
   var d = dateStr ? new Date(dateStr+'T00:00') : new Date();
   return WEEKDAGEN[d.getDay()];
 }
+// ─── DAGTYPEN ────────────────────────────────────────────────────────────────
+// Routine hangt niet aan de dag van de week maar aan het soort dag. Verschuiven
+// je werkdagen, dan verandert alleen welke dag welk type is — de routine blijft.
+var DAGTYPEN = [
+  {k:'hoog',  l:'Werkdag',    s:'De Hoog'},
+  {k:'eigen', l:'Eigen werk', s:'Voor jezelf'},
+  {k:'vrij',  l:'Vrije dag',  s:'Sport, klussen, rust'}
+];
+function dtLabel(k){
+  var d = DAGTYPEN.find(function(x){ return x.k===k; });
+  return d ? d.l : '';
+}
+function dagTypen(){
+  if(!S.dagTypen) S.dagTypen = null;
+  return S.dagTypen;
+}
+function dagTypeVan(datum){
+  var dt = dagTypen(); if(!dt) return null;
+  return dt[routWeekdayKey(datum)] || null;
+}
+function dtIngesteld(){
+  var dt = dagTypen();
+  return !!(dt && WEEKDAGEN.some(function(w){ return dt[w]; }));
+}
+
+// Weekdag-items overzetten naar het dagtype dat die dag krijgt.
+// De oude lijsten blijven staan als vangnet; ze worden alleen niet meer getoond.
+function dtMigreer(){
+  var dt = dagTypen(); if(!dt) return {over:0, dubbel:0};
+  if(!S.routineItems) S.routineItems = {};
+  DAGTYPEN.forEach(function(d){ if(!S.routineItems[d.k]) S.routineItems[d.k] = []; });
+  var over = 0, dubbel = 0;
+  WEEKDAGEN.forEach(function(wd){
+    var type = dt[wd]; if(!type) return;
+    var bron = S.routineItems[wd] || []; if(!bron.length) return;
+    var doel = S.routineItems[type];
+    bron.forEach(function(it){
+      if(!it || !it.l) return;
+      var bestaat = doel.some(function(x){
+        return String(x.l).trim().toLowerCase() === String(it.l).trim().toLowerCase();
+      });
+      if(bestaat){ dubbel++; return; }
+      doel.push({ id:'rt'+Date.now()+'_'+Math.floor(Math.random()*10000), l:it.l, t:it.t||'' });
+      over++;
+    });
+  });
+  return {over:over, dubbel:dubbel};
+}
+
+// ─── Instelscherm: welke dag is welk soort dag ───
+function openDagTypen(){
+  var dt = dagTypen() || {};
+  var h = '<div class="rv-kop">Wat voor dag is het?</div>'
+    + '<div class="rv-meta">Je routine hangt aan het soort dag, niet aan de dag van de week. '
+    + 'Verschuiven je werkdagen in april, dan pas je hier alleen de dagen aan \u2014 je routine blijft staan.</div>'
+    + '<div class="dt-lijst">'
+    + WEEKDAGEN.slice(1).concat([WEEKDAGEN[0]]).map(function(wd){
+        return '<div class="dt-rij"><span class="dt-dag">' + wd.charAt(0).toUpperCase() + wd.slice(1) + '</span>'
+          + '<div class="dt-keus">'
+          + DAGTYPEN.map(function(d){
+              return '<button class="dt-k' + (dt[wd]===d.k ? ' on' : '') + '" data-wd="' + wd + '" data-dt="' + d.k + '"'
+                + ' onclick="dtKies(this)">' + d.l + '</button>';
+            }).join('')
+          + '</div></div>';
+      }).join('')
+    + '</div>'
+    + '<div id="dt-vb" class="dt-vb"></div>'
+    + '<div style="display:flex;gap:6px;margin-top:16px">'
+    + '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    + '<button class="btn pri" onclick="dtBewaar()" style="flex:1">Opslaan</button></div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box dt-box">' + h + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+  window._dtKeus = Object.assign({}, dt);
+  setTimeout(dtVb, 60);
+}
+function dtKies(btn){
+  var wd = btn.getAttribute('data-wd'), k = btn.getAttribute('data-dt');
+  if(!window._dtKeus) window._dtKeus = {};
+  window._dtKeus[wd] = (window._dtKeus[wd] === k) ? null : k;
+  var rij = btn.parentNode;
+  Array.prototype.forEach.call(rij.children, function(b){
+    b.classList.toggle('on', b.getAttribute('data-dt') === window._dtKeus[wd]);
+  });
+  dtVb();
+}
+function dtVb(){
+  var box = el('dt-vb'); if(!box) return;
+  var k = window._dtKeus || {};
+  var tel = {hoog:0, eigen:0, vrij:0};
+  WEEKDAGEN.forEach(function(w){ if(k[w]) tel[k[w]]++; });
+  var som = tel.hoog + tel.eigen + tel.vrij;
+  if(!som){ box.innerHTML = 'Kies per dag wat voor soort dag het is.'; return; }
+  box.innerHTML = '<b>' + tel.hoog + '</b> werkdagen \u00b7 <b>' + tel.eigen + '</b> eigen \u00b7 <b>' + tel.vrij + '</b> vrij'
+    + (som < 7 ? ' \u2014 nog ' + (7-som) + ' dag' + (som===6?'':'en') + ' open' : '');
+}
+function dtBewaar(){
+  var k = window._dtKeus || {};
+  if(!WEEKDAGEN.some(function(w){ return k[w]; })){ toast('Kies minstens \u00e9\u00e9n dag'); return; }
+  var eerste = !dtIngesteld();
+  S.dagTypen = {};
+  WEEKDAGEN.forEach(function(w){ if(k[w]) S.dagTypen[w] = k[w]; });
+  var r = eerste ? dtMigreer() : {over:0, dubbel:0};
+  save(); closeModal(); hertekenNu();
+  toast(r.over ? (r.over + ' routine-items overgezet') : 'Dagen ingesteld');
+}
+
 // Zet een eerder samengevoegde lijst weer terug in aparte dagdeel-lijsten
 function migrateRoutDagdeel(){
   if(!S.routMerged) return;
@@ -13269,6 +13425,25 @@ function togRoutSec(key){
   window._routSecOpen[key] = nuDicht;
   renderRoutTab(_routTab);
 }
+function dtBalk(){
+  if(!dtIngesteld()){
+    return '<div class="dt-banner">'
+      + '<div class="dt-banner-t">Stel eerst je dagen in</div>'
+      + '<div class="dt-banner-s">Je routine hangt aan het soort dag \u2014 werkdag bij De Hoog, eigen werkdag of vrije dag \u2014 '
+      + 'niet aan maandag of dinsdag. Zo verschuift hij vanzelf mee als je werkdagen in april veranderen.</div>'
+      + '<button class="btn pri" onclick="openDagTypen()" style="margin-top:10px">Dagen instellen</button>'
+      + '</div>';
+  }
+  var dt = dagTypen();
+  var rij = WEEKDAGEN.slice(1).concat([WEEKDAGEN[0]]).map(function(wd){
+    var k = dt[wd];
+    return '<span class="dt-chip' + (k ? ' t-'+k : '') + '" title="' + (k ? dtLabel(k) : 'niet ingesteld') + '">'
+      + wd.slice(0,2).charAt(0).toUpperCase() + wd.slice(1,2) + '</span>';
+  }).join('');
+  return '<div class="dt-strip">' + rij
+    + '<button class="dt-wijzig" onclick="openDagTypen()">wijzigen</button></div>'
+    + '<div style="font-size:11px;color:var(--text3);margin-bottom:8px">Zet hier je routines klaar. Afvinken doe je in de Vandaag-tab.</div>';
+}
 function rRout() {
   migrateRoutDagdeel();
   if(!S.routineItems){S.routineItems={};}
@@ -13277,8 +13452,11 @@ function rRout() {
     if(!S.routineItems[k]) S.routineItems[k]=DEF_ROUT[k].map(function(x){return Object.assign({},x);});
   });
   var t=td();
-  var tabs=['ochtend','middag','avond','dagelijks','wekelijks','maandelijks','jaarlijks','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
-  var tabLabels={ochtend:'Ochtend',middag:'Middag',avond:'Avond',dagelijks:'Dagelijks',wekelijks:'Wekelijks',maandelijks:'Maandelijks',jaarlijks:'Jaarlijks',maandag:'Ma',dinsdag:'Di',woensdag:'Wo',donderdag:'Do',vrijdag:'Vr',zaterdag:'Za',zondag:'Zo'};
+  DAGTYPEN.forEach(function(d){ if(!S.routineItems[d.k]) S.routineItems[d.k]=[]; });
+  var tabs=['ochtend','middag','avond','dagelijks','wekelijks','maandelijks','jaarlijks']
+    .concat(DAGTYPEN.map(function(d){ return d.k; }));
+  var tabLabels={ochtend:'Ochtend',middag:'Middag',avond:'Avond',dagelijks:'Dagelijks',wekelijks:'Wekelijks',maandelijks:'Maandelijks',jaarlijks:'Jaarlijks',hoog:'Werkdag',eigen:'Eigen werk',vrij:'Vrije dag'};
+  if(tabs.indexOf(_routTab) < 0) _routTab = 'ochtend';   // oude weekdag-tab onthouden: terug naar het begin
   var tbar=tabs.map(function(tab){return '<button class="tb'+(tab===_routTab?' on':'')+'" data-rtab="'+tab+'" onclick="setRoutTabEl(this)">' + tabLabels[tab]+'</button>';}).join('');
   // Voortgangscirkels per categorie
   var ringTabs=['ochtend','middag','avond','dagelijks','wekelijks','maandelijks'];
@@ -13298,7 +13476,7 @@ function rRout() {
     +'<button class="day-nav-btn" onclick="routDayNav(1)">'+icon('arrow',16)+'</button>'
     +'</div>'
     +'<div class="pct-ring-row">'+ringRow+'</div>'
-    +'<div style="font-size:11px;color:var(--text3);margin-bottom:8px">Zet hier je routines klaar. Afvinken doe je in de Vandaag-tab.</div>'
+    + dtBalk()
     +'<div class="tbar" id="rout-tbar" style="overflow-x:auto">'+tbar+'</div>'
     +'<div id="rout-body"></div>';
   renderRoutTab(_routTab);
