@@ -1439,6 +1439,10 @@ body[data-theme="light"] .fin-ov-card {
 }
 .qa-snel button:hover{filter:brightness(1.08)}
 .qa-snel button:active{transform:scale(.97)}
+.top3-laat{
+  font-size:11px;color:var(--acc);background:var(--bg3);border-radius:7px;
+  padding:6px 10px;margin-bottom:8px;
+}
 .qa-of{
   text-align:center;font-size:10.5px;color:var(--text3);margin-bottom:9px;
   letter-spacing:.06em;text-transform:uppercase;
@@ -5813,6 +5817,18 @@ function buildDashEvents(dateStr, emptyMsg){
 
   regels.sort(function(a,b){ return String(a.st).localeCompare(String(b.st)); });
   if(!window._vdBlok) window._vdBlok = {};
+  // Het blok waar je nu in zit gaat open, zodat je bij het openen van de app
+  // meteen ziet waar je aan werkt. Eenmalig: klap je het dicht, dan blijft het dicht.
+  if(!window._vdBlokAuto && dateStr === td()){
+    window._vdBlokAuto = true;
+    var nuM = (function(){ var d=new Date(); return d.getHours()*60 + d.getMinutes(); })();
+    regels.forEach(function(r){
+      if(r.soort !== 'ev' || !r.ev || !r.ev.st || !r.ev.et) return;
+      var a = String(r.ev.st).split(':'), b = String(r.ev.et).split(':');
+      var van = (+a[0])*60 + (+a[1]), tot = (+b[0])*60 + (+b[1]);
+      if(nuM >= van && nuM < tot) window._vdBlok[r.key] = true;
+    });
+  }
 
   return regels.map(function(r){
     var open = !!window._vdBlok[r.key];
@@ -5927,6 +5943,14 @@ function _top3Date(){
   return window._focusDag || td();
 }
 function setTop3Day(which){ window._top3Day=which; hertekenNu(); }
+// Staat deze taak hier omdat hij van een eerdere dag is blijven liggen?
+function taakIsLaat(x, t){
+  if(!x || x.done) return false;
+  t = t || td();
+  if(x.focusDate && x.focusDate < t) return true;
+  if(x.deadline && x.deadline < t) return true;
+  return false;
+}
 function buildTop3(){
   var which = 'dag';   // de dagkiezer bovenaan bepaalt de dag; geen aparte tabs meer
   var html='<div class="top3-card">'
@@ -5972,10 +5996,24 @@ function buildTop3(){
     return html;
   }
   var t=_top3Date();
-  var focus=(S.tasks||[]).filter(function(x){return x.focusDate===t;});
+  var vandaagEcht = (t === td());
+  // Een taak hoort hier als hij voor deze dag staat (handmatig of via zijn datum).
+  // Op de echte vandaag komen taken van voorbije dagen er ook bij: anders raak je
+  // alles kwijt wat je een dag laat liggen.
+  var focus=(S.tasks||[]).filter(function(x){
+    if(x.focusDate===t || x.deadline===t) return true;
+    if(!vandaagEcht || x.done) return false;
+    if(x.focusDate && x.focusDate < t) return true;
+    if(x.deadline && x.deadline < t) return true;
+    return false;
+  });
   var open=focus.filter(function(x){return !x.done;});
   var done=focus.filter(function(x){return x.done;});
+  var laat=open.filter(function(x){ return taakIsLaat(x, t); }).length;
   html+='<span class="top3-count">'+done.length+'/'+focus.length+'</span></div>';
+  if(laat){
+    html+='<div class="top3-laat">'+laat+' hiervan '+(laat===1?'bleef':'bleven')+' liggen</div>';
+  }
   if(!focus.length){
     html+='<div class="top3-empty">Wat wil je '+_top3DagLabel().toLowerCase()+' afmaken?</div>';
   } else {
@@ -11154,6 +11192,7 @@ function taakRijRust(t, isSub, verbergProject) {
     var diff = Math.round((dl-td0)/86400000);
     badgeTxt = diff<0 ? 'te laat' : diff===0 ? 'vandaag' : diff===1 ? 'morgen' : diff<=7 ? 'deze week' : dl.toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
   } else if (t.focusDate===td()) { badgeTxt = 'vandaag'; }
+  else if (t.focusDate && t.focusDate < td() && !t.done) { badgeTxt = 'bleef liggen'; }
   var subs = isSub ? [] : kinderenVan(t.id);
   var meta = [];
   if (p && !isSub && !verbergProject) meta.push('<span style="color:' + p.color + '">' + p.name + '</span>');
