@@ -1378,6 +1378,33 @@ body[data-theme="light"] .fin-ov-card {
 .dt-wijzig:hover{color:var(--acc)}
 .rout-leeg{flex:0 0 auto;color:var(--acc)}
 .rout-leeg:hover{border-color:var(--acc)}
+/* ─── Opruimen ──────────────────────────────────────────────────────── */
+.op-box{max-width:460px!important}
+.op-lijst{display:flex;flex-direction:column;gap:3px;margin-top:14px;max-height:52vh;overflow-y:auto}
+.op-rij{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;
+  background:var(--bg3);cursor:pointer;transition:background .15s;border:1px solid transparent;
+}
+.op-rij:hover{background:var(--bg2)}
+.op-rij.aan{border-color:var(--acc)}
+.op-rij.leeg{opacity:.45;cursor:default}
+.op-rij.leeg:hover{background:var(--bg3)}
+.op-vink{
+  width:19px;height:19px;border-radius:6px;border:1px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--acc);
+  background:var(--bg2);
+}
+.op-rij.aan .op-vink{background:var(--acc);color:#fff;border-color:var(--acc)}
+.op-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.op-l b{font-size:12.5px;color:var(--text);font-weight:500}
+.op-let{font-size:10px;color:var(--text3);line-height:1.4}
+.op-n{font-size:11.5px;color:var(--text3);flex-shrink:0}
+.op-vb{
+  margin-top:13px;font-size:12px;color:var(--text3);background:var(--bg3);
+  border-radius:9px;padding:10px 12px;line-height:1.5;text-align:center;
+}
+.op-vb.aan{color:var(--text2)}
+.op-vb b{color:var(--acc)}
 .dt-box{max-width:460px!important}
 .dt-lijst{display:flex;flex-direction:column;gap:7px;margin-top:14px}
 .dt-rij{display:flex;align-items:center;gap:10px}
@@ -5103,7 +5130,8 @@ document.querySelectorAll('.ni').forEach(n => n.addEventListener('click', () => 
   closeDots();
   setMobTitle(n.textContent.trim());
   qsa('.ni').forEach(x=>x.classList.remove('on')); n.classList.add('on');
-  try{ if(_lsOk) localStorage.setItem('pimmies_lastsec', n.dataset.s); }catch(_){}
+  try{ if(_lsOk){ localStorage.setItem('pimmies_lastsec', n.dataset.s);
+    localStorage.setItem('pimmies_lastsec_t', String(Date.now())); } }catch(_){}
   var _M=document.getElementById('M');
   if(_M && !_RM){ _M.classList.remove('pg-in'); void _M.offsetWidth; _M.classList.add('pg-in'); }
   if(n.dataset.s==='vandaag') starterDone(1);
@@ -16552,6 +16580,101 @@ function rHelp(){
     // Onboarding opnieuw
     +'<div style="text-align:center;margin-top:4px"><button class="btn" onclick="restartOnboarding()">Rondleiding opnieuw bekijken</button></div>';
 }
+// ─── OPRUIMEN ────────────────────────────────────────────────────────────────
+// Lijsten in één keer leegmaken om schoon te beginnen. Boekhouding staat hier
+// bewust niet tussen: die hoort niet per ongeluk weg te kunnen.
+var OPRUIM = [
+  {k:'tasks',   l:'Taken',            v:['tasks']},
+  {k:'projects',l:'Projecten',        v:['projects'], let:'Taken in die projecten blijven staan, maar raken hun project kwijt'},
+  {k:'goals',   l:'Doelen',           v:['goals']},
+  {k:'habits',  l:'Gewoontes',        v:['habItems','habits'], let:'Ook je afvinkgeschiedenis en streaks'},
+  {k:'inbox',   l:'Inbox',            v:['inbox']},
+  {k:'rout',    l:'Alle routines',    v:['routineItems','routineChecks'], let:'Alle lijsten tegelijk, ook de dagdelen'},
+  {k:'events',  l:'Planner-blokken',  v:['events','evOverrides']},
+  {k:'special', l:'Speciale dagen',   v:['specials']},
+  {k:'eten',    l:'Eten & kosten',    v:['gerechten','ingr','dagvast']},
+  {k:'supps',   l:'Supplementen',     v:['supps']}
+];
+function opTel(rij){
+  var n = 0;
+  rij.v.forEach(function(sleutel){
+    var w = S[sleutel];
+    if(Array.isArray(w)) n += w.length;
+    else if(w && typeof w === 'object'){
+      Object.keys(w).forEach(function(k2){
+        var b = w[k2];
+        n += Array.isArray(b) ? b.length : (b && typeof b === 'object' ? Object.keys(b).length : 1);
+      });
+    }
+  });
+  return n;
+}
+function openOpruimen(){
+  window._opKeus = {};
+  var h = '<div class="rv-kop">Opruimen</div>'
+    + '<div class="rv-meta">Vink aan wat weg mag. Je boekhouding staat er bewust niet tussen \u2014 '
+    + 'die ruim je niet per ongeluk op.</div>'
+    + '<div class="op-lijst">'
+    + OPRUIM.map(function(r){
+        var n = opTel(r);
+        return '<div class="op-rij' + (n ? '' : ' leeg') + '"' + (n ? ' onclick="opTog(\'' + r.k + '\')"' : '') + '>'
+          + '<span class="op-vink" id="op-v-' + r.k + '">' + (n ? '' : '\u2013') + '</span>'
+          + '<span class="op-l"><b>' + r.l + '</b>'
+          + (r['let'] ? '<span class="op-let">' + r['let'] + '</span>' : '') + '</span>'
+          + '<span class="op-n">' + (n ? n : 'leeg') + '</span></div>';
+      }).join('')
+    + '</div>'
+    + '<div id="op-vb" class="op-vb">Niets geselecteerd</div>'
+    + '<div style="display:flex;gap:6px;margin-top:14px">'
+    + '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
+    + '<button class="btn pri" onclick="opDoen()" style="flex:1">Leegmaken</button></div>';
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal-bg';
+  m.innerHTML = '<div class="modal-box rv-box op-box">' + h + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) closeModal(); });
+}
+function opTog(k){
+  if(!window._opKeus) window._opKeus = {};
+  window._opKeus[k] = !window._opKeus[k];
+  var v = el('op-v-' + k);
+  if(v) v.innerHTML = window._opKeus[k] ? '\u2713' : '';
+  if(v && v.parentNode) v.parentNode.classList.toggle('aan', !!window._opKeus[k]);
+  opVb();
+}
+function opVb(){
+  var box = el('op-vb'); if(!box) return;
+  var keus = window._opKeus || {};
+  var gekozen = OPRUIM.filter(function(r){ return keus[r.k]; });
+  if(!gekozen.length){ box.innerHTML = 'Niets geselecteerd'; box.className = 'op-vb'; return; }
+  var tot = gekozen.reduce(function(a,r){ return a + opTel(r); }, 0);
+  box.innerHTML = '<b>' + tot + '</b> item' + (tot===1?'':'s') + ' uit ' + gekozen.length + ' lijst'
+    + (gekozen.length===1?'':'en') + ' worden gewist';
+  box.className = 'op-vb aan';
+}
+function opDoen(){
+  var keus = window._opKeus || {};
+  var gekozen = OPRUIM.filter(function(r){ return keus[r.k]; });
+  if(!gekozen.length){ toast('Vink eerst aan wat weg mag'); return; }
+  var tot = gekozen.reduce(function(a,r){ return a + opTel(r); }, 0);
+  var namen = gekozen.map(function(r){ return r.l; }).join(', ');
+  closeModal();
+  vraagBevestiging(tot + ' item' + (tot===1?'':'s') + ' wissen?',
+    namen + '. Dit kun je daarna meteen terugdraaien, maar niet meer als je de app sluit.',
+    'Wissen', function(){
+      save();                     // herstelpunt, anders valt er niets terug te draaien
+      gekozen.forEach(function(r){
+        r.v.forEach(function(sleutel){
+          if(Array.isArray(S[sleutel])) S[sleutel] = [];
+          else if(S[sleutel] && typeof S[sleutel] === 'object') S[sleutel] = {};
+        });
+      });
+      if(keus.rout){ S.routineItems = {}; S.routineChecks = {}; }
+      save(); hertekenNu();
+      toast(tot + ' items gewist', function(){ undo(); });
+    }, true);
+}
+
 function rSettings() {
   const size=JSON.stringify(S).length;
   const kb=(size/1024).toFixed(1);
@@ -16588,6 +16711,10 @@ function rSettings() {
         +'<input type="text" data-day="'+d+'" value="'+val.replace(/"/g,'&quot;')+'" placeholder="bijv. Projecten" style="flex:1" onchange="saveWeekTheme(this)">'
         +'</div>';
     }).join('')}
+  </div>
+  <div class="card" style="margin-bottom:10px"><div class="ct">Opruimen</div>
+    <div style="font-size:11.5px;color:var(--text3);line-height:1.5;margin-bottom:10px">Lijsten in één keer leegmaken om schoon te beginnen. Je boekhouding staat er bewust niet tussen.</div>
+    <button class="btn" onclick="openOpruimen()" style="width:100%">Lijsten leegmaken</button>
   </div>
   <div class="card" style="margin-bottom:10px"><div class="ct">Data status</div>
     <div style="display:flex;gap:10px;margin-bottom:12px">
@@ -17192,7 +17319,11 @@ function realInit() {
     try{
       if(_lsOk){
         var ls = localStorage.getItem('pimmies_lastsec');
-        if(ls && RENDERS[ls]) startSec = ls;
+        var lt = parseInt(localStorage.getItem('pimmies_lastsec_t') || '0', 10);
+        // Binnen een half uur tel ik het als een ververs: dan blijf je waar je was.
+        // Daarna is het opnieuw openen, en begin je op Vandaag.
+        var versGeopend = !lt || (Date.now() - lt) > 30*60*1000;
+        if(ls && RENDERS[ls] && !versGeopend) startSec = ls;
       }
     }catch(_){}
   }
