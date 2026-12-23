@@ -1405,6 +1405,31 @@ body[data-theme="light"] .fin-ov-card {
 }
 .op-vb.aan{color:var(--text2)}
 .op-vb b{color:var(--acc)}
+/* ─── Sync-waarschuwing ─────────────────────────────────────────────── */
+.sync-waarsch{
+  position:fixed;left:0;right:0;bottom:0;z-index:9000;
+  background:#8c3b22;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.3);
+  font-family:var(--font-ui);
+  animation:swIn .25s ease;
+}
+@keyframes swIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sw-l{min-width:0;flex:1}
+.sw-t{font-size:12.5px;font-weight:600;line-height:1.35}
+.sw-s{font-size:10.5px;opacity:.82;margin-top:3px;line-height:1.4}
+.sw-k{display:flex;gap:6px;flex-shrink:0}
+.sw-k button{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;
+  border-radius:7px;padding:7px 11px;font-size:11.5px;font-family:var(--font-ui);cursor:pointer;
+  transition:background .15s;white-space:nowrap;
+}
+.sw-k button:hover{background:rgba(255,255,255,.28)}
+@media(max-width:600px){
+  .sync-waarsch{flex-direction:column;align-items:stretch;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .sw-k{justify-content:stretch}
+  .sw-k button{flex:1}
+}
 .dt-box{max-width:460px!important}
 .dt-lijst{display:flex;flex-direction:column;gap:7px;margin-top:14px}
 .dt-rij{display:flex;align-items:center;gap:10px}
@@ -16779,16 +16804,63 @@ function cloudSyncSoon(){
   if(_cloudSyncTimer) clearTimeout(_cloudSyncTimer);
   _cloudSyncTimer=setTimeout(function(){ cloudSyncNow(); }, 2500);
 }
+// ─── SYNC-WAARSCHUWING ───────────────────────────────────────────────────────
+// Mislukte cloud-opslag was alleen te zien op de instellingenpagina. Je kon dus
+// een uur doorwerken zonder te weten dat er niets meer werd opgeslagen.
+var _syncFouten = 0;
+function syncFoutTekst(e){
+  var m = String((e && (e.message || e.code)) || '').toLowerCase();
+  if(m.indexOf('maximum') >= 0 || m.indexOf('too large') >= 0 || m.indexOf('exceeds') >= 0)
+    return 'Je gegevens zijn te groot geworden voor de cloud. Ruim iets op of haal je logo weg.';
+  if(m.indexOf('permission') >= 0 || m.indexOf('unauthenticated') >= 0)
+    return 'Je lijkt niet meer ingelogd. Log opnieuw in.';
+  if(m.indexOf('offline') >= 0 || m.indexOf('unavailable') >= 0 || m.indexOf('network') >= 0)
+    return 'Geen verbinding met de cloud.';
+  return 'Opslaan in de cloud lukt niet.';
+}
+function syncWaarschuwing(aan, reden){
+  var b = document.getElementById('sync-waarsch');
+  if(!aan){
+    if(b){
+      if(typeof b.remove === 'function') b.remove();
+      else if(b.parentNode) b.parentNode.removeChild(b);
+    }
+    return;
+  }
+  if(!b){
+    b = document.createElement('div');
+    b.id = 'sync-waarsch';
+    b.className = 'sync-waarsch';
+    document.body.appendChild(b);
+  }
+  b.innerHTML = '<div class="sw-l">'
+    + '<div class="sw-t">' + (reden || 'Opslaan in de cloud lukt niet.') + '</div>'
+    + '<div class="sw-s">Je wijzigingen staan wel op dit apparaat, maar niet op je andere.</div>'
+    + '</div>'
+    + '<div class="sw-k">'
+    +   '<button onclick="syncOpnieuw()">Opnieuw</button>'
+    +   '<button onclick="exportData()">Back-up</button>'
+    + '</div>';
+}
+function syncOpnieuw(){
+  syncWaarschuwing(false);
+  _syncFouten = 0;
+  cloudSyncNow();
+  toast('Opnieuw proberen\u2026');
+}
 function cloudSyncNow(){
   if(!window.PimFB || !window.PimFB.user || _cloudSyncing) return;
   _cloudSyncing=true;
   var dataStr=JSON.stringify(S);
   window.PimFB.cloudSet(dataStr).then(function(){
     _cloudSyncing=false;
+    _syncFouten = 0; syncWaarschuwing(false);
     var ind=el('sync-indicator'); if(ind){ ind.textContent='Gesynchroniseerd'; ind.className='sync-ind ok'; setTimeout(function(){ if(ind) ind.className='sync-ind'; },1500); }
   }).catch(function(e){
     _cloudSyncing=false;
+    _syncFouten++;
     var ind=el('sync-indicator'); if(ind){ ind.textContent='Sync mislukt'; ind.className='sync-ind err'; }
+    if(_syncFouten >= 2) syncWaarschuwing(true, syncFoutTekst(e));
   });
 }
 
