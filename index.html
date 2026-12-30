@@ -12065,11 +12065,14 @@ function plakEsc(s){
 function openPlakLijst(){
   window._plakUit = {};
   var body = '<div class="rv-kop">Hele lijst plakken</div>'
-    + '<div class="rv-meta">Plak je lijst hieronder. Een regel met een streepje ervoor wordt een taak '
-    + 'onder het kopje erboven; losse regels worden losse taken.</div>'
+    + '<div class="rv-meta">Zonder kopje worden het taken: een regel met een streepje hoort bij het '
+    + 'project erboven. Met een kopje gaat het naar de juiste plek \u2014 '
+    + '<b>#&nbsp;routine&nbsp;werkdag</b>, <b>#&nbsp;doelen&nbsp;kwartaal</b>, '
+    + '<b>#&nbsp;agenda&nbsp;05-01-2027</b>, <b>#&nbsp;vaste&nbsp;week</b> of <b>#&nbsp;af</b>.</div>'
     + '<textarea id="plakTxt" class="plak-txt" rows="9" placeholder="Website bouwen&#10;- Domein vastleggen&#10;- Huisstijl fixen&#10;&#10;Tandarts bellen&#10;Factuur sturen" oninput="plakPreview()"></textarea>'
     + '<div id="plakOut" class="plak-out"></div>'
     + '<div style="display:flex;gap:6px;margin-top:14px">'
+    +   '<button class="btn" onclick="plakVoorbeeld()" style="flex:0 0 auto">Voorbeeld</button>'
     +   '<button class="btn" onclick="closeModal()" style="flex:1">Annuleer</button>'
     +   '<button class="btn pri" id="plakBtn" onclick="plakVoegToe()" style="flex:1" disabled>Toevoegen</button>'
     + '</div>';
@@ -12081,15 +12084,131 @@ function openPlakLijst(){
   setTimeout(function(){ var t = el('plakTxt'); if(t) t.focus(); }, 70);
 }
 
-// Tekst omzetten naar projecten + losse taken
-function plakParse(tekst){
-  var regels = String(tekst||'').split('\n');
-  var blokken = [], los = [], huidig = null;
+// ─── SECTIES ─────────────────────────────────────────────────────────────────
+// Een regel die met # begint opent een sectie. Staat er geen enkel kopje in de
+// tekst, dan werkt het precies als vroeger: projecten en losse taken.
+var PLAK_SECTIES = {
+  'taken':'taken','taak':'taken','projecten':'taken','project':'taken',
+  'routine':'routine','routines':'routine',
+  'doelen':'doelen','doel':'doelen','goals':'doelen','goal':'doelen',
+  'agenda':'agenda','blokken':'agenda','blok':'agenda',
+  'dagtypen':'dagtypen','dagtype':'dagtypen','vasteweek':'dagtypen',
+  'af':'af','klaar':'af','afvinken':'af','gedaan':'af'
+};
+// Waar een routine-kopje naartoe gaat: dagtype, dagdeel of weekdag.
+var PLAK_ROUT = {
+  'werkdag':'hoog','hoog':'hoog','dehoog':'hoog','werk':'hoog',
+  'eigen':'eigen','eigenwerk':'eigen','eigenwerkdag':'eigen',
+  'vrij':'vrij','vrijedag':'vrij','vrije':'vrij',
+  'ochtend':'ochtend','middag':'middag','avond':'avond','doorlopend':'doorlopend',
+  'dagelijks':'dagelijks','wekelijks':'wekelijks',
+  'maandelijks':'maandelijks','jaarlijks':'jaarlijks',
+  'ma':'maandag','maandag':'maandag','di':'dinsdag','dinsdag':'dinsdag',
+  'wo':'woensdag','woensdag':'woensdag','do':'donderdag','donderdag':'donderdag',
+  'vr':'vrijdag','vrijdag':'vrijdag','za':'zaterdag','zaterdag':'zaterdag',
+  'zo':'zondag','zondag':'zondag'
+};
+var PLAK_DAGTYPE = {
+  'werkdag':'hoog','hoog':'hoog','dehoog':'hoog','werk':'hoog',
+  'eigen':'eigen','eigenwerk':'eigen','eigenwerkdag':'eigen',
+  'vrij':'vrij','vrije':'vrij','vrijedag':'vrij','vrijedagen':'vrij'
+};
+var PLAK_WEEKDAG = {
+  'ma':'maandag','maandag':'maandag','di':'dinsdag','dinsdag':'dinsdag',
+  'wo':'woensdag','woensdag':'woensdag','do':'donderdag','donderdag':'donderdag',
+  'vr':'vrijdag','vrijdag':'vrijdag','za':'zaterdag','zaterdag':'zaterdag',
+  'zo':'zondag','zondag':'zondag'
+};
+var PLAK_LABEL = {
+  taken:'Taken', routine:'Routine', doelen:'Doelen',
+  agenda:'Agenda', dagtypen:'Vaste week', af:'Afvinken'
+};
+function plakSleutel(s){ return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+function plakKop(regel){
+  var m = String(regel==null?'':regel).match(/^#+\s*(.+)$/);
+  if(!m) return null;
+  var rest = m[1].trim().replace(/:+$/,'');
+  var deel = rest.split(/\s+/);
+  // Eerst de hele kop als één woord ("vaste week"), dan het eerste woord met de
+  // rest als bijvoeging ("doelen kwartaal", "agenda 05-01-2027").
+  var heel = PLAK_SECTIES[plakSleutel(rest)];
+  if(heel) return { soort:heel, arg:'' };
+  var soort = PLAK_SECTIES[plakSleutel(deel[0])];
+  if(!soort) return null;
+  return { soort:soort, arg: deel.slice(1).join(' ').trim() };
+}
+function plakDatum(s){
+  s = String(s==null?'':s).trim();
+  if(!s) return '';
+  if(/^vandaag$/i.test(s)) return td();
+  if(/^morgen$/i.test(s)){ var d = new Date(); d.setDate(d.getDate()+1); return dstr(d); }
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(m) return m[1] + '-' + ('0'+m[2]).slice(-2) + '-' + ('0'+m[3]).slice(-2);
+  m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
+  if(m) return m[3] + '-' + ('0'+m[2]).slice(-2) + '-' + ('0'+m[1]).slice(-2);
+  return '';
+}
+// "09:00-11:00 Titel", "9.00 - 11.00 Titel", "09:00 Titel", of alleen "Titel"
+function plakTijd(t){
+  var s = String(t==null?'':t).trim();
+  var m = s.match(/^(\d{1,2})[:.](\d{2})\s*(?:-|\u2013|\u2014|tot)\s*(\d{1,2})[:.](\d{2})\s*(.*)$/);
+  if(m) return { st:('0'+m[1]).slice(-2)+':'+m[2], et:('0'+m[3]).slice(-2)+':'+m[4], titel:m[5].trim() };
+  m = s.match(/^(\d{1,2})[:.](\d{2})\s+(.+)$/);
+  if(m) return { st:('0'+m[1]).slice(-2)+':'+m[2], et:'', titel:m[3].trim() };
+  return { st:'', et:'', titel:s };
+}
+function plakIsItem(r){ return /^[-*\u2022\u00b7\u2013\u2014]\s*\S/.test(String(r==null?'':r).trim()); }
+function plakItemTekst(r){
+  var m = String(r==null?'':r).trim().match(/^[-*\u2022\u00b7\u2013\u2014]\s*(.+)$/);
+  return m ? m[1].trim() : String(r==null?'':r).trim();
+}
+
+// Laat zien hoe de opmaak werkt, met een regel voor elke sectie
+function plakVoorbeeld(){
+  var t = el('plakTxt'); if(!t) return;
+  t.value = [
+    '# taken',
+    'Compressor-verkopen.nl',
+    '- Site online zetten',
+    '- Mailadres opzetten',
+    '',
+    '# routine werkdag',
+    '- 06:45 Opstaan',
+    '- Lunch smeren',
+    '',
+    '# doelen kwartaal',
+    '- Woning gevonden in Nijmegen',
+    '',
+    '# agenda 05-01-2027',
+    '- 09:00-11:00 Compressor-verkopen.nl',
+    '- 13:30-17:00 Sporten',
+    '',
+    '# vaste week',
+    'ma: werkdag',
+    'di: werkdag',
+    'wo: werkdag',
+    'do: eigen',
+    'vr: eigen',
+    'za: vrij',
+    'zo: vrij',
+    '',
+    '# af',
+    '- Nick appen'
+  ].join('\n');
+  plakPreview();
+  t.focus();
+}
+
+// Projecten en losse taken uit kale regels — dit is het oude gedrag, ongewijzigd.
+function plakParseTaken(regels, res){
+  var blokken = res ? res.blokken : [];
+  var los = res ? res.los : [];
+  var huidig = null;
   for(var i=0;i<regels.length;i++){
-    var r = regels[i].trim();
+    var r = String(regels[i]==null?'':regels[i]).trim();
     if(!r) continue;
-    if(/^[-*•·–—]+\s*$/.test(r)) continue;   // kaal streepje zonder tekst
-    var m = r.match(/^[-*•·–—]\s*(.+)$/);
+    if(/^[-*\u2022\u00b7\u2013\u2014]+\s*$/.test(r)) continue;   // kaal streepje zonder tekst
+    var m = r.match(/^[-*\u2022\u00b7\u2013\u2014]\s*(.+)$/);
     if(m){
       var t = m[1].trim();
       if(!t) continue;
@@ -12100,33 +12219,147 @@ function plakParse(tekst){
     // Volgt er een streepje? Dan is dit een projectkop.
     var volgtBullet = false;
     for(var j=i+1;j<regels.length;j++){
-      var v = regels[j].trim();
+      var v = String(regels[j]==null?'':regels[j]).trim();
       if(!v) continue;
-      volgtBullet = /^[-*•·–—]\s*\S/.test(v);
+      volgtBullet = plakIsItem(v);
       break;
     }
     if(volgtBullet){ huidig = { naam:r, taken:[] }; blokken.push(huidig); }
     else { huidig = null; los.push(r); }
   }
-  return { blokken: blokken.filter(function(b){ return b.taken.length; }), los: los };
+  return { blokken: blokken, los: los };
+}
+
+function plakVerwerkSectie(sec, regels, res){
+  var soort = sec.soort, arg = sec.arg;
+  if(soort === 'taken'){ plakParseTaken(regels, res); return; }
+
+  if(soort === 'dagtypen'){
+    regels.forEach(function(raw){
+      var r = plakItemTekst(raw);
+      if(!r) return;
+      var m = r.match(/^([a-zA-Z]+)\s*[:=\-]\s*(.+)$/);
+      if(!m) return;
+      var wd = PLAK_WEEKDAG[plakSleutel(m[1])];
+      var ty = PLAK_DAGTYPE[plakSleutel(m[2])];
+      if(wd && ty) res.dagtypen[wd] = ty;
+    });
+    return;
+  }
+
+  if(soort === 'af'){
+    regels.forEach(function(raw){
+      var t = plakItemTekst(raw);
+      if(t) res.af.push(t);
+    });
+    return;
+  }
+
+  if(soort === 'routine'){
+    var key = PLAK_ROUT[plakSleutel(arg)] || 'dagelijks';
+    if(!res.routine[key]) res.routine[key] = [];
+    regels.forEach(function(raw){
+      var t = plakItemTekst(raw);
+      if(!t) return;
+      var p = plakTijd(t);
+      res.routine[key].push({ l: p.titel || t, t: p.st || '' });
+    });
+    return;
+  }
+
+  if(soort === 'doelen'){
+    var hz = plakSleutel(arg);
+    if(hz === 'ditkwartaal' || hz === 'kwartaal' || hz === 'q') hz = 'kwartaal';
+    else if(hz === 'ditjaar' || hz === 'jaar') hz = 'jaar';
+    else if(hz === 'later' || hz === 'ooit') hz = 'later';
+    else hz = 'kwartaal';
+    if(!res.doelen[hz]) res.doelen[hz] = [];
+    regels.forEach(function(raw){
+      var t = plakItemTekst(raw);
+      if(t) res.doelen[hz].push(t);
+    });
+    return;
+  }
+
+  if(soort === 'agenda'){
+    var dat = plakDatum(arg);
+    if(!dat) return;
+    if(!res.agenda[dat]) res.agenda[dat] = [];
+    regels.forEach(function(raw){
+      var t = plakItemTekst(raw);
+      if(!t) return;
+      var p = plakTijd(t);
+      if(!p.titel) return;
+      res.agenda[dat].push({ titel:p.titel, st:p.st, et:p.et });
+    });
+    return;
+  }
+}
+
+// Tekst omzetten naar alles wat het dashboard kent
+function plakParse(tekst){
+  // Regeleindes gelijktrekken: een \r aan het eind van een regel is in een regex
+  // een regelafsluiter, waardoor een kopje anders niet herkend wordt.
+  var regels = String(tekst==null?'':tekst).replace(/\r\n?/g, '\n').split('\n');
+  var res = { blokken:[], los:[], routine:{}, doelen:{}, agenda:{}, dagtypen:{}, af:[] };
+  var heeftKop = regels.some(function(r){ return !!plakKop(r); });
+  if(!heeftKop){
+    plakParseTaken(regels, res);
+    res.blokken = res.blokken.filter(function(b){ return b.taken.length; });
+    return res;
+  }
+  var sectie = null, buffer = [];
+  function sluit(){
+    if(sectie) plakVerwerkSectie(sectie, buffer, res);
+    buffer = [];
+  }
+  regels.forEach(function(raw){
+    var k = plakKop(raw);
+    if(k){ sluit(); sectie = k; return; }
+    buffer.push(raw);
+  });
+  sluit();
+  res.blokken = res.blokken.filter(function(b){ return b.taken.length; });
+  return res;
+}
+
+// Hoeveel gaat deze tekst wijzigen?
+function plakTelling(p){
+  var t = { taken:0, proj:0, routine:0, doelen:0, agenda:0, dagtypen:0, af:0 };
+  t.taken = p.los.length + p.blokken.reduce(function(a,b){ return a + b.taken.length; }, 0);
+  t.proj  = p.blokken.length;
+  Object.keys(p.routine).forEach(function(k){ t.routine += p.routine[k].length; });
+  Object.keys(p.doelen).forEach(function(k){ t.doelen += p.doelen[k].length; });
+  Object.keys(p.agenda).forEach(function(k){ t.agenda += p.agenda[k].length; });
+  t.dagtypen = Object.keys(p.dagtypen).length;
+  t.af = p.af.length;
+  t.totaal = t.taken + t.routine + t.doelen + t.agenda + t.dagtypen + t.af;
+  return t;
 }
 
 function plakPreview(){
   var out = el('plakOut'), btn = el('plakBtn');
   if(!out) return;
   var p = plakParse((el('plakTxt')||{}).value || '');
-  var nTaak = p.los.length + p.blokken.reduce(function(a,b){ return a + b.taken.length; }, 0);
-  if(btn) btn.disabled = !nTaak;
-  if(!nTaak){ out.innerHTML = ''; return; }
+  var n = plakTelling(p);
+  if(btn) btn.disabled = !n.totaal;
+  if(!n.totaal){ out.innerHTML = ''; return; }
 
-  var h = '<div class="plak-som">' + nTaak + ' ' + (nTaak===1?'taak':'taken')
-    + (p.blokken.length ? ' · ' + p.blokken.length + ' project' + (p.blokken.length===1?'':'en') : '')
-    + '</div>';
+  var som = [];
+  if(n.taken)    som.push(n.taken + ' ' + (n.taken===1?'taak':'taken'));
+  if(n.proj)     som.push(n.proj + ' project' + (n.proj===1?'':'en'));
+  if(n.routine)  som.push(n.routine + ' routine-item' + (n.routine===1?'':'s'));
+  if(n.doelen)   som.push(n.doelen + ' doel' + (n.doelen===1?'':'en'));
+  if(n.agenda)   som.push(n.agenda + ' blok' + (n.agenda===1?'':'ken'));
+  if(n.dagtypen) som.push(n.dagtypen + ' dag' + (n.dagtypen===1?'':'en') + ' ingedeeld');
+  if(n.af)       som.push(n.af + ' af te vinken');
+  var h = '<div class="plak-som">' + som.join(' \u00b7 ') + '</div>';
+
   h += p.blokken.map(function(b){
     var bestaat = (S.projects||[]).some(function(x){
       return String(x.name||'').toLowerCase() === b.naam.toLowerCase();
     });
-    var uit = !!window._plakUit[b.naam];
+    var uit = !!(window._plakUit && window._plakUit[b.naam]);
     return '<div class="plak-blok' + (uit?' uit':'') + '">'
       + '<button class="plak-kop" onclick="plakTogBlok(this)" data-n="' + plakEsc(b.naam) + '">'
       +   '<span class="plak-vink">' + (uit ? '' : icon('check',11)) + '</span>'
@@ -12139,15 +12372,62 @@ function plakPreview(){
         }).join('') + '</div>'
       + '</div>';
   }).join('');
+
   if(p.los.length){
-    h += '<div class="plak-blok"><div class="plak-kop los">'
-      + '<span class="plak-naam">Losse taken</span>'
-      + '<span class="plak-aantal">' + p.los.length + '</span></div>'
-      + '<div class="plak-taken">' + p.los.map(function(t){
-          return '<div class="plak-taak">' + plakEsc(t) + '</div>';
-        }).join('') + '</div></div>';
+    h += plakVak('Losse taken', p.los.map(function(t){ return t; }));
+  }
+  Object.keys(p.routine).forEach(function(k){
+    h += plakVak('Routine \u00b7 ' + plakRoutLabel(k), p.routine[k].map(function(x){
+      return (x.t ? x.t + '  ' : '') + x.l;
+    }));
+  });
+  Object.keys(p.doelen).forEach(function(k){
+    h += plakVak('Doelen \u00b7 ' + goalHzLabel(k), p.doelen[k]);
+  });
+  Object.keys(p.agenda).forEach(function(k){
+    h += plakVak('Agenda \u00b7 ' + k, p.agenda[k].map(function(x){
+      return (x.st ? x.st + (x.et ? '\u2013' + x.et : '') + '  ' : '') + x.titel;
+    }));
+  });
+  if(Object.keys(p.dagtypen).length){
+    h += plakVak('Vaste week', WEEKDAGEN.filter(function(w){ return p.dagtypen[w]; }).map(function(w){
+      return w.charAt(0).toUpperCase() + w.slice(1) + '  \u2192  ' + dtLabel(p.dagtypen[w]);
+    }));
+  }
+  if(p.af.length){
+    var gevonden = p.af.map(function(t){
+      var hit = plakZoekTaak(t);
+      return t + (hit ? '' : '   (niet gevonden)');
+    });
+    h += plakVak('Afvinken', gevonden);
   }
   out.innerHTML = h;
+}
+
+function plakVak(kop, items){
+  return '<div class="plak-blok"><div class="plak-kop los">'
+    + '<span class="plak-naam">' + plakEsc(kop) + '</span>'
+    + '<span class="plak-aantal">' + items.length + '</span></div>'
+    + '<div class="plak-taken">' + items.map(function(t){
+        return '<div class="plak-taak">' + plakEsc(t) + '</div>';
+      }).join('') + '</div></div>';
+}
+function plakRoutLabel(k){
+  var dt = DAGTYPEN.find(function(x){ return x.k===k; });
+  if(dt) return dt.l;
+  return k.charAt(0).toUpperCase() + k.slice(1);
+}
+// Een taak zoeken op titel — eerst exact, dan op bevatten. Alleen openstaande.
+function plakZoekTaak(titel){
+  var z = String(titel||'').trim().toLowerCase();
+  if(!z) return null;
+  var open = (S.tasks||[]).filter(function(t){ return t && !t.done; });
+  var hit = open.find(function(t){ return String(t.title||'').trim().toLowerCase() === z; });
+  if(hit) return hit;
+  return open.find(function(t){
+    var tt = String(t.title||'').trim().toLowerCase();
+    return tt.indexOf(z) >= 0 || z.indexOf(tt) >= 0;
+  }) || null;
 }
 function plakTogBlok(btn){
   var n = btn.getAttribute('data-n');
@@ -12160,7 +12440,8 @@ function plakVoegToe(){
   var p = plakParse((el('plakTxt')||{}).value || '');
   if(!S.tasks) S.tasks = [];
   if(!S.projects) S.projects = [];
-  var nu = Date.now(), n = 0, nProj = 0, nTaak = 0;
+  save();   // eerst bewaren, zodat ongedaan maken werkt
+  var g = { taken:0, proj:0, routine:0, doelen:0, agenda:0, dagtypen:0, af:0 };
 
   p.blokken.forEach(function(b){
     if(window._plakUit && window._plakUit[b.naam]) return;
@@ -12170,25 +12451,96 @@ function plakVoegToe(){
     var pid;
     if(bestaand){ pid = bestaand.id; }
     else {
-      pid = 'p' + nu + (n++);
+      pid = nieuwId('p');
       S.projects.push({ id:pid, name:stripEmoji(b.naam), cat:'Overig', color:'#E0a183' });
-      nProj++;
+      g.proj++;
     }
     b.taken.forEach(function(t){
-      S.tasks.push({ id:'t'+nu+(n++), title:stripEmoji(t), proj:pid, prio:'normaal',
+      S.tasks.push({ id:nieuwId('t'), title:stripEmoji(t), proj:pid, prio:'normaal',
                      deadline:'', done:false, created:td() });
-      nTaak++;
+      g.taken++;
     });
   });
   p.los.forEach(function(t){
-    S.tasks.push({ id:'t'+nu+(n++), title:stripEmoji(t), proj:'', prio:'normaal',
+    S.tasks.push({ id:nieuwId('t'), title:stripEmoji(t), proj:'', prio:'normaal',
                    deadline:'', done:false, created:td() });
-    nTaak++;
+    g.taken++;
+  });
+
+  if(Object.keys(p.routine).length){
+    if(!S.routineItems) S.routineItems = {};
+    Object.keys(p.routine).forEach(function(k){
+      if(!S.routineItems[k]) S.routineItems[k] = [];
+      p.routine[k].forEach(function(x){
+        var dubbel = S.routineItems[k].some(function(y){
+          return String(y.l||'').trim().toLowerCase() === String(x.l).trim().toLowerCase();
+        });
+        if(dubbel) return;
+        S.routineItems[k].push({ id:nieuwId('r'), l:stripEmoji(x.l), t:x.t||'' });
+        g.routine++;
+      });
+    });
+  }
+
+  if(Object.keys(p.doelen).length){
+    if(!S.goals) S.goals = [];
+    Object.keys(p.doelen).forEach(function(hz){
+      p.doelen[hz].forEach(function(t){
+        var dubbel = S.goals.some(function(x){
+          return String(x.title||'').trim().toLowerCase() === String(t).trim().toLowerCase();
+        });
+        if(dubbel) return;
+        S.goals.push({ id:nieuwId('g'), title:stripEmoji(t), horizon:hz,
+                       done:false, items:[], type:'tasks' });
+        g.doelen++;
+      });
+    });
+  }
+
+  if(Object.keys(p.agenda).length){
+    if(!S.events) S.events = [];
+    Object.keys(p.agenda).forEach(function(dat){
+      p.agenda[dat].forEach(function(x){
+        var dubbel = S.events.some(function(e){
+          return e && e.date===dat && e.st===x.st
+            && String(e.title||'').trim().toLowerCase() === String(x.titel).trim().toLowerCase();
+        });
+        if(dubbel) return;
+        S.events.push({ id:nieuwId('ev'), title:stripEmoji(x.titel), date:dat,
+                        st:x.st, et:x.et, color:'#D97757', rec:false, days:[], taskIds:[] });
+        g.agenda++;
+      });
+    });
+  }
+
+  if(Object.keys(p.dagtypen).length){
+    if(!S.dagTypen) S.dagTypen = {};
+    Object.keys(p.dagtypen).forEach(function(w){
+      S.dagTypen[w] = p.dagtypen[w];
+      g.dagtypen++;
+    });
+  }
+
+  p.af.forEach(function(t){
+    var hit = plakZoekTaak(t);
+    if(!hit) return;
+    hit.done = true;
+    hit.doneAt = td();
+    g.af++;
   });
 
   save(); closeModal(); hertekenNu();
-  toast(nTaak + ' taken toegevoegd' + (nProj ? ' in ' + nProj + ' nieuwe projecten' : ''),
-        function(){ undo(); });
+  var toe = [];
+  if(g.taken)   toe.push(g.taken + ' ' + (g.taken===1?'taak':'taken'));
+  if(g.proj)    toe.push(g.proj + ' project' + (g.proj===1?'':'en'));
+  if(g.routine) toe.push(g.routine + ' routine-item' + (g.routine===1?'':'s'));
+  if(g.doelen)  toe.push(g.doelen + ' ' + (g.doelen===1?'doel':'doelen'));
+  if(g.agenda)  toe.push(g.agenda + ' blok' + (g.agenda===1?'':'ken'));
+  var m = [];
+  if(toe.length) m.push(toe.join(', ') + ' toegevoegd');
+  if(g.dagtypen) m.push('week ingedeeld');
+  if(g.af)       m.push(g.af + ' afgevinkt');
+  toast(m.length ? m.join(' \u00b7 ') : 'Niets toegevoegd', function(){ undo(); });
 }
 
 function rInbox(){
@@ -13375,7 +13727,10 @@ var ROUT_HEADER_MAP = {
   'dagelijks':'dagelijks','wekelijks':'wekelijks','maandelijks':'maandelijks','jaarlijks':'jaarlijks',
   'ma':'maandag','maandag':'maandag','di':'dinsdag','dinsdag':'dinsdag','wo':'woensdag','woensdag':'woensdag',
   'do':'donderdag','donderdag':'donderdag','vr':'vrijdag','vrijdag':'vrijdag',
-  'za':'zaterdag','zaterdag':'zaterdag','zo':'zondag','zondag':'zondag'
+  'za':'zaterdag','zaterdag':'zaterdag','zo':'zondag','zondag':'zondag',
+  'werkdag':'hoog','hoog':'hoog','de hoog':'hoog',
+  'eigen':'eigen','eigen werk':'eigen','eigen werkdag':'eigen',
+  'vrije dag':'vrij','vrij':'vrij'
 };
 function openRoutBulk(){
   closeModal();
